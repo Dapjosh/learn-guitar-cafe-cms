@@ -28,6 +28,25 @@ const routes: prismic.ClientConfig['routes'] = [
 ];
 
 /**
+ * How long (seconds) pages may keep using the last known Prismic version. The publish webhook
+ * refreshes pages sooner; this makes sure they catch up even if the webhook is missed or
+ * arrives while a page is still being built from the previous version.
+ */
+const VERSION_MAX_AGE = 30;
+
+/**
+ * Cached fetch for production. Prismic's `/api/v2` address says which version of the content is
+ * current, so it expires quickly. Content itself is requested per version and can stay cached.
+ */
+const cachedFetch = (url: string, init?: any) => {
+  const isVersionCheck = init?.cache === 'force-cache' && new URL(url).pathname.replace(/\/$/, '').endsWith('/api/v2');
+  if (!isVersionCheck) return fetch(url, init);
+  // `cache` and `next.revalidate` can't be combined, so drop force-cache here
+  const { cache: _cache, ...rest } = init;
+  return fetch(url, { ...rest, next: { ...rest.next, revalidate: VERSION_MAX_AGE } });
+};
+
+/**
  * Creates a Prismic client for the project's repository. The client is used to
  * query content from the Prismic API.
  *
@@ -36,6 +55,7 @@ const routes: prismic.ClientConfig['routes'] = [
 export const createClient = (config: ClientConfig = {}) => {
   const client = prismic.createClient(repositoryName, {
     routes,
+    fetch: cachedFetch,
     fetchOptions:
       process.env.NODE_ENV === 'production'
         ? { next: { tags: ['prismic'] }, cache: 'force-cache' }
