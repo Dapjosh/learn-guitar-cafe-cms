@@ -11,6 +11,8 @@ export type PostTypography = {
   linkColor?: string | null;
   /** Body text size (default Medium) */
   size?: string | null;
+  /** Anchor id for a heading block (table of contents links) */
+  idFor?: (node: unknown) => string | undefined;
 };
 
 /** Rich-text styling for blog post bodies (serif headings, readable paragraphs, styled links/lists/images). */
@@ -26,8 +28,9 @@ export function postRichTextComponents(t: PostTypography = {}): JSXMapSerializer
     large: 'text-[1.0625rem] sm:text-[1.1875rem] leading-[1.7]',
   };
   const textSize = textSizes[String(t.size || 'Medium').toLowerCase()] || textSizes.medium;
-  const h = (cls: string) => ({
-    className: cn(heading.className, cls, 'leading-tight tracking-[-0.01em] mt-12 mb-4 first:mt-0'),
+  const h = (cls: string, node: unknown) => ({
+    id: t.idFor?.(node),
+    className: cn('lgc-anchor', heading.className, cls, 'leading-tight tracking-[-0.01em] mt-12 mb-4 first:mt-0'),
     style: { fontFamily: heading.fontFamily, color: headingColor },
   });
   const p = {
@@ -36,12 +39,12 @@ export function postRichTextComponents(t: PostTypography = {}): JSXMapSerializer
   };
 
   return {
-    heading1: ({ children }) => <h2 {...h('text-[1.875rem] sm:text-[2.25rem]')}>{children}</h2>,
-    heading2: ({ children }) => <h2 {...h('text-[1.625rem] sm:text-[1.875rem]')}>{children}</h2>,
-    heading3: ({ children }) => <h3 {...h('text-[1.375rem] sm:text-[1.5rem]')}>{children}</h3>,
-    heading4: ({ children }) => <h4 {...h('text-[1.125rem] sm:text-[1.25rem]')}>{children}</h4>,
-    heading5: ({ children }) => <h5 {...h('text-[1rem]')}>{children}</h5>,
-    heading6: ({ children }) => <h6 {...h('text-[1rem]')}>{children}</h6>,
+    heading1: ({ node, children }) => <h2 {...h('text-[1.875rem] sm:text-[2.25rem]', node)}>{children}</h2>,
+    heading2: ({ node, children }) => <h2 {...h('text-[1.625rem] sm:text-[1.875rem]', node)}>{children}</h2>,
+    heading3: ({ node, children }) => <h3 {...h('text-[1.375rem] sm:text-[1.5rem]', node)}>{children}</h3>,
+    heading4: ({ node, children }) => <h4 {...h('text-[1.125rem] sm:text-[1.25rem]', node)}>{children}</h4>,
+    heading5: ({ node, children }) => <h5 {...h('text-[1rem]', node)}>{children}</h5>,
+    heading6: ({ node, children }) => <h6 {...h('text-[1rem]', node)}>{children}</h6>,
     paragraph: ({ children }) => <p {...p}>{children}</p>,
     preformatted: ({ children }) => (
       <pre className="mb-5 overflow-x-auto rounded-md bg-[#1c1917] p-4 text-sm leading-relaxed text-[#f5f0e8]">

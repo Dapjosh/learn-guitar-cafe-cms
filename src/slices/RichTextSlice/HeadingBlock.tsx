@@ -63,8 +63,8 @@ export const HeadingBlock = ({ slice, context }: { slice: any; context?: any }):
   };
   const heading = (Tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6', level: Level) =>
     // eslint-disable-next-line react/display-name
-    ({ children }: any) => (
-      <Tag className={classFor(level)} style={style}>
+    ({ node, children }: any) => (
+      <Tag id={context?.idFor?.(node)} className={cn('lgc-anchor', classFor(level))} style={style}>
         {children}
       </Tag>
     );

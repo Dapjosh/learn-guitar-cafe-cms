@@ -1,0 +1,504 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "table": {
+        "__TYPE__": "TableContent",
+        "content": [
+          {
+            "key": "5341a87e-7ff9-4742-bb67-7993db46ab3e",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "52dd7488-703b-4bb7-93e8-6192fb8fae8f",
+                "type": "tableHeader",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "String",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "1394d4f8-c24a-4a2b-91a2-d6d2d63d7588",
+                "type": "tableHeader",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Standard Tuning",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "d54fc3a3-5a06-4a8c-8732-052217c7b33e",
+                "type": "tableHeader",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Open G Tuning",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "1e84d8e2-c9e2-474d-9599-328e05bfe572",
+                "type": "tableHeader",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Adjustment",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "6e030cd3-8d75-4941-8034-cc9e5b93138b",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "f39a6ecc-9ef9-407e-8870-3a9b30b2bcc9",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "6th (Low)",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "338b30e9-81aa-4461-b872-3dd3228178cc",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "E",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "82686ef1-7279-47cb-a8a9-63d409c7aea8",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "D",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "901ba503-d404-4400-a436-f4b1e7019841",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Tune DOWN 1 step",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "482e1534-b910-4954-9258-35d8341fbbda",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "12aadb2e-1319-4fcb-abf1-0d7e0746ccbe",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "5th",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "832683c0-cd0b-4d9b-a0b3-ab066bef777b",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "A",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "874fd1a5-018e-4ea8-9024-9eecac09c9b0",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "G",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "69f96a97-a73b-4c44-a10d-214e68f39ca7",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Tune DOWN 1 step",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "00f37dfb-f63d-413c-a6bf-7e79f9e1d89f",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "c33e28dc-fc11-41a0-ae3d-85a9f5557540",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "4th",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "af54c414-da97-425b-8a86-67ed318eabe5",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "D",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "56113c89-5ea0-440e-a3fe-f7f15511c891",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "D",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "4177ee6e-b5f2-49ad-84aa-1b0f56d17e12",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Keep same",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "8bc0e27f-d186-4690-ad45-802a2e85e9a9",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "c1fafeab-534a-4fe2-b8c6-7230a7bb111b",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "3rd",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "5f8b68ad-06aa-4551-8399-bf1a665aeb04",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "G",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "96ae8821-79ee-4dc9-810b-69b9011a75b5",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "G",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "e894adbc-8659-4c48-86f1-fbe2b7a8d65f",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Keep same",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "9146e260-8723-4e73-820c-ba0dc3c60183",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "ff5b61d7-5693-464a-9d78-549aa212009a",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "2nd",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "1b3d2d35-0be8-4de9-8b05-07472b4109a9",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "B",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "9703ff28-143a-466d-8e98-d8c9611f64df",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "B",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "62050e45-a4a1-49fd-ab00-ed4f4ea8121d",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Keep same",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "key": "0aa632e3-0fdc-4c7e-94ef-fe5823ccdad2",
+            "type": "tableRow",
+            "content": [
+              {
+                "key": "06f5ef2a-53ef-4bd9-91b7-081eb6d2ab31",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "1st (Hi)",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "dd332b3a-9d99-469e-9913-d7cac6384191",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "E",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "1fc0bed4-6cd2-46e9-ac0f-640635f0706e",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "D",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "c1fe6800-cac6-417e-ab35-3d0c9b282b6f",
+                "type": "tableCell",
+                "content": {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Tune DOWN 1 step",
+                        "spans": []
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

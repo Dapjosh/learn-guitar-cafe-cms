@@ -137,6 +137,18 @@
             },
             "media_embed": {
               "type": "SharedSlice"
+            },
+            "table_of_contents": {
+              "type": "SharedSlice"
+            },
+            "quick_note": {
+              "type": "SharedSlice"
+            },
+            "table_block": {
+              "type": "SharedSlice"
+            },
+            "slide_positions": {
+              "type": "SharedSlice"
             }
           }
         }
@@ -242,6 +254,27 @@
             "Wide",
             "Original"
           ]
+        }
+      },
+      "toc_display": {
+        "type": "Select",
+        "config": {
+          "label": "Table of Contents (Default = Blog setting)",
+          "placeholder": "",
+          "default_value": "Default",
+          "options": [
+            "Default",
+            "Before the text",
+            "After the text",
+            "Hidden"
+          ]
+        }
+      },
+      "toc_title": {
+        "type": "Text",
+        "config": {
+          "label": "Table of Contents Title (empty = Blog setting)",
+          "placeholder": "In this lesson"
         }
       }
     }

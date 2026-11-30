@@ -63,7 +63,7 @@
   }
 
   &.isSticky {
-    @apply fixed top-0 left-0 right-0 z-[40] bg-[#f4eee5]/95 backdrop-blur-md border-b border-black/10;
+    @apply top-0 left-0 right-0 z-[40] bg-[#f4eee5]/95 backdrop-blur-md border-b border-black/10;
     box-shadow: 0 2px 14px 0 rgba(0, 0, 0, 0.06);
     animation: 300ms ease-in-out 0s normal none 1 running fadeInDown;
   }

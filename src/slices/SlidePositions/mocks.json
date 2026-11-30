@@ -1,0 +1,362 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "bars": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "G7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "C7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "5th Fret",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Color 1",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "5th Fret",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "G7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "D7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "7th Fret",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Color 2",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "C7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "5th Fret",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Color 1",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "G7",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Color 1",
+                  "type": "Select"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "chord",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "%",
+                  "type": "Text"
+                }
+              ],
+              [
+                "position",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open / 12th",
+                  "type": "Text"
+                }
+              ],
+              [
+                "highlight",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "None",
+                  "type": "Select"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

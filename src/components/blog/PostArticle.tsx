@@ -9,6 +9,8 @@ import { AuthorCard, type AuthorInfo } from './AuthorCard';
 import { BlogPostCard, type BlogPostCardData } from './BlogPostCard';
 import { ShareButtons } from './ShareButtons';
 import { postRichTextComponents } from './post-rich-text';
+import { collectPostHeadings } from './post-headings';
+import { TocCard, tocEntries } from './TocCard';
 
 /**
  * Slices that belong to the article itself: rendered inside the article column,
@@ -22,6 +24,10 @@ const ARTICLE_SLICES = new Set([
   'image_block',
   'video_playlist',
   'author_bio',
+  'table_of_contents',
+  'quick_note',
+  'table_block',
+  'slide_positions',
 ]);
 
 const columnWidths: Record<string, string> = {
@@ -104,12 +110,16 @@ export const PostArticle = ({
     fallbackFont: 'Bebas Neue',
     fallbackColor: '#1c1917',
   });
+  // Anchor ids for every heading, so the table of contents can link to them
+  const { headings, idFor, sliceIds } = collectPostHeadings(d);
+
   const richText = postRichTextComponents({
     bodyFont: b.post_body_font,
     headingFont: b.post_heading_font,
     textColor: b.post_text_color,
     headingColor: b.post_heading_color,
     linkColor: b.post_link_color,
+    idFor,
   });
 
   // ---- Header content ----
@@ -135,7 +145,39 @@ export const PostArticle = ({
   const hasImage = imageDisplay !== 'hidden' && isFilled.image(d.feature_image);
 
   // ---- Article blocks: body, then slices (in order), then the author card ----
-  const blocks: { key: string; wide: boolean; node: React.ReactNode }[] = [];
+  const blocks: { key: string; wide: boolean; node: React.ReactNode; id?: string }[] = [];
+
+  // Automatic table of contents, unless the editor placed the Table of Contents slice themselves
+  const slices: any[] = Array.isArray(d.slices) ? d.slices : [];
+  const tocDisplay = slices.some((s) => s.slice_type === 'table_of_contents')
+    ? 'hidden'
+    : String(pick(d.toc_display, b.post_toc_display, 'Hidden')).toLowerCase();
+  const tocItems = tocDisplay === 'hidden' ? [] : tocEntries(headings, b.post_toc_levels);
+  const addToc = () => {
+    if (tocItems.length < 2) return;
+    blocks.push({
+      key: 'toc',
+      wide: false,
+      node: (
+        <TocCard
+          entries={tocItems}
+          settings={{
+            title: d.toc_title || b.post_toc_title,
+            list_style: b.post_toc_list_style,
+            collapsible: b.post_toc_collapsible,
+            title_font: b.post_toc_title_font,
+            bg_color: b.post_toc_bg_color,
+            border_color: b.post_toc_border_color,
+            accent_color: b.post_toc_accent_color,
+            title_color: b.post_toc_title_color,
+            link_color: b.post_toc_link_color,
+            link_hover_color: b.post_toc_link_hover_color,
+          }}
+        />
+      ),
+    });
+  };
+  if (tocDisplay === 'before the text') addToc();
   if (isFilled.richText(d.main)) {
     blocks.push({
       key: 'main',
@@ -143,7 +185,8 @@ export const PostArticle = ({
       node: <PrismicRichText field={d.main} components={richText} />,
     });
   }
-  (Array.isArray(d.slices) ? d.slices : []).forEach((slice: any, i: number) => {
+  if (tocDisplay === 'after the text') addToc();
+  slices.forEach((slice: any, i: number) => {
     const key = slice.id || `${slice.slice_type}-${i}`;
     // Plain rich text variations take the body typography; Heading / Styled Text keep their own styling
     if (slice.slice_type === 'rich_text_slice' && !['heading', 'styledText'].includes(slice.variation)) {
@@ -156,7 +199,9 @@ export const PostArticle = ({
           <div className={cn(twoCols && 'md:columns-2 md:gap-8')}>
             {slice.primary?.heading && (
               <h2
+                id={sliceIds.get(i)}
                 className={cn(
+                  'lgc-anchor',
                   headingFont.className,
                   'text-[1.625rem] sm:text-[1.875rem] leading-tight mb-4'
                 )}
@@ -180,11 +225,17 @@ export const PostArticle = ({
     blocks.push({
       key,
       wide: !ARTICLE_SLICES.has(slice.slice_type),
+      id: sliceIds.get(i),
       node: (
         <SliceZone
           slices={[slice]}
           components={components}
-          context={{ inPost: true }}
+          context={{
+            inPost: true,
+            // Only to the (server) slices that use them: functions can't reach client slices
+            ...(slice.slice_type === 'rich_text_slice' && { idFor }),
+            ...(slice.slice_type === 'table_of_contents' && { headings }),
+          }}
         />
       ),
     });
@@ -361,7 +412,7 @@ export const PostArticle = ({
         {blocks.length > 0 && (
           <div className="flex flex-col gap-10 sm:gap-14 pt-8 sm:pt-10 pb-16 sm:pb-24">
             {blocks.map((block) => (
-              <div key={block.key} className={block.wide ? 'w-full' : column}>
+              <div key={block.key} id={block.id} className={cn('lgc-anchor', block.wide ? 'w-full' : column)}>
                 {block.node}
               </div>
             ))}

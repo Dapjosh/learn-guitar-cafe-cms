@@ -1,0 +1,206 @@
+{
+  "id": "table_of_contents",
+  "type": "SharedSlice",
+  "name": "TableOfContents",
+  "description": "Linked list of the headings in a post (\"In this lesson\"), built automatically or by hand.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Table of contents card",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "In this lesson"
+          }
+        },
+        "source": {
+          "type": "Select",
+          "config": {
+            "label": "Links",
+            "placeholder": "",
+            "default_value": "Automatic",
+            "options": [
+              "Automatic",
+              "Manual"
+            ]
+          }
+        },
+        "levels": {
+          "type": "Select",
+          "config": {
+            "label": "Headings to include (automatic)",
+            "placeholder": "",
+            "default_value": "H2",
+            "options": [
+              "H2",
+              "H2 + H3",
+              "H2 + H3 + H4"
+            ]
+          }
+        },
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Manual Links (used when Links = Manual)",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": "What is Open G tuning?"
+                }
+              },
+              "target": {
+                "type": "Text",
+                "config": {
+                  "label": "Links to: heading text, #section-id or page address (empty = heading with the same text)",
+                  "placeholder": ""
+                }
+              },
+              "indent": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Indent",
+                  "default_value": false,
+                  "placeholder_true": "Yes",
+                  "placeholder_false": "No"
+                }
+              }
+            }
+          }
+        },
+        "list_style": {
+          "type": "Select",
+          "config": {
+            "label": "List Style",
+            "placeholder": "",
+            "default_value": "Numbered",
+            "options": [
+              "Numbered",
+              "Bullets",
+              "Plain"
+            ]
+          }
+        },
+        "underline_links": {
+          "type": "Boolean",
+          "config": {
+            "label": "Underline Links",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "collapsible": {
+          "type": "Boolean",
+          "config": {
+            "label": "Readers Can Collapse It",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "link_font": {
+          "type": "Select",
+          "config": {
+            "label": "Link Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "link_color": {
+          "type": "Color",
+          "config": {
+            "label": "Link Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "link_hover_color": {
+          "type": "Color",
+          "config": {
+            "label": "Link Hover Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Left Bar Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border Color",
+            "placeholder": "#d6cdbf"
+          }
+        },
+        "corner_radius": {
+          "type": "Select",
+          "config": {
+            "label": "Corners",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "None",
+              "Small",
+              "Large"
+            ]
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

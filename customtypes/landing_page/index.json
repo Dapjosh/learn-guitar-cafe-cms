@@ -34,6 +34,12 @@
             "deliverables": {
               "type": "SharedSlice"
             },
+            "curriculum_breakdown": {
+              "type": "SharedSlice"
+            },
+            "bonus_stack": {
+              "type": "SharedSlice"
+            },
             "thrivecart_checkout": {
               "type": "SharedSlice"
             },

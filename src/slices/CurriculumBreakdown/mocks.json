@@ -1,0 +1,379 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "badge_text": {
+        "__TYPE__": "FieldContent",
+        "value": "Curriculum",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "What you’ll learn inside open G",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "12 modules, from your first slide note to a full arrangement of your own.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "modules": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Slide guitar basics",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "3 lessons · 24 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": true
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Slide technique in open G",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "4 lessons · 32 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": true
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Muting and clean intonation",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "4 lessons · 28 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Vibrato that sings",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "3 lessons · 22 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Classic open G licks",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "5 lessons · 41 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Turnarounds in open G",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "4 lessons · 35 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Rhythm parts and fills",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "4 lessons · 30 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Moving over the IV and V chords",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "3 lessons · 26 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Delta blues in open G",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "5 lessons · 44 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Building your first solo",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "4 lessons · 38 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Full song play-through",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "2 lessons · 18 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Making your own arrangement",
+                  "type": "Text"
+                }
+              ],
+              [
+                "details",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "3 lessons · 25 min",
+                  "type": "Text"
+                }
+              ],
+              [
+                "free_preview",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

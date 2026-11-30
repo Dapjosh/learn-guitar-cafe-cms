@@ -88,6 +88,12 @@
             },
             "lead_form": {
               "type": "SharedSlice"
+            },
+            "curriculum_breakdown": {
+              "type": "SharedSlice"
+            },
+            "bonus_stack": {
+              "type": "SharedSlice"
             }
           }
         }

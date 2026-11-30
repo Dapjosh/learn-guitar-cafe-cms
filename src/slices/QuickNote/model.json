@@ -1,0 +1,348 @@
+{
+  "id": "quick_note",
+  "type": "SharedSlice",
+  "name": "QuickNote",
+  "description": "Highlighted note about the article, or a quote.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Quick Note",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Note card with title, emoji and text",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Quick spec & core principle"
+          }
+        },
+        "emoji_before": {
+          "type": "Text",
+          "config": {
+            "label": "Emoji Before Title",
+            "placeholder": "🛠️"
+          }
+        },
+        "emoji_after": {
+          "type": "Text",
+          "config": {
+            "label": "Emoji After Title",
+            "placeholder": "✍️"
+          }
+        },
+        "icon": {
+          "type": "Image",
+          "config": {
+            "label": "Icon Image (replaces the emoji before the title)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "uppercase_title": {
+          "type": "Boolean",
+          "config": {
+            "label": "Uppercase Title",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "text_font": {
+          "type": "Select",
+          "config": {
+            "label": "Text Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "text_size": {
+          "type": "Select",
+          "config": {
+            "label": "Text Size",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "Small",
+              "Large"
+            ]
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "link_color": {
+          "type": "Color",
+          "config": {
+            "label": "Link Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Left Bar Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "show_accent_bar": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Left Bar",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border Color",
+            "placeholder": "#e2d9cb"
+          }
+        },
+        "corner_radius": {
+          "type": "Select",
+          "config": {
+            "label": "Corners",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "None",
+              "Small",
+              "Large"
+            ]
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "quote",
+      "name": "Quote",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Quote with author",
+      "imageUrl": "",
+      "primary": {
+        "quote": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Quote",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "author": {
+          "type": "Text",
+          "config": {
+            "label": "Author",
+            "placeholder": "Paul Greig"
+          }
+        },
+        "author_role": {
+          "type": "Text",
+          "config": {
+            "label": "Author Role (optional)",
+            "placeholder": "Guitar teacher"
+          }
+        },
+        "author_image": {
+          "type": "Image",
+          "config": {
+            "label": "Author Photo (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Alignment",
+            "placeholder": "",
+            "default_value": "Left",
+            "options": [
+              "Left",
+              "Center"
+            ]
+          }
+        },
+        "show_quote_mark": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Quote Mark",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "italic": {
+          "type": "Boolean",
+          "config": {
+            "label": "Italic",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "text_font": {
+          "type": "Select",
+          "config": {
+            "label": "Quote Font",
+            "placeholder": "",
+            "default_value": "Fraunces",
+            "options": [
+              "Fraunces",
+              "Inter Tight",
+              "Bebas Neue",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "text_size": {
+          "type": "Select",
+          "config": {
+            "label": "Quote Size",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "Medium",
+              "Small"
+            ]
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Quote Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Author Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "link_color": {
+          "type": "Color",
+          "config": {
+            "label": "Link Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Left Bar Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "show_accent_bar": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Left Bar",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border Color",
+            "placeholder": "#e2d9cb"
+          }
+        },
+        "corner_radius": {
+          "type": "Select",
+          "config": {
+            "label": "Corners",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "None",
+              "Small",
+              "Large"
+            ]
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

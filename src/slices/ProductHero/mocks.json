@@ -92,5 +92,247 @@
       }
     },
     "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "videoShowcase",
+    "primary": {
+      "badge_text": {
+        "__TYPE__": "FieldContent",
+        "value": "Lesson overview",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Inside the Slide Guitar Masterclass: Open G Tuning",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Over 20 step-by-step video lessons with fretboard breakdowns and backing tracks, so you build real touch, tone and freedom in open G.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "video_url": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+        }
+      },
+      "poster_image": {
+        "origin": {
+          "id": "main",
+          "url": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1",
+          "width": 1600,
+          "height": 1067
+        },
+        "url": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1",
+        "width": 1600,
+        "height": 1067,
+        "edit": {
+          "zoom": 1,
+          "crop": {
+            "x": 0,
+            "y": 0
+          },
+          "background": "transparent"
+        },
+        "credits": null,
+        "alt": null,
+        "__TYPE__": "ImageContent",
+        "thumbnails": {}
+      },
+      "video_label": {
+        "__TYPE__": "FieldContent",
+        "value": "Lesson 1 · Tuning to open G",
+        "type": "Text"
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "imagePanel",
+    "primary": {
+      "badge_text": {
+        "__TYPE__": "FieldContent",
+        "value": "Instant digital download",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "The Complete Ry Cooder Slide TAB Book",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Ry Cooder's slide style in note-for-note transcriptions of his best-known recordings, with the backing tracks to play them against.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "checklist": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "text",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Over 100 pages of note-for-note slide transcriptions",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "text",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Interactive TABs with accurate audio backing tracks",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "text",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Masterclass notes and a guide to slide tunings",
+                  "type": "Text"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "price": {
+        "__TYPE__": "FieldContent",
+        "value": "$17",
+        "type": "Text"
+      },
+      "price_note": {
+        "__TYPE__": "FieldContent",
+        "value": "one-time payment",
+        "type": "Text"
+      },
+      "buttons": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "label",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Get instant access",
+                  "type": "Text"
+                }
+              ],
+              [
+                "link",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ExternalLink",
+                    "url": "#checkout"
+                  }
+                }
+              ],
+              [
+                "style",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Filled",
+                  "type": "Select"
+                }
+              ],
+              [
+                "show_arrow",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "label",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Look inside the book",
+                  "type": "Text"
+                }
+              ],
+              [
+                "link",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ExternalLink",
+                    "url": "#look-inside"
+                  }
+                }
+              ],
+              [
+                "style",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Outline",
+                  "type": "Select"
+                }
+              ],
+              [
+                "show_arrow",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
   }
 ]

@@ -10,6 +10,8 @@ import leadFormMocks from '@/slices/LeadForm/mocks.json';
 import deliverablesMocks from '@/slices/Deliverables/mocks.json';
 import faqMocks from '@/slices/Faqs/mocks.json';
 import thrivecartMocks from '@/slices/ThriveCartCheckout/mocks.json';
+import curriculumMocks from '@/slices/CurriculumBreakdown/mocks.json';
+import bonusMocks from '@/slices/BonusStack/mocks.json';
 
 /**
  * /products/<uid> — product landing pages, built from "Landing Page" documents in Prismic.
@@ -46,6 +48,8 @@ function fromMock(value: any): any {
       return value.value.map((b: any) => ({ type: b.type, text: b.content.text, spans: b.content.spans || [] }));
     case 'GroupContentType':
       return value.value.map((item: any) => Object.fromEntries(item.value.map(([k, v]: [string, any]) => [k, fromMock(v)])));
+    case 'ImageContent':
+      return { url: value.url, alt: value.alt ?? null, copyright: null, dimensions: { width: value.width, height: value.height } };
     case 'LinkContent':
       return { link_type: 'Web', url: value.value?.url };
     default:
@@ -57,6 +61,10 @@ const sampleSlices = () =>
   [
     ['product_hero', (productHeroMocks as any[])[0]],
     ['lead_form', (leadFormMocks as any[])[0]],
+    ['product_hero', (productHeroMocks as any[]).find((m) => m.variation === 'videoShowcase')],
+    ['curriculum_breakdown', (curriculumMocks as any[])[0]],
+    ['bonus_stack', (bonusMocks as any[])[0]],
+    ['product_hero', (productHeroMocks as any[]).find((m) => m.variation === 'imagePanel')],
     ['deliverables', (deliverablesMocks as any[])[0]],
     ['faqs', (faqMocks as any[]).find((m) => m.variation === 'withImage')],
     ['thrivecart_checkout', (thrivecartMocks as any[])[0]],

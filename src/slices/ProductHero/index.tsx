@@ -14,6 +14,8 @@ import {
   sectionPaddingClass,
   sectionPaddingStyle,
 } from "@components/slice-ui/section-style";
+import { VideoShowcase } from "./VideoShowcase";
+import { ImagePanel } from "./ImagePanel";
 
 import type { JSX } from "react";
 
@@ -48,6 +50,10 @@ const CheckIcon = () => (
  * product image with optional vinyl record, buttons). The sign-up form is the separate Lead Form slice.
  */
 const ProductHero = ({ slice }: ProductHeroProps): JSX.Element => {
+  const variation = slice?.variation as string;
+  if (variation === "videoShowcase") return <VideoShowcase slice={slice} />;
+  if (variation === "imagePanel") return <ImagePanel slice={slice} />;
+
   const primary = (slice?.primary || {}) as any;
   const imageRight = primary.image_position === "Right";
   const showVinyl = primary.show_vinyl !== false;

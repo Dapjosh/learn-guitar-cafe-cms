@@ -1,0 +1,110 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "FieldContent",
+        "value": "Quick spec & core principle",
+        "type": "Text"
+      },
+      "emoji_before": {
+        "__TYPE__": "FieldContent",
+        "value": "🛠️",
+        "type": "Text"
+      },
+      "emoji_after": {
+        "__TYPE__": "FieldContent",
+        "value": "✍️",
+        "type": "Text"
+      },
+      "text": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "list-item",
+            "content": {
+              "text": "Tuning: Open G (D–G–D–G–B–D) — drop 6th, 5th & 1st strings 1 step.",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 0,
+                  "end": 7
+                }
+              ]
+            }
+          },
+          {
+            "type": "list-item",
+            "content": {
+              "text": "Key Frets: Open = G (I) | 5th Fret = C (IV) | 7th Fret = D (V).",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 0,
+                  "end": 10
+                }
+              ]
+            }
+          },
+          {
+            "type": "list-item",
+            "content": {
+              "text": "Setup: Small-body acoustic (e.g. Gretsch Jim Dandy) + 12–52 strings.",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            }
+          },
+          {
+            "type": "list-item",
+            "content": {
+              "text": "Focus: Top 3 strings (G–B–D), stay over fret wires, call & response.",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "quote",
+    "primary": {
+      "quote": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Let the slide rest on the string. Touch, not pressure, gives you the tone.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "author": {
+        "__TYPE__": "FieldContent",
+        "value": "Paul Greig",
+        "type": "Text"
+      },
+      "author_role": {
+        "__TYPE__": "FieldContent",
+        "value": "Learn Guitar Cafe",
+        "type": "Text"
+      }
+    },
+    "items": []
+  }
+]

@@ -36,6 +36,7 @@ export const StyledText = ({ slice, context }: { slice: any; context?: any }): J
     headingColor: primary.heading_color,
     linkColor: primary.link_color || accent,
     size: boxStyle === 'quote' ? 'Large' : primary.text_size,
+    idFor: context?.idFor,
   });
 
   const content = (

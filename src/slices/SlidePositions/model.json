@@ -1,0 +1,268 @@
+{
+  "id": "slide_positions",
+  "type": "SharedSlice",
+  "name": "SlidePositions",
+  "description": "Bar-by-bar chart with chords and slide positions (e.g. a 12-bar blues).",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Bar chart",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title (optional)",
+            "placeholder": ""
+          }
+        },
+        "bars": {
+          "type": "Group",
+          "config": {
+            "label": "Bars",
+            "repeat": true,
+            "fields": {
+              "chord": {
+                "type": "Text",
+                "config": {
+                  "label": "Chord (use % to repeat the previous bar)",
+                  "placeholder": "G7"
+                }
+              },
+              "position": {
+                "type": "Text",
+                "config": {
+                  "label": "Slide Position",
+                  "placeholder": "Open / 12th"
+                }
+              },
+              "highlight": {
+                "type": "Select",
+                "config": {
+                  "label": "Highlight",
+                  "placeholder": "",
+                  "default_value": "None",
+                  "options": [
+                    "None",
+                    "Color 1",
+                    "Color 2"
+                  ]
+                }
+              },
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label (optional, numbered automatically)",
+                  "placeholder": "Bar 1"
+                }
+              }
+            }
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Caption (optional)",
+            "placeholder": ""
+          }
+        },
+        "bars_per_row": {
+          "type": "Select",
+          "config": {
+            "label": "Bars per Row",
+            "placeholder": "",
+            "default_value": "4",
+            "options": [
+              "4",
+              "2",
+              "3",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "bars_per_row_mobile": {
+          "type": "Select",
+          "config": {
+            "label": "Bars per Row on Phones",
+            "placeholder": "",
+            "default_value": "4",
+            "options": [
+              "4",
+              "2",
+              "3",
+              "1"
+            ]
+          }
+        },
+        "show_labels": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Bar Numbers",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "label_prefix": {
+          "type": "Text",
+          "config": {
+            "label": "Bar Number Prefix",
+            "placeholder": "Bar"
+          }
+        },
+        "number_start": {
+          "type": "Number",
+          "config": {
+            "label": "First Bar Number (default 1)",
+            "placeholder": ""
+          }
+        },
+        "label_brackets": {
+          "type": "Boolean",
+          "config": {
+            "label": "Brackets Around Bar Numbers",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "position_brackets": {
+          "type": "Select",
+          "config": {
+            "label": "Brackets Around Positions (Auto: [ ] for chords, ( ) for repeats)",
+            "placeholder": "",
+            "default_value": "Auto",
+            "options": [
+              "Auto",
+              "Square",
+              "Round",
+              "None"
+            ]
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "chord_font": {
+          "type": "Select",
+          "config": {
+            "label": "Chord Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "text_font": {
+          "type": "Select",
+          "config": {
+            "label": "Text Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "label_color": {
+          "type": "Color",
+          "config": {
+            "label": "Bar Number Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "chord_color": {
+          "type": "Color",
+          "config": {
+            "label": "Chord Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "position_color": {
+          "type": "Color",
+          "config": {
+            "label": "Position Color",
+            "placeholder": "#44403c"
+          }
+        },
+        "bar_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Bar Background",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "highlight_1_color": {
+          "type": "Color",
+          "config": {
+            "label": "Highlight Color 1",
+            "placeholder": "#f8d592"
+          }
+        },
+        "highlight_2_color": {
+          "type": "Color",
+          "config": {
+            "label": "Highlight Color 2",
+            "placeholder": "#f3e0cd"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border Color",
+            "placeholder": "#57534e"
+          }
+        },
+        "caption_color": {
+          "type": "Color",
+          "config": {
+            "label": "Caption Color",
+            "placeholder": "#78716c"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

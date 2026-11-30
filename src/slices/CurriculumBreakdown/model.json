@@ -1,0 +1,373 @@
+{
+  "id": "curriculum_breakdown",
+  "type": "SharedSlice",
+  "name": "CurriculumBreakdown",
+  "description": "Numbered list of course modules (title, lessons/duration, free preview pill, play icon) in one or two columns.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Header plus numbered module rows.",
+      "imageUrl": "",
+      "primary": {
+        "badge_text": {
+          "type": "Text",
+          "config": {
+            "label": "Badge Text",
+            "placeholder": "Curriculum"
+          }
+        },
+        "badge_icon_preset": {
+          "type": "Select",
+          "config": {
+            "label": "Badge Icon",
+            "placeholder": "",
+            "default_value": "Dot",
+            "options": [
+              "Dot",
+              "Trophy",
+              "Star",
+              "Music",
+              "None"
+            ]
+          }
+        },
+        "badge_icon": {
+          "type": "Image",
+          "config": {
+            "label": "Badge Icon Image (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "badge_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Background",
+            "placeholder": "#ffffff"
+          }
+        },
+        "badge_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Text Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "badge_icon_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Icon Color",
+            "placeholder": ""
+          }
+        },
+        "badge_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Border",
+            "placeholder": "transparent"
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "single": "heading1,heading2",
+            "label": "Title"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_size": {
+          "type": "Select",
+          "config": {
+            "label": "Title Size",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "multi": "paragraph,strong,em,hyperlink",
+            "label": "Description"
+          }
+        },
+        "description_color": {
+          "type": "Color",
+          "config": {
+            "label": "Description Color",
+            "placeholder": "#78716c"
+          }
+        },
+        "header_alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Header Alignment",
+            "placeholder": "",
+            "default_value": "Center",
+            "options": [
+              "Center",
+              "Left"
+            ]
+          }
+        },
+        "modules": {
+          "type": "Group",
+          "config": {
+            "label": "Modules",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Module Title",
+                  "placeholder": "Slide guitar basics"
+                }
+              },
+              "details": {
+                "type": "Text",
+                "config": {
+                  "label": "Details",
+                  "placeholder": "3 lessons · 24 min"
+                }
+              },
+              "free_preview": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Free Preview?",
+                  "default_value": false,
+                  "placeholder_true": "Yes",
+                  "placeholder_false": "No"
+                }
+              },
+              "preview_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Pill Text (optional, overrides the default)",
+                  "placeholder": "Free preview"
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link (optional: preview video, lesson page or #section)",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        },
+        "columns": {
+          "type": "Select",
+          "config": {
+            "label": "Columns (desktop)",
+            "placeholder": "",
+            "default_value": "2",
+            "options": [
+              "2",
+              "1"
+            ]
+          }
+        },
+        "show_numbers": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Numbers (01, 02…)",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "number_start": {
+          "type": "Number",
+          "config": {
+            "label": "First Number (default 1)",
+            "placeholder": "1"
+          }
+        },
+        "show_play_icon": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Play Icon",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "preview_label": {
+          "type": "Text",
+          "config": {
+            "label": "Free Preview Pill Text",
+            "placeholder": "Free preview"
+          }
+        },
+        "module_title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Module Title Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "module_title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Module Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "details_color": {
+          "type": "Color",
+          "config": {
+            "label": "Details Color",
+            "placeholder": "#78716c"
+          }
+        },
+        "number_color": {
+          "type": "Color",
+          "config": {
+            "label": "Number Color",
+            "placeholder": "#a8a29e"
+          }
+        },
+        "pill_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Pill Background",
+            "placeholder": "rgba(216, 93, 24, 0.14)"
+          }
+        },
+        "pill_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Pill Text Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "icon_color": {
+          "type": "Color",
+          "config": {
+            "label": "Play Icon Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "card_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Row Background",
+            "placeholder": "transparent"
+          }
+        },
+        "card_hover_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Row Hover Background (linked rows)",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "card_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Row Border Color",
+            "placeholder": "#e2d9cb"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#f3efe6"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space Above",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space Below",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Above in px (optional)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Below in px (optional)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

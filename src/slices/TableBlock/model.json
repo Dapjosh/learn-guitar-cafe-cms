@@ -1,0 +1,223 @@
+{
+  "id": "table_block",
+  "type": "SharedSlice",
+  "name": "TableBlock",
+  "description": "Table with editable colours, borders and alignment.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Table",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title (optional)",
+            "placeholder": ""
+          }
+        },
+        "table": {
+          "type": "Table",
+          "config": {
+            "label": "Table"
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Caption (optional)",
+            "placeholder": ""
+          }
+        },
+        "mobile_layout": {
+          "type": "Select",
+          "config": {
+            "label": "On Phones",
+            "placeholder": "",
+            "default_value": "Scroll sideways",
+            "options": [
+              "Scroll sideways",
+              "Stack rows"
+            ]
+          }
+        },
+        "text_align": {
+          "type": "Select",
+          "config": {
+            "label": "Text Alignment",
+            "placeholder": "",
+            "default_value": "Center",
+            "options": [
+              "Center",
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        "cell_spacing": {
+          "type": "Select",
+          "config": {
+            "label": "Cell Spacing",
+            "placeholder": "",
+            "default_value": "Normal",
+            "options": [
+              "Normal",
+              "Compact",
+              "Roomy"
+            ]
+          }
+        },
+        "text_size": {
+          "type": "Select",
+          "config": {
+            "label": "Text Size",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "Small",
+              "Large"
+            ]
+          }
+        },
+        "bold_first_column": {
+          "type": "Boolean",
+          "config": {
+            "label": "Bold First Column",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "bold_text": {
+          "type": "Boolean",
+          "config": {
+            "label": "Bold All Text",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "striped": {
+          "type": "Boolean",
+          "config": {
+            "label": "Striped Rows",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "text_font": {
+          "type": "Select",
+          "config": {
+            "label": "Table Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "header_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Header Background",
+            "placeholder": "#e3d5c5"
+          }
+        },
+        "header_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Header Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "row_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Row Background",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "row_alt_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Striped Row Background",
+            "placeholder": "#f3ebdf"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border Color",
+            "placeholder": "#57534e"
+          }
+        },
+        "corner_radius": {
+          "type": "Select",
+          "config": {
+            "label": "Corners",
+            "placeholder": "",
+            "default_value": "None",
+            "options": [
+              "None",
+              "Small",
+              "Medium",
+              "Large"
+            ]
+          }
+        },
+        "caption_color": {
+          "type": "Color",
+          "config": {
+            "label": "Caption Color",
+            "placeholder": "#78716c"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
