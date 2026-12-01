@@ -1,6 +1,7 @@
 import React from 'react';
 import { chaptersFromGroup, parseVideoSource, urlFromField } from '@components/media/media-utils';
 import { getBunnyChapters } from '@/utils/bunny';
+import { studyCardFileUrls } from '@/utils/bunny-storage';
 import { StudyCardView } from './StudyCardView';
 
 import type { JSX } from 'react';
@@ -17,7 +18,7 @@ export type MediaStudyCardProps = {
 
 /**
  * Component for "MediaStudyCard" Slices: a lesson card with a video (chapter tabs),
- * a play-along audio track (chapters, waveform, tempo) and a practice tab.
+ * a play-along audio track (chapters, waveform, tempo), an interactive Guitar Pro tab and a practice tab.
  * Video chapters come from the CMS, or automatically from Bunny Stream.
  */
 const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<JSX.Element> => {
@@ -29,7 +30,10 @@ const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<
     videoChapters = await getBunnyChapters(video.libraryId, video.id);
   }
 
-  const audioUrl = urlFromField(primary.audio_file);
+  // Uploaded files are served from Bunny once they've been copied there (see /api/bunny-sync)
+  const [audioUrls, gpUrls, backingUrls] = await Promise.all(
+    [primary.audio_file, primary.gp_file, primary.backing_track].map(studyCardFileUrls)
+  );
   const audioChapters = chaptersFromGroup(primary.audio_chapters);
 
   return (
@@ -39,7 +43,9 @@ const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<
       primary={primary}
       video={video}
       videoChapters={videoChapters}
-      audioUrl={audioUrl}
+      audioUrls={audioUrls}
+      gpUrls={gpUrls}
+      backingUrls={backingUrls}
       audioChapters={audioChapters}
       inPost={!!context?.inPost}
     />

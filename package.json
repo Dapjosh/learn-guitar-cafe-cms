@@ -4,6 +4,7 @@
   "dependencies": {
     "@clerk/nextjs": "6.31.4",
     "@clerk/types": "4.81.0",
+    "@coderline/alphatab": "1.9.0",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "5.2.1",
     "@next/bundle-analyzer": "16.2.9",

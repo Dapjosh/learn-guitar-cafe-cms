@@ -530,3 +530,17 @@ summary.lgc-toc__title { cursor: pointer; }
 .lgc-preview-bar { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px 16px; background: #1c1917; color: #f3efe6; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 0.875rem; }
 .lgc-preview-bar a { padding: 4px 14px; border-radius: 999px; background: #d85d18; color: #fff; font-weight: 500; }
 .lgc-preview-bar a:hover { background: #b94c10; }
+
+/* Media Study Card: interactive tab (alphaTab) and backing track button */
+.lgc-sheet { position: relative; margin-top: 20px; padding: 16px 8px; border: 1px solid; border-radius: 8px; min-height: 180px; }
+.lgc-sheet__score { position: relative; width: 100%; }
+.lgc-sheet__score .at-surface { cursor: pointer; }
+.lgc-sheet__loading { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 0.875rem; color: #78716c; pointer-events: none; }
+.lgc-sheet .at-cursor-bar { background: var(--sheet-bar); mix-blend-mode: multiply; }
+.lgc-sheet .at-cursor-beat { background: var(--sheet-cursor); width: 3px; }
+.lgc-sheet .at-highlight * { fill: var(--sheet-cursor); stroke: var(--sheet-cursor); }
+.lgc-download { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 18px; border-width: 1px; border-style: solid; border-radius: 6px; font-size: 0.875rem; font-weight: 500; line-height: 1.2; }
+@media (max-width: 575px) {
+  .lgc-sheet { padding: 12px 2px; }
+  .lgc-download { width: 100%; }
+}

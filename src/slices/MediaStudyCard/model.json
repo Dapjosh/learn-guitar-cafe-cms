@@ -2,7 +2,7 @@
   "id": "media_study_card",
   "type": "SharedSlice",
   "name": "MediaStudyCard",
-  "description": "Lesson card: video with chapters, play-along audio (chapters, waveform, tempo) and practice tab",
+  "description": "Lesson card: video with chapters, play-along audio (chapters, waveform, tempo), interactive Guitar Pro tab, backing track download and practice tab",
   "variations": [
     {
       "id": "default",
@@ -223,6 +223,119 @@
             "placeholder": "100"
           }
         },
+        "gp_file": {
+          "type": "Link",
+          "config": {
+            "label": "Guitar Pro File (.gp - upload it, or link to it on Bunny)",
+            "select": null,
+            "allowTargetBlank": false
+          }
+        },
+        "show_sheet": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Interactive Tab (needs a Guitar Pro file)",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "sheet_label": {
+          "type": "Text",
+          "config": {
+            "label": "Tab Heading (optional)",
+            "placeholder": "Interactive tab"
+          }
+        },
+        "sheet_track": {
+          "type": "Number",
+          "config": {
+            "label": "Track Number in the Guitar Pro File (default 1)",
+            "placeholder": "1"
+          }
+        },
+        "sheet_notation": {
+          "type": "Select",
+          "config": {
+            "label": "Show",
+            "placeholder": "",
+            "default_value": "TAB only",
+            "options": [
+              "TAB only",
+              "TAB + notation"
+            ]
+          }
+        },
+        "sheet_bars_per_row": {
+          "type": "Select",
+          "config": {
+            "label": "Bars per Line (desktop)",
+            "placeholder": "",
+            "default_value": "2",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "sheet_bars_per_row_mobile": {
+          "type": "Select",
+          "config": {
+            "label": "Bars per Line (phones)",
+            "placeholder": "",
+            "default_value": "1",
+            "options": [
+              "1",
+              "2"
+            ]
+          }
+        },
+        "sheet_size": {
+          "type": "Select",
+          "config": {
+            "label": "Tab Size",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "Small",
+              "Large"
+            ]
+          }
+        },
+        "sheet_auto_scroll": {
+          "type": "Boolean",
+          "config": {
+            "label": "Scroll Along While Playing",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "sheet_audio_offset": {
+          "type": "Number",
+          "config": {
+            "label": "Bar 1 Starts at (seconds) - only for files with audio but no sync markers",
+            "placeholder": "0"
+          }
+        },
+        "backing_track": {
+          "type": "Link",
+          "config": {
+            "label": "Backing Track to Download (guitar-free MP3, optional)",
+            "select": null,
+            "allowTargetBlank": false
+          }
+        },
+        "backing_track_label": {
+          "type": "Text",
+          "config": {
+            "label": "Download Button Text",
+            "placeholder": "Download Backing Track"
+          }
+        },
         "show_practice_tab": {
           "type": "Boolean",
           "config": {
@@ -377,6 +490,76 @@
           "type": "Color",
           "config": {
             "label": "Practice Tab Sheet Background",
+            "placeholder": "#ffffff"
+          }
+        },
+        "sheet_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Tab Background",
+            "placeholder": "#ffffff"
+          }
+        },
+        "sheet_note_color": {
+          "type": "Color",
+          "config": {
+            "label": "Tab Notes Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "sheet_line_color": {
+          "type": "Color",
+          "config": {
+            "label": "Tab Lines Color",
+            "placeholder": "#a8a29e"
+          }
+        },
+        "sheet_cursor_color": {
+          "type": "Color",
+          "config": {
+            "label": "Tab Cursor Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "sheet_bar_color": {
+          "type": "Color",
+          "config": {
+            "label": "Current Bar Color",
+            "placeholder": "rgba(232, 176, 75, 0.28)"
+          }
+        },
+        "download_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Download Button Background",
+            "placeholder": "transparent"
+          }
+        },
+        "download_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Download Button Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "download_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Download Button Border",
+            "placeholder": "#1c1917"
+          }
+        },
+        "download_hover_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Download Button Hover Background",
+            "placeholder": "#d85d18"
+          }
+        },
+        "download_hover_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Download Button Hover Text",
             "placeholder": "#ffffff"
           }
         }

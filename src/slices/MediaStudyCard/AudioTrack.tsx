@@ -30,12 +30,21 @@ async function computePeaks(url: string, bars: number): Promise<number[] | null>
   }
 }
 
-export type AudioTrackProps = {
-  src: string;
+/** What the player controls talk to: an audio element, or the sheet's built-in synth. */
+export type Transport = {
+  playing: boolean;
+  time: number;
+  duration: number;
+  tempo: number;
+  setTempo: (update: (tempo: number) => number) => void;
+  toggle: () => void;
+  seek: (seconds: number, play?: boolean) => void;
+};
+
+export type PlaybackBarProps = {
   label: string;
   note?: string | null;
   chapters: Chapter[];
-  showWaveform: boolean;
   showTempo: boolean;
   minTempo: number;
   maxTempo: number;
@@ -43,50 +52,127 @@ export type AudioTrackProps = {
   ChapterTabs?: React.ComponentType<{ chapters: Chapter[]; active: number; onSelect: (i: number) => void; label: string }>;
 };
 
-/**
- * Play-along audio player: play/pause, waveform scrubber, chapters and
- * tempo control that slows down without changing pitch.
- */
-export const AudioTrack = ({ src, label, note, chapters, showWaveform, showTempo, minTempo, maxTempo, colors, ChapterTabs }: AudioTrackProps) => {
+export type AudioTrackProps = PlaybackBarProps & {
+  src: string;
+  /** Other addresses for the same file, tried in order if `src` can't be loaded */
+  fallbackSrcs?: string[];
+  showWaveform: boolean;
+};
+
+/** Plays an audio file: play/pause, seek and pitch-preserving tempo. Render `audio` somewhere on the page. */
+export function useAudioTransport(sources: string[], onError?: () => void) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [tempo, setTempo] = useState(100);
-  const [peaks, setPeaks] = useState<number[] | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const key = sources.join('|');
+  const src = sources[Math.min(attempt, sources.length - 1)] || undefined;
 
   useEffect(() => {
-    if (!showWaveform || !src) return;
-    let cancelled = false;
-    computePeaks(src, BAR_COUNT).then((p) => !cancelled && setPeaks(p));
-    return () => {
-      cancelled = true;
-    };
-  }, [src, showWaveform]);
+    setAttempt(0);
+    setTime(0);
+    setDuration(0);
+  }, [key]);
 
-  useEffect(() => {
+  const applyTempo = () => {
     const a = audioRef.current;
     if (!a) return;
+    // Loading a new file resets playbackRate to defaultPlaybackRate, so set both
+    a.defaultPlaybackRate = tempo / 100;
     a.playbackRate = tempo / 100;
     // Keep the pitch when slowing down (default in modern browsers; set explicitly for Safari)
     (a as any).preservesPitch = true;
     (a as any).webkitPreservesPitch = true;
-  }, [tempo]);
+  };
+  useEffect(applyTempo, [tempo]);
 
   const toggle = () => {
     const a = audioRef.current;
     if (!a) return;
-    if (a.paused) void a.play();
+    if (a.paused) void a.play().catch(() => {});
     else a.pause();
   };
 
   const seek = (seconds: number, play = false) => {
     const a = audioRef.current;
     if (!a) return;
-    a.currentTime = Math.max(0, Math.min(seconds, duration || seconds));
+    a.currentTime = Math.max(0, Math.min(seconds, a.duration || seconds));
     setTime(a.currentTime);
-    if (play) void a.play();
+    if (play) void a.play().catch(() => {});
   };
+
+  const audio = (
+    <audio
+      ref={audioRef}
+      src={src}
+      preload="metadata"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onEnded={() => setPlaying(false)}
+      onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+      onLoadedMetadata={(e) => {
+        setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0);
+        applyTempo();
+      }}
+      onError={(e) => {
+        // Only when the file can't be opened: a hiccup during playback isn't a reason to switch files
+        if (e.currentTarget.readyState > 0 || duration > 0) return;
+        if (attempt + 1 < sources.length) setAttempt(attempt + 1);
+        else if (src) onError?.();
+      }}
+    />
+  );
+  const transport: Transport = { playing, time, duration, tempo, setTempo, toggle, seek };
+  return { transport, audio, audioRef, src };
+}
+
+/** Waveform levels for an audio address (null until read, or when the host doesn't allow it). */
+export function usePeaks(src: string | undefined, enabled: boolean) {
+  const [peaks, setPeaks] = useState<number[] | null>(null);
+  useEffect(() => {
+    setPeaks(null);
+    if (!enabled || !src) return;
+    let cancelled = false;
+    computePeaks(src, BAR_COUNT).then((p) => !cancelled && setPeaks(p));
+    return () => {
+      cancelled = true;
+    };
+  }, [src, enabled]);
+  return peaks;
+}
+
+/**
+ * Play-along audio player: play/pause, waveform scrubber, chapters and
+ * tempo control that slows down without changing pitch.
+ */
+export const AudioTrack = ({ src, fallbackSrcs = [], showWaveform, ...bar }: AudioTrackProps) => {
+  const { transport, audio, src: current } = useAudioTransport([src, ...fallbackSrcs]);
+  const peaks = usePeaks(current, showWaveform);
+  return (
+    <div>
+      {audio}
+      <PlaybackBar {...bar} transport={transport} peaks={peaks} />
+    </div>
+  );
+};
+
+/** The player's controls, shared by the audio track and the interactive tab. */
+export const PlaybackBar = ({
+  label,
+  note,
+  chapters,
+  showTempo,
+  minTempo,
+  maxTempo,
+  colors,
+  ChapterTabs,
+  transport,
+  peaks,
+  disabled = false,
+}: PlaybackBarProps & { transport: Transport; peaks: number[] | null; disabled?: boolean }) => {
+  const { playing, time, duration, tempo, setTempo, toggle, seek } = transport;
 
   const seekFromPointer = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!duration) return;
@@ -114,23 +200,13 @@ export const AudioTrack = ({ src, label, note, chapters, showWaveform, showTempo
         <ChapterTabs chapters={chapters} active={activeChapter} onSelect={(i) => seek(chapters[i].start, true)} label={`${label} chapters`} />
       )}
 
-      <audio
-        ref={audioRef}
-        src={src}
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
-      />
-
       <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
         <button
           type="button"
           onClick={toggle}
+          disabled={disabled}
           aria-label={playing ? 'Pause' : 'Play'}
-          className="shrink-0 w-10 h-10 rounded-md inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="shrink-0 w-10 h-10 rounded-md inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50"
           style={{ backgroundColor: colors.buttonBg, color: colors.buttonIcon }}
         >
           {playing ? (

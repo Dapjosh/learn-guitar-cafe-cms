@@ -6,7 +6,9 @@ import { PrismicRichText } from '@prismicio/react';
 import { PrismicNextImage } from '@prismicio/next';
 import { resolveFontFamily, cn } from '@lgc_cms/util';
 import { embedUrl, formatTime, type Chapter, type VideoSource } from '@components/media/media-utils';
-import { AudioTrack } from './AudioTrack';
+import { AudioTrack, type PlaybackBarProps } from './AudioTrack';
+import { ScoreTrack, type ScoreOptions } from './ScoreTrack';
+import { DownloadButton } from './DownloadButton';
 
 type Props = {
   sliceType: string;
@@ -14,7 +16,10 @@ type Props = {
   primary: any;
   video: VideoSource | null;
   videoChapters: Chapter[];
-  audioUrl: string;
+  /** Each file's addresses, in the order to try them (Bunny copy first when there is one) */
+  audioUrls: string[];
+  gpUrls: string[];
+  backingUrls: string[];
   audioChapters: Chapter[];
   /** Inside a blog post: no section padding/background, fill the article column */
   inPost?: boolean;
@@ -30,9 +35,10 @@ const widths: Record<string, string> = {
  * Client part of the Media Study Card: header, video with chapter tabs,
  * play-along audio track and practice tab.
  */
-export const StudyCardView = ({ sliceType, variation, primary, video, videoChapters, audioUrl, audioChapters, inPost = false }: Props) => {
+export const StudyCardView = ({ sliceType, variation, primary, video, videoChapters, audioUrls, gpUrls, backingUrls, audioChapters, inPost = false }: Props) => {
   const [chapter, setChapter] = useState(0);
   const [startAt, setStartAt] = useState<number | null>(null); // set when a chapter is chosen (iframe reloads there)
+  const [scoreFailed, setScoreFailed] = useState(false);
   const fileRef = useRef<HTMLVideoElement>(null);
 
   const c = {
@@ -102,16 +108,66 @@ export const StudyCardView = ({ sliceType, variation, primary, video, videoChapt
   };
 
   const showVideo = !!video && primary.show_video !== false;
-  const showAudio = !!audioUrl && primary.show_audio !== false;
+  // Interactive tab from a Guitar Pro file: replaces the plain audio player and the tab image
+  const showScore = gpUrls.length > 0 && primary.show_sheet !== false && !scoreFailed;
+  const showAudio = !showScore && audioUrls.length > 0 && primary.show_audio !== false;
   const hasTabImage = isFilled.image(primary.practice_tab_image);
   const hasTabText = isFilled.richText(primary.practice_tab_text);
-  const showPractice = primary.show_practice_tab !== false && (hasTabImage || hasTabText);
+  const showPractice = !showScore && primary.show_practice_tab !== false && (hasTabImage || hasTabText);
 
   const sectionHeading = (text: string) => (
     <p className="text-sm font-medium mb-3" style={{ color: c.title }}>
       {text}
     </p>
   );
+
+  const bar: PlaybackBarProps = {
+    label: primary.audio_title || 'Play-along track',
+    note: primary.audio_note ?? 'MP3 · slow down without changing pitch',
+    chapters: audioChapters,
+    showTempo: primary.show_tempo !== false,
+    minTempo: typeof primary.min_tempo === 'number' ? Math.max(25, primary.min_tempo) : 50,
+    maxTempo: typeof primary.max_tempo === 'number' ? Math.min(200, primary.max_tempo) : 100,
+    colors: { accent: c.accent, muted: c.muted, text: c.title, meta: c.text, tabBorder: c.tabBorder, buttonBg: c.buttonBg, buttonIcon: c.buttonIcon, tempoBg: c.tempoBg },
+    ChapterTabs,
+  };
+  const scoreOptions: ScoreOptions = {
+    track: typeof primary.sheet_track === 'number' ? primary.sheet_track : 1,
+    showNotation: primary.sheet_notation === 'TAB + notation',
+    barsPerRow: Number(primary.sheet_bars_per_row) || 2,
+    barsPerRowMobile: Number(primary.sheet_bars_per_row_mobile) || 1,
+    scale: ({ small: 0.8, large: 1.2 } as Record<string, number>)[String(primary.sheet_size || '').toLowerCase()] || 1,
+    autoScroll: primary.sheet_auto_scroll !== false,
+    audioOffset: typeof primary.sheet_audio_offset === 'number' ? primary.sheet_audio_offset : 0,
+    colors: {
+      sheetBg: primary.sheet_bg_color || '#ffffff',
+      notes: primary.sheet_note_color || '#1c1917',
+      lines: primary.sheet_line_color || '#a8a29e',
+      cursor: primary.sheet_cursor_color || '#d85d18',
+      bar: primary.sheet_bar_color || 'rgba(232, 176, 75, 0.28)',
+      border: c.divider,
+    },
+  };
+  const downloadButton =
+    backingUrls.length > 0 ? (
+      <div className="mt-5">
+        <DownloadButton
+          urls={backingUrls}
+          label={primary.backing_track_label || 'Download Backing Track'}
+          name={primary.backing_track?.name}
+          style={
+            {
+              '--btn-bg': primary.download_bg_color || 'transparent',
+              '--btn-text': primary.download_text_color || '#1c1917',
+              '--btn-border': primary.download_border_color || '#1c1917',
+              '--btn-hover-bg': primary.download_hover_bg_color || '#d85d18',
+              '--btn-hover-text': primary.download_hover_text_color || '#ffffff',
+              '--btn-hover-border': primary.download_hover_bg_color || '#d85d18',
+            } as React.CSSProperties
+          }
+        />
+      </div>
+    ) : null;
 
   return (
     <section
@@ -166,23 +222,30 @@ export const StudyCardView = ({ sliceType, variation, primary, video, videoChapt
           </div>
         )}
 
-        {/* Play-along audio */}
-        {showAudio && (
+        {/* Play-along audio, with the interactive tab below when there is a Guitar Pro file */}
+        {(showScore || showAudio) && (
           <div className={cn('mt-6', showVideo && 'pt-6 border-t')} style={{ borderColor: c.divider }}>
-            <AudioTrack
-              src={audioUrl}
-              label={primary.audio_title || 'Play-along track'}
-              note={primary.audio_note ?? 'MP3 · slow down without changing pitch'}
-              chapters={audioChapters}
-              showWaveform={primary.show_waveform !== false}
-              showTempo={primary.show_tempo !== false}
-              minTempo={typeof primary.min_tempo === 'number' ? Math.max(25, primary.min_tempo) : 50}
-              maxTempo={typeof primary.max_tempo === 'number' ? Math.min(200, primary.max_tempo) : 100}
-              colors={{ accent: c.accent, muted: c.muted, text: c.title, meta: c.text, tabBorder: c.tabBorder, buttonBg: c.buttonBg, buttonIcon: c.buttonIcon, tempoBg: c.tempoBg }}
-              ChapterTabs={ChapterTabs}
-            />
+            {showScore ? (
+              <ScoreTrack
+                gpUrls={gpUrls}
+                options={scoreOptions}
+                bar={bar}
+                synthNote={primary.audio_note ?? 'Slow down without changing pitch'}
+                showWaveform={primary.show_waveform !== false}
+                onFailed={() => setScoreFailed(true)}
+                heading={primary.sheet_label ? <div className="mt-6">{sectionHeading(primary.sheet_label)}</div> : null}
+              >
+                {downloadButton}
+              </ScoreTrack>
+            ) : (
+              <>
+                <AudioTrack {...bar} src={audioUrls[0]} fallbackSrcs={audioUrls.slice(1)} showWaveform={primary.show_waveform !== false} />
+                {downloadButton}
+              </>
+            )}
           </div>
         )}
+        {!showScore && !showAudio && downloadButton}
 
         {/* Practice tab */}
         {showPractice && (
