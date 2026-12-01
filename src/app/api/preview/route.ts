@@ -1,20 +1,22 @@
 import { NextRequest } from 'next/server';
-import { draftMode } from 'next/headers';
-import { redirect, unstable_rethrow } from 'next/navigation';
+import { cookies, draftMode } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { cookie } from '@prismicio/client';
 import { redirectToPreviewURL } from '@prismicio/next';
 
 import { createClient, repositoryName } from '../../../prismicio';
+import { findPreviewPage } from '../../../utils/preview-page';
 
 // A preview must never be answered from a cache
 export const dynamic = 'force-dynamic';
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Shown instead of an error page when Prismic refuses a preview link, with the reason. */
-const refused = (title: string, help: string, reason: string) =>
+/** A plain message page for editors, with the reason. */
+const message = (title: string, help: string, reason: string, status = 410) =>
   new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3efe6;color:#1c1917;font-family:system-ui,sans-serif"><main style="max-width:460px;padding:24px;text-align:center"><h1 style="font-size:1.75rem">${escapeHtml(title)}</h1><p style="line-height:1.6;color:#57534e">${escapeHtml(help)}</p><p style="font-size:0.8rem;line-height:1.5;color:#78716c">Details: ${escapeHtml(reason)}</p><a href="/" style="color:#d85d18">Go to the website</a></main></body></html>`,
-    { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
   );
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -62,22 +64,27 @@ export async function GET(request: NextRequest) {
       console.error(`[preview] ${check.state}: ${check.reason} (repository ${repositoryName}, token length ${token.length}, has preview id ${token.includes('websitePreviewId=')})`);
     }
     if (check.state === 'expired') {
-      return refused('This preview link has expired', 'Open the document in Prismic and press Preview to get a new link.', check.reason);
+      return message('This preview link has expired', 'Open the document in Prismic and press Preview to get a new link.', check.reason);
     }
     if (check.state === 'invalid') {
-      return refused('This preview link isn’t complete', 'Open the preview from the Preview button in Prismic instead of pasting the address.', check.reason);
+      return message('This preview link isn’t complete', 'Open the preview from the Preview button in Prismic instead of pasting the address.', check.reason);
     }
     // "unknown": Prismic couldn't be checked, so let the preview try anyway
+
+    const page = await findPreviewPage(token, request.nextUrl.searchParams.get('documentId'));
+    console.log(`[preview] opening ${page.path ?? '(no page found)'}: ${page.reason}`);
+
+    (await cookies()).set(cookie.preview, token);
+    (await draftMode()).enable();
+    if (page.path) redirect(page.path);
+    return message(
+      'Preview started, but the page wasn’t found',
+      'The draft may not be saved yet, may need a UID, or may be a type without its own page. You can browse the website to see your drafts.',
+      page.reason,
+      200
+    );
   }
 
-  try {
-    return await redirectToPreviewURL({ client: createClient(), request });
-  } catch (error) {
-    unstable_rethrow(error); // the redirect itself
-    // Message only: the full error can contain draft content
-    console.error('[preview] Could not find the page:', error instanceof Error ? error.message : 'unknown error');
-    // The preview itself is valid (its cookie is set), so start it on the home page
-    (await draftMode()).enable();
-    redirect('/');
-  }
+  // Started by the Prismic toolbar, for the page that's already open
+  return redirectToPreviewURL({ client: createClient(), request });
 }

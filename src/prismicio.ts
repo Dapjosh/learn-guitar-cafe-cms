@@ -14,7 +14,7 @@ export const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || con
  * {@link https://prismic.io/docs/route-resolver#route-resolver}
  */
 // TODO: Update the routes array to match your project's route structure.
-const routes: prismic.ClientConfig['routes'] = [
+export const routes: { type: string; path: string; uid?: string }[] = [
   { type: 'home', path: '/', uid: 'home' },
   { type: 'page', path: '/:uid' },
   { type: 'contact', path: '/contact' },
@@ -45,13 +45,12 @@ const cachedFetch = async (url: string, init?: any): Promise<Response> => {
   // Preview drafts change while they're being edited, so they're never cached
   if (searchParams.get('ref')?.includes('websitePreviewId=')) {
     const { next: _next, ...rest } = init || {};
-    const isRefused = (r: Response) => r.status === 404 || r.status === 410;
     let response = await fetch(url, { ...rest, cache: 'no-store' });
-    if (!isRefused(response)) return response;
+    if (response.ok) return response;
 
-    // Prismic's CDN can repeat an old refusal for a few seconds: ask Prismic directly
+    // Prismic's CDN can repeat an old error for a few seconds: ask Prismic directly
     response = await fetch(url.replace('.cdn.prismic.io/', '.prismic.io/'), { ...rest, cache: 'no-store' });
-    if (!isRefused(response)) return response;
+    if (response.status !== 404 && response.status !== 410) return response;
 
     // The preview session ended: show the published content instead of an error
     const api = await fetch(`${origin}/api/v2`, { cache: 'no-store' }).then((r) => r.json());
