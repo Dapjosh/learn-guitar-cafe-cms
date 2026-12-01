@@ -18,6 +18,7 @@ const routes: prismic.ClientConfig['routes'] = [
   { type: 'home', path: '/', uid: 'home' },
   { type: 'page', path: '/:uid' },
   { type: 'contact', path: '/contact' },
+  { type: 'blog', path: '/blog/lessons' },
   { type: 'blog_post', path: '/blog/lessons/:uid' },
   { type: 'courses_page', path: '/all-courses' },
   { type: 'my_story_page', path: '/my-story' },
@@ -38,8 +39,23 @@ const VERSION_MAX_AGE = 30;
  * Cached fetch for production. Prismic's `/api/v2` address says which version of the content is
  * current, so it expires quickly. Content itself is requested per version and can stay cached.
  */
-const cachedFetch = (url: string, init?: any) => {
-  const isVersionCheck = init?.cache === 'force-cache' && new URL(url).pathname.replace(/\/$/, '').endsWith('/api/v2');
+const cachedFetch = async (url: string, init?: any): Promise<Response> => {
+  const { searchParams, pathname, origin } = new URL(url);
+
+  // Preview drafts change while they're being edited, so they're never cached
+  if (searchParams.get('ref')?.includes('websitePreviewId=')) {
+    const { next: _next, ...rest } = init || {};
+    const response = await fetch(url, { ...rest, cache: 'no-store' });
+    if (response.status !== 404 && response.status !== 410) return response;
+
+    // The preview session ended: show the published content instead of an error
+    const api = await fetch(`${origin}/api/v2`, { cache: 'no-store' }).then((r) => r.json());
+    const published = new URL(url);
+    published.searchParams.set('ref', api.refs.find((r: any) => r.isMasterRef).ref);
+    return fetch(published.toString(), { ...rest, cache: 'no-store' });
+  }
+
+  const isVersionCheck = init?.cache === 'force-cache' && pathname.replace(/\/$/, '').endsWith('/api/v2');
   if (!isVersionCheck) return fetch(url, init);
   // `cache` and `next.revalidate` can't be combined, so drop force-cache here
   const { cache: _cache, ...rest } = init;

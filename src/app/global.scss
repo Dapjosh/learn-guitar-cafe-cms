@@ -525,3 +525,8 @@ summary.lgc-toc__title { cursor: pointer; }
   .lgc-table__scroll--stack tr > [data-label]::before { content: attr(data-label); font-weight: 600; text-align: left; }
 }
 
+
+/* Shown to editors while they preview a Prismic draft */
+.lgc-preview-bar { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px 16px; background: #1c1917; color: #f3efe6; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 0.875rem; }
+.lgc-preview-bar a { padding: 4px 14px; border-radius: 999px; background: #d85d18; color: #fff; font-weight: 500; }
+.lgc-preview-bar a:hover { background: #b94c10; }

@@ -12,7 +12,9 @@ import {
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { createClient, repositoryName } from '@/prismicio';
 import { asLink, isFilled } from '@prismicio/client';
+import { PrismicPreview } from '@prismicio/next';
 import { Metadata, ResolvingMetadata } from 'next';
+import { draftMode } from 'next/headers';
 import { getSiteIcon, siteIconLinks } from '@/utils/site-icon';
 import { CookieConsent } from '@lgc_cms/features';
 import ClientProviders from '@components/clientProvider';
@@ -184,6 +186,7 @@ export default async function RootLayout(props: {
     .getSingle('settings')
     .then((d) => d.data)
     .catch(() => null)) as any;
+  const isPreview = (await draftMode()).isEnabled;
   const privacyLink = settingsData?.privacy_policy_link;
   const privacyHref = isFilled.link(privacyLink) ? (asLink(privacyLink) as string | null) : null;
 
@@ -206,7 +209,17 @@ export default async function RootLayout(props: {
         />
       </head>
       <body className={'bg-background min-h-screen font-sans antialiased'}>
+        {isPreview && (
+          <div className="lgc-preview-bar" role="status">
+            <span>Previewing a draft</span>
+            <a href="/api/exit-preview?redirect=1">Exit preview</a>
+          </div>
+        )}
         <ClientProviders>{props.children}</ClientProviders>
+        {/* Draft previews: only loaded during a preview, so visitors never download the Prismic toolbar */}
+        {isPreview && (
+          <PrismicPreview repositoryName={repositoryName} />
+        )}
         {/* Cookie consent */}
         <CookieConsent
           message={settingsData?.cookie_message}
