@@ -2,8 +2,19 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import type * as AlphaTab from '@coderline/alphatab';
-import { PlaybackBar, useAudioTransport, usePeaks, type PlaybackBarProps, type Transport } from './AudioTrack';
-import { ALPHATAB_BASE, audioMime, fetchFirst, loadAlphaTab } from './alphatab-loader';
+import {
+  PlaybackBar,
+  useAudioTransport,
+  usePeaks,
+  type PlaybackBarProps,
+  type Transport,
+} from './AudioTrack';
+import {
+  ALPHATAB_BASE,
+  audioMime,
+  fetchFirst,
+  loadAlphaTab,
+} from './alphatab-loader';
 
 export type ScoreOptions = {
   /** 1-based track number in the Guitar Pro file */
@@ -15,7 +26,14 @@ export type ScoreOptions = {
   autoScroll: boolean;
   /** Where Bar 1 starts in the audio (seconds). Only used when the file has no sync markers. */
   audioOffset: number;
-  colors: { sheetBg: string; notes: string; lines: string; cursor: string; bar: string; border: string };
+  colors: {
+    sheetBg: string;
+    notes: string;
+    lines: string;
+    cursor: string;
+    bar: string;
+    border: string;
+  };
 };
 
 type Props = {
@@ -43,7 +61,16 @@ const SMALL_SHEET = 560; // px: below this the phone bars-per-line setting appli
  * the file's sync markers. (alphaTab's own player starts at the first marker, which would skip a
  * recorded count-in.) Without audio, alphaTab's synth plays the tab.
  */
-export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, heading, children, onFailed }: Props) => {
+export const ScoreTrack = ({
+  gpUrls,
+  options,
+  bar,
+  synthNote,
+  showWaveform,
+  heading,
+  children,
+  onFailed,
+}: Props) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<AlphaTab.AlphaTabApi | null>(null);
@@ -53,8 +80,13 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
   const [ready, setReady] = useState(false);
 
   // Embedded audio this browser can't play: use the synth instead
-  const audio = useAudioTransport(blobUrl ? [blobUrl] : [], () => setForceSynth(true));
-  const peaks = usePeaks(blobUrl || undefined, showWaveform && phase === 'audio');
+  const audio = useAudioTransport(blobUrl ? [blobUrl] : [], () =>
+    setForceSynth(true)
+  );
+  const peaks = usePeaks(
+    blobUrl || undefined,
+    showWaveform && phase === 'audio'
+  );
 
   const [synth, setSynth] = useState({ playing: false, time: 0, duration: 0 });
   const tempo = audio.transport.tempo;
@@ -67,7 +99,10 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
   useEffect(() => {
     const root = rootRef.current;
     if (!root || phase !== 'idle') return;
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setPhase('loading'), { rootMargin: '600px' });
+    const io = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && setPhase('loading'),
+      { rootMargin: '600px' }
+    );
     io.observe(root);
     return () => io.disconnect();
   }, [phase]);
@@ -87,17 +122,25 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
     setReady(false);
 
     (async () => {
-      const [at, bytes] = await Promise.all([loadAlphaTab(), fetchFirst(gpUrls, abort.signal)]);
+      const [at, bytes] = await Promise.all([
+        loadAlphaTab(),
+        fetchFirst(gpUrls, abort.signal),
+      ]);
       if (abort.signal.aborted) return;
 
-      const perRow = () => (host.clientWidth < SMALL_SHEET ? o.barsPerRowMobile : o.barsPerRow);
+      const perRow = () =>
+        host.clientWidth < SMALL_SHEET ? o.barsPerRowMobile : o.barsPerRow;
       const settings = new at.Settings();
-      settings.core.scriptFile = new URL(`${ALPHATAB_BASE}/alphaTab.min.js`, window.location.href).href;
+      settings.core.scriptFile = new URL(
+        `${ALPHATAB_BASE}/alphaTab.min.js`,
+        window.location.href
+      ).href;
       settings.core.fontDirectory = `${ALPHATAB_BASE}/font/`;
       settings.display.barsPerRow = perRow();
       settings.display.scale = o.scale;
       settings.display.padding = [16, 8]; // room for the bar numbers
       settings.notation.rhythmMode = at.TabRhythmMode.ShowWithBars;
+      settings.notation.rhythmHeight = 3;
       const color = (value: string) => at.model.Color.fromJson(value);
       const res = settings.display.resources;
       for (const [key, value] of [
@@ -111,7 +154,15 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
         if (parsed) (res as any)[key] = parsed;
       }
       // The card already shows the title
-      for (const el of ['ScoreTitle', 'ScoreSubTitle', 'ScoreArtist', 'ScoreAlbum', 'ScoreWords', 'ScoreMusic', 'ScoreWordsAndMusic'] as const) {
+      for (const el of [
+        'ScoreTitle',
+        'ScoreSubTitle',
+        'ScoreArtist',
+        'ScoreAlbum',
+        'ScoreWords',
+        'ScoreMusic',
+        'ScoreWordsAndMusic',
+      ] as const) {
         settings.notation.elements.set(at.NotationElement[el], false);
       }
       settings.player.enableCursor = true;
@@ -120,7 +171,8 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
       settings.player.scrollMode = at.ScrollMode.Off; // handled below, below the sticky menu
 
       const score = at.importer.ScoreLoader.loadScoreFromBytes(bytes, settings);
-      const track = score.tracks[Math.min(Math.max(1, o.track), score.tracks.length) - 1];
+      const track =
+        score.tracks[Math.min(Math.max(1, o.track), score.tracks.length) - 1];
       for (const staff of track.staves) {
         // Drums and other parts without strings can only be shown as notation
         if (!staff.isStringed) continue;
@@ -130,8 +182,11 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
 
       const raw = forceSynth ? undefined : score.backingTrack?.rawAudioFile;
       const useAudio = !!raw && raw.length > 0;
-      settings.player.playerMode = useAudio ? at.PlayerMode.EnabledExternalMedia : at.PlayerMode.EnabledSynthesizer;
-      if (!useAudio) settings.player.soundFont = `${ALPHATAB_BASE}/soundfont/sonivox.sf3`;
+      settings.player.playerMode = useAudio
+        ? at.PlayerMode.EnabledExternalMedia
+        : at.PlayerMode.EnabledSynthesizer;
+      if (!useAudio)
+        settings.player.soundFont = `${ALPHATAB_BASE}/soundfont/sonivox.sf3`;
 
       api = new at.AlphaTabApi(host, settings);
       apiRef.current = api;
@@ -150,7 +205,11 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
       const tickOf = (beat: AlphaTab.model.Beat) => {
         const cache = current.tickCache;
         if (!cache) return null;
-        return cache.getMasterBarStart(beat.voice.bar.masterBar) + (cache.getRelativeBeatPlaybackRange(beat)?.startTick ?? beat.playbackStart);
+        return (
+          cache.getMasterBarStart(beat.voice.bar.masterBar) +
+          (cache.getRelativeBeatPlaybackRange(beat)?.startTick ??
+            beat.playbackStart)
+        );
       };
       api.beatMouseUp.on((beat) => {
         const tick = beat ? tickOf(beat) : null;
@@ -161,14 +220,21 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
       });
 
       if (useAudio) {
-        objectUrl = URL.createObjectURL(new Blob([raw!.slice()], { type: audioMime(raw!) }));
+        objectUrl = URL.createObjectURL(
+          new Blob([raw!.slice()], { type: audioMime(raw!) })
+        );
         setBlobUrl(objectUrl);
 
-        const markers = score.masterBars.flatMap((b) => b.syncPoints || []).map((p) => p.syncPointValue?.millisecondOffset ?? 0);
+        const markers = score.masterBars
+          .flatMap((b) => b.syncPoints || [])
+          .map((p) => p.syncPointValue?.millisecondOffset ?? 0);
         const hasMarkers = markers.length > 0;
         const offset = hasMarkers ? 0 : Math.max(0, o.audioOffset) * 1000;
         const startMs = hasMarkers ? Math.max(0, Math.min(...markers)) : offset;
-        const output = () => current.player?.output as AlphaTab.synth.IExternalMediaSynthOutput | undefined;
+        const output = () =>
+          current.player?.output as
+            | AlphaTab.synth.IExternalMediaSynthOutput
+            | undefined;
 
         // Our audio element is the master: alphaTab only moves it when a bar is clicked
         const handler: AlphaTab.synth.IExternalMediaHandler = {
@@ -200,7 +266,8 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
           const ms = el.currentTime * 1000;
           // During the count-in the cursor waits at Bar 1
           const moving = !el.paused && !el.ended && ms >= startMs;
-          const isPlaying = current.playerState === at.synth.PlayerState.Playing;
+          const isPlaying =
+            current.playerState === at.synth.PlayerState.Playing;
           if (moving && !isPlaying) current.play();
           if (!moving && isPlaying) current.pause();
           out.updatePosition(Math.max(ms, startMs) - offset);
@@ -208,10 +275,19 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
         setPhase('audio');
       } else {
         live.current.sync = () => {};
-        api.playerStateChanged.on((e) => setSynth((s) => ({ ...s, playing: e.state === at.synth.PlayerState.Playing })));
+        api.playerStateChanged.on((e) =>
+          setSynth((s) => ({
+            ...s,
+            playing: e.state === at.synth.PlayerState.Playing,
+          }))
+        );
         api.playerPositionChanged.on((e) => {
           const speed = current.playbackSpeed || 1;
-          setSynth((s) => ({ ...s, time: (e.currentTime * speed) / 1000, duration: (e.endTime * speed) / 1000 }));
+          setSynth((s) => ({
+            ...s,
+            time: (e.currentTime * speed) / 1000,
+            duration: (e.endTime * speed) / 1000,
+          }));
         });
         setPhase('synth');
       }
@@ -234,7 +310,10 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
       api.renderScore(score, [track.index]);
     })().catch((error) => {
       if (abort.signal.aborted) return;
-      console.error('[study card] The Guitar Pro file could not be shown:', error instanceof Error ? error.message : error);
+      console.error(
+        '[study card] The Guitar Pro file could not be shown:',
+        error instanceof Error ? error.message : error
+      );
       live.current.onFailed();
     });
 
@@ -257,7 +336,13 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
     const el = audioRef.current;
     if (phase !== 'audio' || !el) return;
     const sync = () => live.current.sync();
-    const events = ['play', 'pause', 'seeked', 'ended', 'loadedmetadata'] as const;
+    const events = [
+      'play',
+      'pause',
+      'seeked',
+      'ended',
+      'loadedmetadata',
+    ] as const;
     events.forEach((name) => el.addEventListener(name, sync));
     const timer = window.setInterval(() => !el.paused && sync(), 50);
     return () => {
@@ -313,7 +398,11 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
       if (!cursor || Date.now() < pausedUntil) return;
       const box = cursor.getBoundingClientRect();
       const menu = 130;
-      if (box.height === 0 || (box.top >= menu && box.bottom <= window.innerHeight - 24)) return;
+      if (
+        box.height === 0 ||
+        (box.top >= menu && box.bottom <= window.innerHeight - 24)
+      )
+        return;
       pausedUntil = Date.now() + 900; // let the smooth scroll finish
       window.scrollBy({ top: box.top - menu - 24, behavior: 'smooth' });
     }, 300);
@@ -328,19 +417,38 @@ export const ScoreTrack = ({ gpUrls, options, bar, synthNote, showWaveform, head
   return (
     <div ref={rootRef}>
       {audio.audio}
-      <PlaybackBar {...bar} note={phase === 'synth' ? synthNote : bar.note} transport={transport} peaks={phase === 'audio' ? peaks : null} disabled={!ready} />
+      <PlaybackBar
+        {...bar}
+        note={phase === 'synth' ? synthNote : bar.note}
+        transport={transport}
+        peaks={phase === 'audio' ? peaks : null}
+        disabled={!ready}
+      />
       {children}
       {heading}
       <div
         className="lgc-sheet"
-        style={{ backgroundColor: c.sheetBg, borderColor: c.border, '--sheet-cursor': c.cursor, '--sheet-bar': c.bar, '--sheet-notes': c.notes } as React.CSSProperties}
+        style={
+          {
+            backgroundColor: c.sheetBg,
+            borderColor: c.border,
+            '--sheet-cursor': c.cursor,
+            '--sheet-bar': c.bar,
+            '--sheet-notes': c.notes,
+          } as React.CSSProperties
+        }
       >
         {!ready && (
           <p className="lgc-sheet__loading" role="status">
             Loading tab…
           </p>
         )}
-        <div ref={sheetRef} className="lgc-sheet__score" aria-label="Guitar tab. Click a bar to jump to it." role="group" />
+        <div
+          ref={sheetRef}
+          className="lgc-sheet__score"
+          aria-label="Guitar tab. Click a bar to jump to it."
+          role="group"
+        />
       </div>
     </div>
   );
