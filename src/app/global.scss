@@ -532,7 +532,7 @@ summary.lgc-toc__title { cursor: pointer; }
 .lgc-preview-bar a:hover { background: #b94c10; }
 
 /* Media Study Card: interactive tab (alphaTab) and backing track button */
-.lgc-sheet { position: relative; margin-top: 20px; padding: 16px 8px; border: 1px solid; border-radius: 8px; min-height: 180px; }
+.lgc-sheet { position: relative; isolation: isolate; margin-top: 20px; padding: 16px 8px; border: 1px solid; border-radius: 8px; min-height: 180px; }
 .lgc-sheet__score { position: relative; width: 100%; }
 .lgc-sheet__score .at-surface { cursor: pointer; }
 .lgc-sheet__loading { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 0.875rem; color: #78716c; pointer-events: none; }
@@ -540,7 +540,13 @@ summary.lgc-toc__title { cursor: pointer; }
 .lgc-sheet .at-cursor-beat { background: var(--sheet-cursor); width: 3px; }
 .lgc-sheet .at-highlight * { fill: var(--sheet-cursor); stroke: var(--sheet-cursor); }
 .lgc-download { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 18px; border-width: 1px; border-style: solid; border-radius: 6px; font-size: 0.875rem; font-weight: 500; line-height: 1.2; }
+.lgc-downloads { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 24px -20px -20px; padding: 14px 20px; border-top: 1px solid; border-radius: 0 0 12px 12px; }
+.lgc-downloads__label { margin: 0; font-size: 0.8125rem; }
+.lgc-downloads__buttons { display: flex; gap: 8px; margin-left: auto; }
+.lgc-downloads .lgc-download { min-height: 38px; padding: 6px 14px; font-size: 0.8125rem; white-space: nowrap; }
+@media (min-width: 576px) { .lgc-downloads { margin: 32px -32px -32px; padding: 16px 32px; } }
 @media (max-width: 575px) {
   .lgc-sheet { padding: 12px 2px; }
-  .lgc-download { width: 100%; }
+  .lgc-downloads__buttons { width: 100%; margin-left: 0; }
+  .lgc-downloads .lgc-download { flex: 1 1 0; min-width: 0; padding: 6px 8px; white-space: normal; text-align: center; }
 }

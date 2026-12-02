@@ -21,10 +21,14 @@ In the Media Study Card slice:
 | Bars per Line | Separate settings for desktop and phones |
 | Scroll Along While Playing | Keeps the current bar on screen |
 | Audio Chapters | Times are in the audio, so **include the count-in** |
-| Backing Track to Download | Optional guitar-free MP3. Adds the download button |
+| Backing Track to Download | Optional guitar-free MP3 |
+| PDF to Download | Optional, e.g. the tab as a PDF |
+| Downloads Bar Text | Optional text beside the buttons, e.g. "Practise offline" |
 | Bar 1 Starts at | Only for files with audio but no sync points |
 
 If Prismic refuses a `.gp` upload, rename the file from `.gp` to `.zip` and upload that. It works the same.
+
+Both downloads appear side by side in a bar at the bottom of the card, below the tab.
 
 When a Guitar Pro file is set, its own audio plays and the **Audio File** and **Practice Tab** fields are kept as a backup. They show only if the Guitar Pro file can't be opened.
 
@@ -48,7 +52,7 @@ The small "♪ alphaTab.net" on longer tabs is alphaTab's credit. It must stay v
 ### 1. Bunny
 1. Create a **Storage Zone**, or use an existing one, connected to the pull zone (`learn-guitar-cafe.b-cdn.net`). The pull zone's origin must be this storage zone.
 2. Copy its name and **password** (Storage → FTP & API access). The read-only password won't work.
-3. In the pull zone's CORS settings, add `gp, gp3, gp4, gp5, gpx, zip, mp3` to the allowed extensions.
+3. In the pull zone's CORS settings, add `gp, gp3, gp4, gp5, gpx, zip, mp3, pdf` to the allowed extensions.
 
 ### 2. Netlify environment variables
 
@@ -87,7 +91,7 @@ curl -X POST https://lgc-cms.netlify.app/api/bunny-sync \
 ```
 
 ### How it behaves
-- Only the Media Study Card's Guitar Pro, audio and backing track files are copied. Videos, web links and other slices are ignored.
+- Only the Media Study Card's Guitar Pro, audio, backing track and PDF files are copied. Videos, web links and other slices are ignored.
 - The limit is 100 MB per file.
 - Copies are stored in `media-study-cards/` and never deleted, including after a document is unpublished. A replaced file gets a new folder.
 - alphaTab's files are in `public/alphatab/<version>/`. After upgrading the package, run `node scripts/copy-alphatab.mjs` and update `ALPHATAB_VERSION` in `src/slices/MediaStudyCard/alphatab-loader.ts`.

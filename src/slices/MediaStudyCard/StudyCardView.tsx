@@ -20,6 +20,7 @@ type Props = {
   audioUrls: string[];
   gpUrls: string[];
   backingUrls: string[];
+  pdfUrls: string[];
   audioChapters: Chapter[];
   /** Inside a blog post: no section padding/background, fill the article column */
   inPost?: boolean;
@@ -35,7 +36,7 @@ const widths: Record<string, string> = {
  * Client part of the Media Study Card: header, video with chapter tabs,
  * play-along audio track and practice tab.
  */
-export const StudyCardView = ({ sliceType, variation, primary, video, videoChapters, audioUrls, gpUrls, backingUrls, audioChapters, inPost = false }: Props) => {
+export const StudyCardView = ({ sliceType, variation, primary, video, videoChapters, audioUrls, gpUrls, backingUrls, pdfUrls, audioChapters, inPost = false }: Props) => {
   const [chapter, setChapter] = useState(0);
   const [startAt, setStartAt] = useState<number | null>(null); // set when a chapter is chosen (iframe reloads there)
   const [scoreFailed, setScoreFailed] = useState(false);
@@ -148,24 +149,32 @@ export const StudyCardView = ({ sliceType, variation, primary, video, videoChapt
       border: c.divider,
     },
   };
-  const downloadButton =
-    backingUrls.length > 0 ? (
-      <div className="mt-5">
-        <DownloadButton
-          urls={backingUrls}
-          label={primary.backing_track_label || 'Download Backing Track'}
-          name={primary.backing_track?.name}
-          style={
-            {
-              '--btn-bg': primary.download_bg_color || 'transparent',
-              '--btn-text': primary.download_text_color || '#1c1917',
-              '--btn-border': primary.download_border_color || '#1c1917',
-              '--btn-hover-bg': primary.download_hover_bg_color || '#d85d18',
-              '--btn-hover-text': primary.download_hover_text_color || '#ffffff',
-              '--btn-hover-border': primary.download_hover_bg_color || '#d85d18',
-            } as React.CSSProperties
-          }
-        />
+  // Offline downloads, together in a footer bar at the bottom of the card
+  const buttonStyle = {
+    '--btn-bg': primary.download_bg_color || 'transparent',
+    '--btn-text': primary.download_text_color || '#1c1917',
+    '--btn-border': primary.download_border_color || '#1c1917',
+    '--btn-hover-bg': primary.download_hover_bg_color || '#d85d18',
+    '--btn-hover-text': primary.download_hover_text_color || '#ffffff',
+    '--btn-hover-border': primary.download_hover_bg_color || '#d85d18',
+  } as React.CSSProperties;
+  const downloads = [
+    backingUrls.length > 0 && { key: 'backing', urls: backingUrls, label: primary.backing_track_label || 'Download Backing Track', name: primary.backing_track?.name, icon: 'audio' as const },
+    pdfUrls.length > 0 && { key: 'pdf', urls: pdfUrls, label: primary.pdf_label || 'Download PDF', name: primary.pdf_file?.name, icon: 'pdf' as const },
+  ].filter(Boolean) as { key: string; urls: string[]; label: string; name?: string; icon: 'audio' | 'pdf' }[];
+  const downloadsBar =
+    downloads.length > 0 ? (
+      <div className="lgc-downloads" style={{ borderColor: c.divider, backgroundColor: primary.downloads_bg_color || 'transparent' }}>
+        {primary.downloads_label && (
+          <p className="lgc-downloads__label" style={{ color: c.text }}>
+            {primary.downloads_label}
+          </p>
+        )}
+        <div className="lgc-downloads__buttons">
+          {downloads.map((d) => (
+            <DownloadButton key={d.key} urls={d.urls} label={d.label} name={d.name} icon={d.icon} style={buttonStyle} />
+          ))}
+        </div>
       </div>
     ) : null;
 
@@ -234,18 +243,12 @@ export const StudyCardView = ({ sliceType, variation, primary, video, videoChapt
                 showWaveform={primary.show_waveform !== false}
                 onFailed={() => setScoreFailed(true)}
                 heading={primary.sheet_label ? <div className="mt-6">{sectionHeading(primary.sheet_label)}</div> : null}
-              >
-                {downloadButton}
-              </ScoreTrack>
+              />
             ) : (
-              <>
-                <AudioTrack {...bar} src={audioUrls[0]} fallbackSrcs={audioUrls.slice(1)} showWaveform={primary.show_waveform !== false} />
-                {downloadButton}
-              </>
+              <AudioTrack {...bar} src={audioUrls[0]} fallbackSrcs={audioUrls.slice(1)} showWaveform={primary.show_waveform !== false} />
             )}
           </div>
         )}
-        {!showScore && !showAudio && downloadButton}
 
         {/* Practice tab */}
         {showPractice && (
@@ -289,6 +292,8 @@ export const StudyCardView = ({ sliceType, variation, primary, video, videoChapt
             </div>
           </div>
         )}
+
+        {downloadsBar}
       </div>
     </section>
   );

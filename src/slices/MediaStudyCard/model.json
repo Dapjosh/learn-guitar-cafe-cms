@@ -324,7 +324,7 @@
         "backing_track": {
           "type": "Link",
           "config": {
-            "label": "Backing Track to Download (guitar-free MP3, optional)",
+            "label": "Backing Track to Download (guitar-free MP3, optional - shown at the bottom of the card)",
             "select": null,
             "allowTargetBlank": false
           }
@@ -334,6 +334,28 @@
           "config": {
             "label": "Download Button Text",
             "placeholder": "Download Backing Track"
+          }
+        },
+        "pdf_file": {
+          "type": "Link",
+          "config": {
+            "label": "PDF to Download (e.g. the tab, optional)",
+            "select": null,
+            "allowTargetBlank": false
+          }
+        },
+        "pdf_label": {
+          "type": "Text",
+          "config": {
+            "label": "PDF Button Text",
+            "placeholder": "Download PDF"
+          }
+        },
+        "downloads_label": {
+          "type": "Text",
+          "config": {
+            "label": "Downloads Bar Text (optional, beside the buttons)",
+            "placeholder": "Practise offline"
           }
         },
         "show_practice_tab": {
@@ -561,6 +583,13 @@
           "config": {
             "label": "Download Button Hover Text",
             "placeholder": "#ffffff"
+          }
+        },
+        "downloads_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Downloads Bar Background",
+            "placeholder": "transparent"
           }
         }
       },

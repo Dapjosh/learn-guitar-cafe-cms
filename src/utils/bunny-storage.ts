@@ -3,13 +3,13 @@ import { repositoryName } from '@/prismicio';
 import { urlFromField } from '@components/media/media-utils';
 
 /**
- * Copies Media Study Card files (Guitar Pro, MP3, backing track) from Prismic to Bunny Storage.
+ * Copies Media Study Card files (Guitar Pro, MP3, backing track, PDF) from Prismic to Bunny Storage.
  * Server-only. Needs BUNNY_STORAGE_ZONE, BUNNY_STORAGE_PASSWORD and BUNNY_CDN_URL;
  * BUNNY_STORAGE_HOST is only needed when the storage zone's main region isn't Frankfurt.
  */
 const FOLDER = 'media-study-cards';
 const MAX_BYTES = 100 * 1024 * 1024;
-const FIELDS = ['gp_file', 'audio_file', 'backing_track'] as const;
+const FIELDS = ['gp_file', 'audio_file', 'backing_track', 'pdf_file'] as const;
 // A .gp file is itself a zip, so .zip is accepted in case Prismic refuses the .gp extension
 const EXTENSIONS: Record<string, string> = {
   gp: 'application/octet-stream',
@@ -24,6 +24,7 @@ const EXTENSIONS: Record<string, string> = {
   wav: 'audio/wav',
   ogg: 'audio/ogg',
   flac: 'audio/flac',
+  pdf: 'application/pdf',
 };
 
 const storageConfig = () => {

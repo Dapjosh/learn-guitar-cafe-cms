@@ -31,8 +31,8 @@ const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<
   }
 
   // Uploaded files are served from Bunny once they've been copied there (see /api/bunny-sync)
-  const [audioUrls, gpUrls, backingUrls] = await Promise.all(
-    [primary.audio_file, primary.gp_file, primary.backing_track].map(studyCardFileUrls)
+  const [audioUrls, gpUrls, backingUrls, pdfUrls] = await Promise.all(
+    [primary.audio_file, primary.gp_file, primary.backing_track, primary.pdf_file].map(studyCardFileUrls)
   );
   const audioChapters = chaptersFromGroup(primary.audio_chapters);
 
@@ -46,6 +46,7 @@ const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<
       audioUrls={audioUrls}
       gpUrls={gpUrls}
       backingUrls={backingUrls}
+      pdfUrls={pdfUrls}
       audioChapters={audioChapters}
       inPost={!!context?.inPost}
     />
