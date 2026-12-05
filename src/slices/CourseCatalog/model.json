@@ -501,6 +501,41 @@
             "placeholder": "#f3efe6"
           }
         },
+        "image_shape": {
+          "type": "Select",
+          "config": {
+            "label": "Course Image Shape",
+            "placeholder": "",
+            "default_value": "3:2 (Classic)",
+            "options": [
+              "3:2 (Classic)",
+              "16:9 (Landscape)",
+              "4:3",
+              "1:1 (Square)",
+              "16:7 (Wide)",
+              "Original (no cropping)"
+            ]
+          }
+        },
+        "image_fit": {
+          "type": "Select",
+          "config": {
+            "label": "Course Image Fit",
+            "placeholder": "",
+            "default_value": "Fill the frame (may crop edges)",
+            "options": [
+              "Fill the frame (may crop edges)",
+              "Show the whole image"
+            ]
+          }
+        },
+        "image_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Behind Image (when showing the whole image)",
+            "placeholder": "#1c1917"
+          }
+        },
         "image_border_color": {
           "type": "Color",
           "config": {
@@ -1062,6 +1097,41 @@
           "config": {
             "label": "Section Background Color",
             "placeholder": "#f3efe6"
+          }
+        },
+        "image_shape": {
+          "type": "Select",
+          "config": {
+            "label": "Course Image Shape",
+            "placeholder": "",
+            "default_value": "16:9 (Landscape)",
+            "options": [
+              "16:9 (Landscape)",
+              "3:2 (Classic)",
+              "4:3",
+              "1:1 (Square)",
+              "16:7 (Wide)",
+              "Original (no cropping)"
+            ]
+          }
+        },
+        "image_fit": {
+          "type": "Select",
+          "config": {
+            "label": "Course Image Fit",
+            "placeholder": "",
+            "default_value": "Fill the frame (may crop edges)",
+            "options": [
+              "Fill the frame (may crop edges)",
+              "Show the whole image"
+            ]
+          }
+        },
+        "image_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Behind Image (when showing the whole image)",
+            "placeholder": "#1c1917"
           }
         },
         "image_border_color": {

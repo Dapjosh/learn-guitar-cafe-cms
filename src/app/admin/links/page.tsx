@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 const GROUPS: { label: string; types: string[]; open: boolean }[] = [
   { label: 'Product pages', types: ['landing_page'], open: true },
+  { label: 'Sales pages', types: ['sales_page'], open: true },
   {
     label: 'Main pages',
     types: ['home', 'courses_page', 'my_story_page', 'contact', 'page'],

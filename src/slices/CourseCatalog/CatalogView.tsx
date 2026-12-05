@@ -238,9 +238,22 @@ export const CatalogView = ({ sliceType, variation, primary, courses, filters }:
       </ul>
     ) : null;
 
+  // Image shape and fit are set on the slice (grid default 16:9, list default 3:2)
+  const shapeChoice = String(primary.image_shape || (isGrid ? '16:9' : '3:2'));
+  const ratio = /^(\d+):(\d+)/.exec(shapeChoice);
+  const original = !ratio; // "Original": the image's own shape, nothing cut off
+  const showWhole = String(primary.image_fit || '').startsWith('Show');
+  const frameStyle = { borderColor: c.imageBorder, ...(ratio ? { aspectRatio: `${ratio[1]} / ${ratio[2]}` } : {}) };
+
   const CourseImage = ({ course, sizes }: { course: CatalogCourse; sizes: string }) =>
     course.image ? (
-      <PrismicNextImage field={course.image} fill sizes={sizes} className="object-cover object-center" alt="" />
+      original ? (
+        <PrismicNextImage field={course.image} sizes={sizes} className="block w-full h-auto" alt="" />
+      ) : (
+        <PrismicNextImage field={course.image} fill sizes={sizes} className={showWhole ? 'object-contain' : 'object-cover object-center'} alt="" />
+      )
+    ) : original ? (
+      <span className="block w-full aspect-[16/9] bg-gradient-to-br from-[#3a332e] to-[#1c1917]" aria-hidden="true" />
     ) : (
       <span className="absolute inset-0 bg-gradient-to-br from-[#3a332e] to-[#1c1917]" aria-hidden="true" />
     );
@@ -362,8 +375,8 @@ export const CatalogView = ({ sliceType, variation, primary, courses, filters }:
                 style={{ backgroundColor: c.cardBg, borderColor: c.cardBorder }}
               >
                 <div
-                  className="relative w-full aspect-[16/7] rounded-[4px] overflow-hidden border"
-                  style={{ borderColor: c.imageBorder }}
+                  className="relative w-full rounded-[4px] overflow-hidden border"
+                  style={{ ...frameStyle, backgroundColor: showWhole ? primary.image_bg_color || '#1c1917' : undefined }}
                 >
                   <CourseImage course={course} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                 </div>
@@ -428,8 +441,8 @@ export const CatalogView = ({ sliceType, variation, primary, courses, filters }:
                   </div>
 
                   <div
-                    className="relative w-full aspect-[3/2] rounded-[4px] overflow-hidden border md:order-none"
-                    style={{ borderColor: c.imageBorder }}
+                    className="relative w-full rounded-[4px] overflow-hidden border md:order-none"
+                    style={{ ...frameStyle, backgroundColor: showWhole ? primary.image_bg_color || '#1c1917' : undefined }}
                   >
                     <CourseImage course={course} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                   </div>

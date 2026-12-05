@@ -23,6 +23,7 @@ export const routes: { type: string; path: string; uid?: string }[] = [
   { type: 'courses_page', path: '/all-courses' },
   { type: 'my_story_page', path: '/my-story' },
   { type: 'landing_page', path: '/products/:uid' },
+  { type: 'sales_page', path: '/sales/:uid' },
   { type: 'settings', path: '/' },
   { type: 'navigation', path: '/' },
   { type: 'legal', path: '/legal/:uid' },
