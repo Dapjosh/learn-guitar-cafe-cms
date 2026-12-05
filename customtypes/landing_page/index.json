@@ -119,6 +119,35 @@
         }
       }
     },
+    "Layout": {
+      "show_header": {
+        "type": "Boolean",
+        "config": {
+          "label": "Site Header (menu)",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      },
+      "show_footer": {
+        "type": "Boolean",
+        "config": {
+          "label": "Site Footer",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      },
+      "show_back_to_top": {
+        "type": "Boolean",
+        "config": {
+          "label": "Back-to-top Button",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      }
+    },
     "SEO & Metadata": {
       "meta_title": {
         "type": "Text",
