@@ -1,0 +1,443 @@
+{
+  "id": "library_checklist",
+  "type": "SharedSlice",
+  "name": "LibraryChecklist",
+  "description": "What a membership includes: savings card, course list in two sides, extras and what is not included.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Library checklist",
+      "imageUrl": "",
+      "primary": {
+        "badge_text": {
+          "type": "Text",
+          "config": {
+            "label": "Badge Text",
+            "placeholder": "The library"
+          }
+        },
+        "badge_icon_preset": {
+          "type": "Select",
+          "config": {
+            "label": "Badge Icon",
+            "placeholder": "",
+            "default_value": "Dot",
+            "options": [
+              "Dot",
+              "Trophy",
+              "Star",
+              "Music",
+              "None"
+            ]
+          }
+        },
+        "badge_icon": {
+          "type": "Image",
+          "config": {
+            "label": "Badge Icon Image (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "badge_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Background",
+            "placeholder": "#ffffff"
+          }
+        },
+        "badge_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Text Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "single": "heading1,heading2,heading3,strong,em",
+            "label": "Title (bold or italic words take the accent colour)"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_size": {
+          "type": "Select",
+          "config": {
+            "label": "Title Size",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "multi": "paragraph,strong,em,hyperlink",
+            "label": "Intro"
+          }
+        },
+        "description_color": {
+          "type": "Color",
+          "config": {
+            "label": "Description Color",
+            "placeholder": "#78716c"
+          }
+        },
+        "show_savings": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Savings Card",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "separate_label": {
+          "type": "Text",
+          "config": {
+            "label": "Separate Price Label ({count} = number of courses)",
+            "placeholder": "{count} courses bought one by one"
+          }
+        },
+        "separate_total": {
+          "type": "Number",
+          "config": {
+            "label": "Separate Price Total (empty = add up the course prices)",
+            "placeholder": ""
+          }
+        },
+        "membership_label": {
+          "type": "Text",
+          "config": {
+            "label": "Membership Label",
+            "placeholder": "All-Access for a year"
+          }
+        },
+        "membership_price": {
+          "type": "Number",
+          "config": {
+            "label": "Membership Price",
+            "placeholder": "197"
+          }
+        },
+        "currency_symbol": {
+          "type": "Text",
+          "config": {
+            "label": "Currency Symbol",
+            "placeholder": "$"
+          }
+        },
+        "savings_label": {
+          "type": "Text",
+          "config": {
+            "label": "Savings Label",
+            "placeholder": "You save"
+          }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button Text",
+            "placeholder": "Get All-Access"
+          }
+        },
+        "button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button Link (e.g. #checkout)",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true
+          }
+        },
+        "course_source": {
+          "type": "Select",
+          "config": {
+            "label": "Courses",
+            "placeholder": "",
+            "default_value": "Course documents",
+            "options": [
+              "Course documents",
+              "Typed below"
+            ]
+          }
+        },
+        "courses": {
+          "type": "Group",
+          "config": {
+            "label": "Courses (when \"Typed below\")",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Open G Slide Guitar Mastery"
+                }
+              },
+              "subtitle": {
+                "type": "Text",
+                "config": {
+                  "label": "Details",
+                  "placeholder": "Slide · Open G"
+                }
+              },
+              "price": {
+                "type": "Number",
+                "config": {
+                  "label": "Price on its own",
+                  "placeholder": "97"
+                }
+              }
+            }
+          }
+        },
+        "show_prices": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Crossed-out Prices",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "split_in_two": {
+          "type": "Boolean",
+          "config": {
+            "label": "Split Into Two Lists (Side A / Side B)",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "side_a_label": {
+          "type": "Text",
+          "config": {
+            "label": "First List Label",
+            "placeholder": "Side A - Courses {from}–{to}"
+          }
+        },
+        "side_b_label": {
+          "type": "Text",
+          "config": {
+            "label": "Second List Label",
+            "placeholder": "Side B - Courses {from}–{to}"
+          }
+        },
+        "single_label": {
+          "type": "Text",
+          "config": {
+            "label": "Label When Not Split",
+            "placeholder": "The courses"
+          }
+        },
+        "extras_title": {
+          "type": "Text",
+          "config": {
+            "label": "Extras Title",
+            "placeholder": "Membership extras"
+          }
+        },
+        "extras": {
+          "type": "Group",
+          "config": {
+            "label": "Membership Extras",
+            "repeat": true,
+            "fields": {
+              "icon": {
+                "type": "Select",
+                "config": {
+                  "label": "Icon",
+                  "placeholder": "",
+                  "default_value": "Star",
+                  "options": [
+                    "Star",
+                    "Check",
+                    "Clock",
+                    "Phone",
+                    "Lock",
+                    "Infinity",
+                    "Calendar",
+                    "Heart",
+                    "Guitar",
+                    "Video",
+                    "Mic",
+                    "Sun",
+                    "Undo",
+                    "Camera",
+                    "Bulb",
+                    "Question"
+                  ]
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Monthly live Q&A with Paul"
+                }
+              },
+              "subtitle": {
+                "type": "Text",
+                "config": {
+                  "label": "Details",
+                  "placeholder": "On Zoom, recorded for the replay vault"
+                }
+              }
+            }
+          }
+        },
+        "not_included_label": {
+          "type": "Text",
+          "config": {
+            "label": "Not Included Label",
+            "placeholder": "Not included"
+          }
+        },
+        "not_included": {
+          "type": "Group",
+          "config": {
+            "label": "Not Included",
+            "repeat": true,
+            "fields": {
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Item",
+                  "placeholder": "One-to-one private lessons"
+                }
+              }
+            }
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Accent",
+            "placeholder": "#d85d18"
+          }
+        },
+        "accent_hover_color": {
+          "type": "Color",
+          "config": {
+            "label": "Accent Hover",
+            "placeholder": "#b94c10"
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "muted_color": {
+          "type": "Color",
+          "config": {
+            "label": "Muted Text Color",
+            "placeholder": "#78716c"
+          }
+        },
+        "card_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card Background",
+            "placeholder": "#fbf9f5"
+          }
+        },
+        "card_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card Border",
+            "placeholder": "#e7dfd2"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#ebe3d7"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space Above",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space Below",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Above in px (optional)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Below in px (optional)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

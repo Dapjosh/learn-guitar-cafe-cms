@@ -12,6 +12,9 @@ import faqMocks from '@/slices/Faqs/mocks.json';
 import thrivecartMocks from '@/slices/ThriveCartCheckout/mocks.json';
 import curriculumMocks from '@/slices/CurriculumBreakdown/mocks.json';
 import bonusMocks from '@/slices/BonusStack/mocks.json';
+import ctaMocks from '@/slices/CallToAction/mocks.json';
+import libraryMocks from '@/slices/LibraryChecklist/mocks.json';
+import liveQaMocks from '@/slices/LiveQa/mocks.json';
 
 /**
  * Shared by the page types built from landing-page slices: product pages (/products/<uid>,
@@ -61,6 +64,11 @@ function fromMock(value: any): any {
 
 const sampleSlices = () =>
   [
+    ['product_hero', (productHeroMocks as any[]).find((m) => m.variation === 'membershipHero')],
+    ['call_to_action', (ctaMocks as any[]).find((m) => m.variation === 'samplePages')],
+    ['library_checklist', (libraryMocks as any[])[0]],
+    ['live_qa', (liveQaMocks as any[])[0]],
+    ['call_to_action', (ctaMocks as any[]).find((m) => m.variation === 'membershipOffer')],
     ['product_hero', (productHeroMocks as any[])[0]],
     ['lead_form', (leadFormMocks as any[])[0]],
     ['product_hero', (productHeroMocks as any[]).find((m) => m.variation === 'videoShowcase')],

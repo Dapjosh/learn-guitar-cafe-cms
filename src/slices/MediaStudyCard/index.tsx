@@ -2,6 +2,7 @@ import React from 'react';
 import { chaptersFromGroup, parseVideoSource, urlFromField } from '@components/media/media-utils';
 import { getBunnyChapters } from '@/utils/bunny';
 import { studyCardFileUrls } from '@/utils/bunny-storage';
+import { streamEmbedUrl } from '@/utils/bunny-stream';
 import { StudyCardView } from './StudyCardView';
 
 import type { JSX } from 'react';
@@ -24,7 +25,9 @@ export type MediaStudyCardProps = {
 const MediaStudyCard = async ({ slice, context }: MediaStudyCardProps): Promise<JSX.Element> => {
   const primary = (slice?.primary || {}) as any;
 
-  const video = parseVideoSource(urlFromField(primary.video));
+  // An uploaded video plays from Bunny Stream once Bunny has converted it, otherwise from Prismic
+  const uploaded = urlFromField(primary.video);
+  const video = parseVideoSource((await streamEmbedUrl(uploaded)) || uploaded);
   let videoChapters = chaptersFromGroup(primary.video_chapters);
   if (videoChapters.length === 0 && video?.provider === 'bunny' && primary.use_bunny_chapters !== false) {
     videoChapters = await getBunnyChapters(video.libraryId, video.id);

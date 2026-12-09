@@ -1,0 +1,510 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "badge_text": {
+        "__TYPE__": "FieldContent",
+        "value": "The library",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "26 courses, one membership",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Everything here opens the day you join, and new courses land in your library as soon as Paul releases them.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "course_source": {
+        "__TYPE__": "FieldContent",
+        "value": "Typed below",
+        "type": "Select"
+      },
+      "membership_price": {
+        "__TYPE__": "FieldContent",
+        "value": "197",
+        "type": "Number"
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "Get All-Access",
+        "type": "Text"
+      },
+      "courses": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open G Slide Guitar Mastery",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Slide · Open G",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "97",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Open D Blues & Fingerstyle",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Blues · Open D",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "67",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Delta Blues Essentials",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Blues · Standard and open",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "67",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "3-String Triad Fretboard Map",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Fretboard · Theory you can play",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "67",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Vibrato Workshop",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Technique · Slide and fretted",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "47",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Pop Song Ballads",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Songs · Fingerstyle",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "47",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Ry Cooder Slide Grooves",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Artist style · Slide",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "67",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Muddy Waters Open G Riffs",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Artist style · Open G",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "67",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Travis Picking Patterns",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Fingerstyle · Patterns",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "47",
+                  "type": "Number"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Country Blues Rhythm",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Rhythm · Blues",
+                  "type": "Text"
+                }
+              ],
+              [
+                "price",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "47",
+                  "type": "Number"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "extras": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Monthly live Q&A with Paul",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "On Zoom, recorded for the replay vault",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Jam track library",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Backing tracks in every key",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Complete guitar TABs",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "PDF and Guitar Pro files",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Every future course",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Added to your library on release day",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Private member forum",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Ask questions, share recordings",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Interactive fretboard tools",
+                  "type": "Text"
+                }
+              ],
+              [
+                "subtitle",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Map chords and scales in any tuning",
+                  "type": "Text"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "not_included": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "text",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "One-to-one private lessons",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "text",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Physical CD box sets",
+                  "type": "Text"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

@@ -89,6 +89,9 @@
             },
             "author_bio": {
               "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
             }
           }
         }

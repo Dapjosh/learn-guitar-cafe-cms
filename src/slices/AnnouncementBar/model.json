@@ -1,0 +1,124 @@
+{
+  "id": "announcement_bar",
+  "type": "SharedSlice",
+  "name": "AnnouncementBar",
+  "description": "Thin full-width strip with a bold label and a message, optional link, sticky or closable.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Announcement bar",
+      "imageUrl": "",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label (bold)",
+            "placeholder": "All-Access membership"
+          }
+        },
+        "message": {
+          "type": "Text",
+          "config": {
+            "label": "Message",
+            "placeholder": "Every course I have made for $197 a year. Cancel anytime in one click"
+          }
+        },
+        "link": {
+          "type": "Link",
+          "config": {
+            "label": "Link (optional: the whole bar becomes clickable)",
+            "placeholder": "#checkout",
+            "select": null,
+            "allowTargetBlank": true
+          }
+        },
+        "link_text": {
+          "type": "Text",
+          "config": {
+            "label": "Link Text (optional, underlined at the end)",
+            "placeholder": "Join now"
+          }
+        },
+        "alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Alignment",
+            "placeholder": "",
+            "default_value": "Center",
+            "options": [
+              "Center",
+              "Left"
+            ]
+          }
+        },
+        "size": {
+          "type": "Select",
+          "config": {
+            "label": "Size",
+            "placeholder": "",
+            "default_value": "Medium",
+            "options": [
+              "Medium",
+              "Small",
+              "Large"
+            ]
+          }
+        },
+        "font": {
+          "type": "Select",
+          "config": {
+            "label": "Font",
+            "placeholder": "",
+            "default_value": "Inter Tight",
+            "options": [
+              "Inter Tight",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "sticky": {
+          "type": "Boolean",
+          "config": {
+            "label": "Stick to the Top While Scrolling",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "dismissible": {
+          "type": "Boolean",
+          "config": {
+            "label": "Visitors Can Close It",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text Color",
+            "placeholder": "#ffffff"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

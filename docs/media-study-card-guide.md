@@ -15,6 +15,7 @@ In the Media Study Card slice:
 
 | Field | What to do |
 |---|---|
+| Video | Upload a video file, or paste a Bunny, YouTube or Vimeo link. Uploaded videos are copied to Bunny Stream |
 | Guitar Pro File | Upload the `.gp`, or paste its Bunny link |
 | Track Number | Which track to show (1 is the first) |
 | Show | TAB only, or TAB + notation |
@@ -34,6 +35,8 @@ When a Guitar Pro file is set, its own audio plays and the **Audio File** and **
 
 ### 3. Publish
 Files uploaded to Prismic are copied to Bunny when the document is published. Until the copy is ready, the page uses the Prismic file, so nothing breaks.
+
+An uploaded video goes to **Bunny Stream**. Bunny downloads and converts it, which can take a few minutes for a long video. The page plays the Prismic file until Bunny is finished, then switches to Bunny's player within about a minute.
 
 ### If something looks wrong
 
@@ -63,6 +66,8 @@ The small "♪ alphaTab.net" on longer tabs is alphaTab's credit. It must stay v
 | `BUNNY_CDN_URL` | `https://learn-guitar-cafe.b-cdn.net` |
 | `BUNNY_STORAGE_HOST` | Only if the main region isn't Frankfurt, e.g. `ny.storage.bunnycdn.com` |
 | `BUNNY_SYNC_SECRET` | A long random phrase |
+| `BUNNY_STREAM_API_KEY` | Stream → your library → API → API key (for videos) |
+| `BUNNY_STREAM_LIBRARY_ID` | Stream → your library → API → Library ID |
 
 Redeploy after adding them.
 
@@ -91,7 +96,8 @@ curl -X POST https://lgc-cms.netlify.app/api/bunny-sync \
 ```
 
 ### How it behaves
-- Only the Media Study Card's Guitar Pro, audio, backing track and PDF files are copied. Videos, web links and other slices are ignored.
+- Only Media Study Card uploads are copied: Guitar Pro, audio, backing track and PDF files go to Bunny Storage, and videos go to Bunny Stream. Web links and other slices are ignored.
+- Videos are named `lgc-<code> <file name>` in Bunny Stream so the site can find them. Don't rename them.
 - The limit is 100 MB per file.
 - Copies are stored in `media-study-cards/` and never deleted, including after a document is unpublished. A replaced file gets a new folder.
 - alphaTab's files are in `public/alphatab/<version>/`. After upgrading the package, run `node scripts/copy-alphatab.mjs` and update `ALPHATAB_VERSION` in `src/slices/MediaStudyCard/alphatab-loader.ts`.

@@ -296,6 +296,11 @@ export const CourseCurriculum = ({
   const primary = (slice?.primary || {}) as any;
 
   // Header content & typography
+  // Course badge circle on desktop (992px and up); set in Prismic. Phones 64px, tablets 72px.
+  const badgeSizes: Record<string, number> = { medium: 72, large: 80, 'extra large': 96 };
+  const badgeDesktop = badgeSizes[String(primary.icon_size_large_screens || 'Large').toLowerCase()] || badgeSizes.large;
+  const badgeSize = { '--badge-desktop': `${badgeDesktop}px` } as React.CSSProperties;
+
   // Badge configuration (icon, text, background color, text/icon color, border color)
   const badgeText = primary.badge_text || 'Core curriculum';
   const badgeBg = primary.badge_bg_color || 'rgba(255, 255, 255, 0.1)';
@@ -605,26 +610,33 @@ export const CourseCurriculum = ({
                     borderColor: borderColor,
                   }}
                 >
-                  {/* Top row: Badge Icon (Left) & Index Number (Right) */}
-                  <div className="flex items-start justify-between mb-8">
-                    {/* Concentric-ring vintage circular badge */}
-                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-[3px] bg-gradient-to-tr from-[#d85d18] via-[#f59e0b] to-[#d85d18] shadow-md shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                      <div className="w-full h-full rounded-full border border-black/30 bg-[#fbf6ee] p-1 flex items-center justify-center overflow-hidden">
-                        {course.image ? (
-                          <div className="relative w-full h-full">
-                            <PrismicNextImage
-                              field={course.image}
-                              fill
-                              sizes="64px"
-                              className="object-contain"
-                              alt=""
-                            />
-                          </div>
-                        ) : (
-                          DefaultCurriculumIcons[course.fallbackIconIdx]
-                        )}
+                  {/* Top row: course badge (left) and number (right), centred on each other */}
+                  <div className="flex items-center justify-between mb-8">
+                    {course.image ? (
+                      // Custom badge artwork already has its own rings: show it edge to edge, no frame
+                      <div
+                        style={badgeSize}
+                        className="lgc-curriculum-badge relative shrink-0 rounded-full overflow-hidden shadow-md transition-transform duration-300 group-hover:scale-105"
+                      >
+                        <PrismicNextImage
+                          field={course.image}
+                          fill
+                          sizes="(min-width: 992px) 96px, 72px"
+                          className="object-cover"
+                          alt=""
+                        />
                       </div>
-                    </div>
+                    ) : (
+                      // Built-in icons get the orange ring and cream disc
+                      <div
+                        style={badgeSize}
+                        className="lgc-curriculum-badge relative rounded-full p-[3px] bg-gradient-to-tr from-[#d85d18] via-[#f59e0b] to-[#d85d18] shadow-md shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                      >
+                        <div className="w-full h-full rounded-full border border-black/30 bg-[#fbf6ee] p-1 flex items-center justify-center overflow-hidden">
+                          {DefaultCurriculumIcons[course.fallbackIconIdx]}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Step / Index number */}
                     <span

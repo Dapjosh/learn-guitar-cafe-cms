@@ -83,6 +83,9 @@
             },
             "lead_form": {
               "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
             }
           }
         }

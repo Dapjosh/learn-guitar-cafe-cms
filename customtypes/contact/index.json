@@ -101,6 +101,9 @@
             },
             "my_story": {
               "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
             }
           }
         }

@@ -1,0 +1,110 @@
+{
+  "format": "page",
+  "id": "review_page",
+  "label": "Review Page",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Page Title (browser tab)",
+          "placeholder": "Share your story"
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "review_hero": {
+              "type": "SharedSlice"
+            },
+            "video_review_form": {
+              "type": "SharedSlice"
+            },
+            "rich_text_slice": {
+              "type": "SharedSlice"
+            },
+            "faqs": {
+              "type": "SharedSlice"
+            },
+            "testimonials": {
+              "type": "SharedSlice"
+            },
+            "media_embed": {
+              "type": "SharedSlice"
+            },
+            "image_block": {
+              "type": "SharedSlice"
+            },
+            "content_image_slice": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "notify_email": {
+        "type": "Text",
+        "config": {
+          "label": "Send new review emails to (empty = Contact page email)",
+          "placeholder": "paul@learnguitarcafe.com"
+        }
+      }
+    },
+    "Layout": {
+      "show_header": {
+        "type": "Boolean",
+        "config": {
+          "label": "Site Header (menu)",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      },
+      "show_footer": {
+        "type": "Boolean",
+        "config": {
+          "label": "Site Footer",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      },
+      "show_back_to_top": {
+        "type": "Boolean",
+        "config": {
+          "label": "Back-to-top Button",
+          "default_value": true,
+          "placeholder_true": "Shown",
+          "placeholder_false": "Hidden"
+        }
+      }
+    },
+    "SEO": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": ""
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

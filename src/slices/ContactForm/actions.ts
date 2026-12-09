@@ -19,6 +19,8 @@ const clean = (value: FormDataEntryValue | null, max: number) =>
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
     .trim()
     .slice(0, max);
+/** Names go into the subject line: one line only */
+const oneLine = (value: string) => value.replace(/[\r\n\t]+/g, ' ').trim();
 
 /** Where messages go: the Contact document's email address (editable in Prismic), else CONTACT_TO_EMAIL. */
 async function recipient(): Promise<string | null> {
@@ -40,8 +42,8 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     return { status: 'success', message: 'Thanks! Your message has been sent.' };
   }
 
-  const firstName = clean(formData.get('first_name'), MAX_NAME);
-  const lastName = clean(formData.get('last_name'), MAX_NAME);
+  const firstName = oneLine(clean(formData.get('first_name'), MAX_NAME));
+  const lastName = oneLine(clean(formData.get('last_name'), MAX_NAME));
   const email = clean(formData.get('email'), 254);
   const maxLength = Math.min(Math.max(Number(formData.get('max_length')) || 1000, 50), MAX_MESSAGE);
   const message = clean(formData.get('message'), MAX_MESSAGE);
@@ -76,6 +78,7 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
         text: `Name: ${firstName} ${lastName}\nEmail: ${email}\n\n${message}`,
       }),
       cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) {
       console.error('[contact] Resend responded with', res.status, await res.text().catch(() => ''));

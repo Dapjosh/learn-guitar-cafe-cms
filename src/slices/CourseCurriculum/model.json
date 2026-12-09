@@ -212,6 +212,19 @@
               "Anton"
             ]
           }
+        },
+        "icon_size_large_screens": {
+          "type": "Select",
+          "config": {
+            "label": "Course Badge Size on Desktop (Medium 72px, Large 80px, Extra Large 96px)",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "Medium",
+              "Extra Large"
+            ]
+          }
         }
       },
       "items": {

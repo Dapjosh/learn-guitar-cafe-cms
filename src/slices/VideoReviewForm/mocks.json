@@ -1,0 +1,14 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "step1_title": {
+        "__TYPE__": "FieldContent",
+        "value": "Record or upload your video",
+        "type": "Text"
+      }
+    },
+    "items": []
+  }
+]

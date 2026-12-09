@@ -1,0 +1,287 @@
+{
+  "id": "review_hero",
+  "type": "SharedSlice",
+  "name": "ReviewHero",
+  "description": "\"Share your story\" hero: badge, two-tone title, checklist and a video with a vinyl record (used on the video review page).",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Share Your Story",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Intro for the video review page: badge, two-tone title, checklist and a video with a vinyl record.",
+      "imageUrl": "",
+      "primary": {
+        "badge_text": {
+          "type": "Text",
+          "config": {
+            "label": "Badge Text",
+            "placeholder": "Share your story"
+          }
+        },
+        "badge_icon_preset": {
+          "type": "Select",
+          "config": {
+            "label": "Badge Icon",
+            "placeholder": "",
+            "default_value": "Dot",
+            "options": [
+              "Dot",
+              "Trophy",
+              "Star",
+              "Music",
+              "None"
+            ]
+          }
+        },
+        "badge_icon": {
+          "type": "Image",
+          "config": {
+            "label": "Badge Icon Image (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "badge_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Background",
+            "placeholder": "#ffffff"
+          }
+        },
+        "badge_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Badge Text Color",
+            "placeholder": "#d85d18"
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "single": "heading1,heading2,strong,em",
+            "label": "Title (bold or italic words take the accent colour)"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title Font",
+            "placeholder": "",
+            "default_value": "Bebas Neue",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ]
+          }
+        },
+        "title_size": {
+          "type": "Select",
+          "config": {
+            "label": "Title Size",
+            "placeholder": "",
+            "default_value": "Extra Large",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ]
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "multi": "paragraph,strong,em,hyperlink",
+            "label": "Intro"
+          }
+        },
+        "description_color": {
+          "type": "Color",
+          "config": {
+            "label": "Intro Color",
+            "placeholder": "#78716c"
+          }
+        },
+        "points": {
+          "type": "Group",
+          "config": {
+            "label": "Checklist",
+            "repeat": true,
+            "fields": {
+              "icon": {
+                "type": "Select",
+                "config": {
+                  "label": "Icon",
+                  "placeholder": "",
+                  "default_value": "Check",
+                  "options": [
+                    "Check",
+                    "Clock",
+                    "Phone",
+                    "Lock",
+                    "Guitar",
+                    "Sun",
+                    "Mic",
+                    "Undo",
+                    "Video",
+                    "Camera",
+                    "Heart",
+                    "Star",
+                    "Question",
+                    "Bulb"
+                  ]
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": "Takes about 30 seconds"
+                }
+              }
+            }
+          }
+        },
+        "points_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Checklist Text Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "video_url": {
+          "type": "Link",
+          "config": {
+            "label": "Video (Bunny, YouTube, Vimeo link or uploaded video)",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": false
+          }
+        },
+        "poster_image": {
+          "type": "Image",
+          "config": {
+            "label": "Poster / Image (shown before play, or alone when there is no video)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "video_label": {
+          "type": "Text",
+          "config": {
+            "label": "Label on the Video",
+            "placeholder": "A 20-second hello from Paul"
+          }
+        },
+        "media_position": {
+          "type": "Select",
+          "config": {
+            "label": "Video Side (desktop)",
+            "placeholder": "",
+            "default_value": "Right",
+            "options": [
+              "Right",
+              "Left"
+            ]
+          }
+        },
+        "show_vinyl": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Vinyl Record",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "vinyl_color": {
+          "type": "Color",
+          "config": {
+            "label": "Vinyl Color",
+            "placeholder": "#1c1917"
+          }
+        },
+        "vinyl_groove_color": {
+          "type": "Color",
+          "config": {
+            "label": "Vinyl Groove Color",
+            "placeholder": "rgba(216, 93, 24, 0.55)"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Accent (highlighted title words, icons)",
+            "placeholder": "#d85d18"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Color",
+            "placeholder": "#f3efe6"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space Above",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space Below",
+            "placeholder": "",
+            "default_value": "Large",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ]
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Above in px (optional)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space Below in px (optional)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

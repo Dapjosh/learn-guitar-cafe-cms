@@ -334,5 +334,135 @@
       }
     },
     "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "membershipHero",
+    "primary": {
+      "badge_text": {
+        "__TYPE__": "FieldContent",
+        "value": "All-Access membership",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Every course I’ve made, all in one place",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 24,
+                  "end": 40
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "All 26 courses, with TABs and backing tracks for open tunings, slide, blues and fingerstyle. Learn at your own pace, and join me live on Zoom once a month.",
+              "spans": []
+            }
+          }
+        ]
+      },
+      "buttons": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "label",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Join All-Access for $197 a year",
+                  "type": "Text"
+                }
+              ],
+              [
+                "link",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ExternalLink",
+                    "url": "#checkout"
+                  }
+                }
+              ],
+              [
+                "style",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Filled",
+                  "type": "Select"
+                }
+              ],
+              [
+                "show_arrow",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "label",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Browse single courses",
+                  "type": "Text"
+                }
+              ],
+              [
+                "link",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ExternalLink",
+                    "url": "/all-courses"
+                  }
+                }
+              ],
+              [
+                "style",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Outline",
+                  "type": "Select"
+                }
+              ],
+              [
+                "show_arrow",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "video_url": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+        }
+      }
+    },
+    "items": []
   }
 ]

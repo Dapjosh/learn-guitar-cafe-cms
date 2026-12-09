@@ -20,6 +20,7 @@ export const HeroVideo = ({
   aspectClass,
   radiusClass,
   borderColor,
+  startPlaying = false,
 }: {
   url: string;
   poster: string | null;
@@ -31,8 +32,10 @@ export const HeroVideo = ({
   aspectClass: string;
   radiusClass: string;
   borderColor: string;
+  /** Start playing straight away (e.g. after picking a replay from a list) */
+  startPlaying?: boolean;
 }) => {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(startPlaying);
   const video = parseVideoSource(url);
   const cover = poster || autoThumbnail(video);
   const canPlay = !!video;

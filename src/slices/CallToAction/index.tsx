@@ -2,6 +2,8 @@ import { Content } from '@prismicio/client';
 import { SliceComponentProps } from '@prismicio/react';
 import { Bounded } from '@components/Bounded';
 import { CtaTwoColumn, CtaTwoColumnImage, CtaTwoColumnText, CtaOneColumn } from '@lgc_cms/features';
+import { SamplePages } from './SamplePages';
+import { MembershipOffer } from './MembershipOffer';
 
 import type { JSX } from "react";
 
@@ -14,6 +16,9 @@ export type CallToActionProps = SliceComponentProps<Content.CallToActionSlice>;
  * Component for "CallToAction" Slices.
  */
 const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
+  if ((slice.variation as string) === 'samplePages') return <SamplePages slice={slice} />;
+  if ((slice.variation as string) === 'membershipOffer') return <MembershipOffer slice={slice} />;
+
   if (slice.variation === 'image') {
     return (
       <Bounded as={'section'} yPadding={'sm'}>

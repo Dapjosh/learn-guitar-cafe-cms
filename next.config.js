@@ -23,4 +23,12 @@ const nextConfig = {
   },
 };
 
+// The video review page stays out of search engines and AI tools (also set in its page metadata)
+nextConfig.headers = async () => [
+  {
+    source: '/share-your-story',
+    headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai' }],
+  },
+];
+
 module.exports = nextConfig;

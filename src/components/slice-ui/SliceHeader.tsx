@@ -15,12 +15,15 @@ export const SliceHeader = ({
   fallbackBadge,
   defaults,
   className,
+  highlight,
 }: {
   primary: any;
   fallbackTitle?: string;
   fallbackBadge?: string;
   defaults: { badgeBg: string; badgeText: string; title: string; description: string; titleSize?: string };
   className?: string;
+  /** Colour for bold or italic words in the title (two-tone titles) */
+  highlight?: string;
 }) => {
   const isCentered = String(primary.header_alignment || 'Center').toLowerCase() === 'center';
   const titleTypo = resolveHeadingTypography({
@@ -64,6 +67,10 @@ export const SliceHeader = ({
             heading1: ({ children }: any) => <h1 className={titleClass} style={titleTypo.style}>{children}</h1>,
             heading2: ({ children }: any) => <h2 className={titleClass} style={titleTypo.style}>{children}</h2>,
             heading3: ({ children }: any) => <h3 className={titleClass} style={titleTypo.style}>{children}</h3>,
+            ...(highlight && {
+              strong: ({ children }: any) => <span style={{ color: highlight }}>{children}</span>,
+              em: ({ children }: any) => <span style={{ color: highlight }}>{children}</span>,
+            }),
           }}
         />
       ) : (

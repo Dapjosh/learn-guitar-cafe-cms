@@ -1,0 +1,19 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "label": {
+        "__TYPE__": "FieldContent",
+        "value": "All-Access membership",
+        "type": "Text"
+      },
+      "message": {
+        "__TYPE__": "FieldContent",
+        "value": "Every course I have made for $197 a year. Cancel anytime in one click",
+        "type": "Text"
+      }
+    },
+    "items": []
+  }
+]

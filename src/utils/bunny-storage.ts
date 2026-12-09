@@ -99,6 +99,15 @@ export function studyCardFiles(doc: any): string[] {
   return Array.from(new Set(urls.filter((u) => u && target(u))));
 }
 
+/** Videos uploaded to Prismic in Media Study Cards (copied to Bunny Stream, see bunny-stream.ts). */
+export function studyCardVideos(doc: any): string[] {
+  const urls = Object.values(doc?.data || {})
+    .flatMap((zone) => (Array.isArray(zone) ? zone : []))
+    .filter((slice: any) => slice?.slice_type === 'media_study_card')
+    .map((slice: any) => urlFromField(slice.primary?.video));
+  return Array.from(new Set(urls.filter(Boolean)));
+}
+
 export type CopyResult = { file: string; status: 'copied' | 'already there' | 'failed'; message?: string };
 
 /** Copies one Prismic file to Bunny Storage unless it's already there. */

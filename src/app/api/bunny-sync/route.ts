@@ -3,7 +3,8 @@ import { NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 import { createClient } from '@/prismicio';
-import { copyToBunny, isBunnyStorageConfigured, studyCardFiles, type CopyResult } from '@/utils/bunny-storage';
+import { copyToBunny, isBunnyStorageConfigured, studyCardFiles, studyCardVideos, type CopyResult } from '@/utils/bunny-storage';
+import { copyVideoToBunny, isBunnyStreamConfigured, streamTarget, type StreamResult } from '@/utils/bunny-stream';
 
 export const maxDuration = 60;
 
@@ -18,7 +19,9 @@ const digest = (value: string) => createHash('sha256').update(value).digest();
  */
 export async function POST(request: Request) {
   const expected = process.env.BUNNY_SYNC_SECRET;
-  if (!expected || !isBunnyStorageConfigured()) {
+  const storage = isBunnyStorageConfigured();
+  const stream = isBunnyStreamConfigured();
+  if (!expected || (!storage && !stream)) {
     return NextResponse.json({ message: 'Bunny copying is not set up (see docs/media-study-card-guide.md)' }, { status: 503 });
   }
 
@@ -44,8 +47,11 @@ export async function POST(request: Request) {
   }
 
   // One at a time, so a few large files don't use up the server's memory
-  const results: CopyResult[] = [];
-  for (const url of Array.from(new Set(docs.flatMap(studyCardFiles)))) results.push(await copyToBunny(url));
+  const results: (CopyResult | StreamResult)[] = [];
+  // Files (Guitar Pro, audio, PDF) to Bunny Storage
+  if (storage) for (const url of Array.from(new Set(docs.flatMap(studyCardFiles)))) results.push(await copyToBunny(url));
+  // Uploaded videos to Bunny Stream: Bunny downloads them itself, so size doesn't matter here
+  if (stream) for (const url of Array.from(new Set(docs.flatMap(studyCardVideos))).filter((u) => streamTarget(u))) results.push(await copyVideoToBunny(url));
 
   if (results.some((r) => r.status === 'copied')) {
     revalidateTag('prismic', { expire: 0 });

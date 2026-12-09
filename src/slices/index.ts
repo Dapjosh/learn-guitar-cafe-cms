@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 
 export const components = {
+  announcement_bar: dynamic(() => import("./AnnouncementBar")),
   author_bio: dynamic(() => import("./AuthorBio")),
   blog_list: dynamic(() => import("./BlogList")),
   bonus_stack: dynamic(() => import("./BonusStack")),
@@ -29,12 +30,15 @@ export const components = {
   image_grid: dynamic(() => import("./ImageGrid")),
   lead_form: dynamic(() => import("./LeadForm")),
   lesson_rick_text: dynamic(() => import("./LessonRickText")),
+  library_checklist: dynamic(() => import("./LibraryChecklist")),
+  live_qa: dynamic(() => import("./LiveQa")),
   media_embed: dynamic(() => import("./MediaEmbed")),
   media_study_card: dynamic(() => import("./MediaStudyCard")),
   my_story: dynamic(() => import("./MyStory")),
   pricing_table: dynamic(() => import("./PricingTable")),
   product_hero: dynamic(() => import("./ProductHero")),
   quick_note: dynamic(() => import("./QuickNote")),
+  review_hero: dynamic(() => import("./ReviewHero")),
   rich_text_slice: dynamic(() => import("./RichTextSlice")),
   section_headers: dynamic(() => import("./SectionHeaders")),
   slide_positions: dynamic(() => import("./SlidePositions")),
@@ -47,4 +51,5 @@ export const components = {
   thrivecart_checkout: dynamic(() => import("./ThriveCartCheckout")),
   timeline: dynamic(() => import("./Timeline")),
   video_playlist: dynamic(() => import("./VideoPlaylist")),
+  video_review_form: dynamic(() => import("./VideoReviewForm")),
 };

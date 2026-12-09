@@ -114,6 +114,21 @@
             },
             "blog_list": {
               "type": "SharedSlice"
+            },
+            "library_checklist": {
+              "type": "SharedSlice"
+            },
+            "live_qa": {
+              "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
+            },
+            "review_hero": {
+              "type": "SharedSlice"
+            },
+            "video_review_form": {
+              "type": "SharedSlice"
             }
           }
         }

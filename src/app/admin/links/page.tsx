@@ -4,6 +4,7 @@ import { asText } from '@prismicio/client';
 
 import { createClient, repositoryName } from '@/prismicio';
 import { CopyLinkButton } from './CopyLinkButton';
+import { Integrations } from './Integrations';
 
 /**
  * /admin/links: an editor page listing every published page with its live URL,
@@ -22,7 +23,7 @@ const GROUPS: { label: string; types: string[]; open: boolean }[] = [
   { label: 'Sales pages', types: ['sales_page'], open: true },
   {
     label: 'Main pages',
-    types: ['home', 'courses_page', 'my_story_page', 'contact', 'page'],
+    types: ['home', 'courses_page', 'my_story_page', 'contact', 'page', 'review_page'],
     open: false,
   },
   { label: 'Blog posts', types: ['blog_post'], open: false },
@@ -107,6 +108,8 @@ export default async function EditorLinksPage({ searchParams }: Props) {
           appear here straight away (refresh the page). Drafts don't show up
           here: use the Preview button in Prismic for those.
         </p>
+
+        <Integrations />
 
         {groups.map((group) => (
           <details
