@@ -229,6 +229,41 @@
             "placeholder": "#e7dfd2"
           }
         },
+        "frame_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background Behind the Checkout (when there is no card; empty = transparent)",
+            "placeholder": "transparent"
+          }
+        },
+        "trim_bottom": {
+          "type": "Number",
+          "config": {
+            "label": "Trim Empty Space Under the Checkout (px, e.g. 60; 0 = none)",
+            "placeholder": "0"
+          }
+        },
+        "loading_text": {
+          "type": "Text",
+          "config": {
+            "label": "Text Under the Loading Spinner (empty = none)",
+            "placeholder": "Hold on, loading the cart…"
+          }
+        },
+        "spinner_color": {
+          "type": "Color",
+          "config": {
+            "label": "Loading Spinner Color (empty = button color)",
+            "placeholder": "#d85d18"
+          }
+        },
+        "loading_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Loading Text Color (empty = spinner color)",
+            "placeholder": "#d85d18"
+          }
+        },
         "fine_print": {
           "type": "Text",
           "config": {

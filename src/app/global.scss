@@ -661,3 +661,23 @@ summary.lgc-toc__title { cursor: pointer; }
 body:has(#navbar) { --lgc-menu-h: 92px; }
 @media (min-width: 576px) { body:has(#navbar) { --lgc-menu-h: 100px; } }
 @media (min-width: 992px) { body:has(#navbar) { --lgc-menu-h: 108px; } }
+
+/* ThriveCart checkout: a transparent frame with no gap under it (iframes are inline by default, which leaves
+   a few pixels below). color-scheme stops browsers in dark mode painting a solid backdrop behind the frame. */
+.lgc-tc-frame iframe { display: block; background: transparent !important; color-scheme: normal; border: 0; }
+/* Optional trim of the empty space ThriveCart leaves under "Powered by ThriveCart" */
+.lgc-tc-frame--trim { overflow: hidden; }
+.lgc-tc-frame--trim > [data-thrivecart-account] { margin-bottom: calc(var(--tc-trim) * -1); }
+
+/* ThriveCart loading state: an orange spinner with a message under it. ThriveCart marks the loading area
+   with "...-embeddable-loading" and adds "...-embeddable-loaded" when the checkout is ready, so the message
+   disappears with the spinner. Covers both ThriveCart embed versions (v2: one pulsing dot, v1: three dots). */
+.lgc-tc-frame [class*="embeddable-loading"]:not([class*="embeddable-loaded"]) { position: relative; opacity: 1 !important; height: 190px !important; }
+.lgc-tc-frame [class*="embeddable-loading"]:not([class*="embeddable-loaded"])::after { content: var(--tc-loading-text, ""); position: absolute; left: 0; right: 0; top: 112px; padding: 0 16px; text-align: center; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--tc-loading-color, #d85d18); }
+/* Positioned inside the loading area (ThriveCart's pulse animation uses transform, so no translate here) */
+.lgc-tc-frame [class*="embeddable-wrapper"] .tc-v2-load-spinner { position: absolute; top: 44px; left: calc(50% - 24px); width: 48px; height: 48px; margin: 0 !important; background-color: var(--tc-spinner, #d85d18) !important; opacity: 1 !important; animation: lgc-tc-pulse 1.1s ease-in-out infinite !important; }
+/* A pulse that stays clearly visible (ThriveCart's own fades the dot out) */
+@keyframes lgc-tc-pulse { 0%, 100% { transform: scale(0.7); } 50% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lgc-tc-frame [class*="embeddable-wrapper"] .tc-v2-load-spinner { animation: none !important; } }
+.lgc-tc-frame .tc-load-spinner { padding-top: 70px; }
+.lgc-tc-frame .tc-load-spinner > div { background-color: var(--tc-spinner, #d85d18) !important; opacity: 1 !important; }

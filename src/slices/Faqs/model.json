@@ -545,6 +545,18 @@
             "label": "Space Below in px (optional)",
             "placeholder": ""
           }
+        },
+        "mobile_order": {
+          "type": "Select",
+          "config": {
+            "label": "On Phones",
+            "placeholder": "",
+            "default_value": "Heading & image first",
+            "options": [
+              "Heading & image first",
+              "Questions first"
+            ]
+          }
         }
       },
       "items": {}

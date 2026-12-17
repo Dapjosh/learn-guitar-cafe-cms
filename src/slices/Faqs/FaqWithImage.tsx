@@ -66,6 +66,8 @@ export const FaqWithImage = async ({ slice }: { slice: any }): Promise<JSX.Eleme
   const exclusive = openMode.includes('one at a time');
   const groupName = `faq-${slice.id || 'list'}`;
   const imageRight = primary.image_position === 'Right';
+  // Phones: heading and image first, then the questions (unless set to "Questions first"). Desktop placement is fixed by grid rows/columns, so order doesn't affect it.
+  const questionsFirst = primary.mobile_order === 'Questions first';
   const aspect = aspects[String(primary.image_aspect_ratio || 'Landscape').toLowerCase()] ?? aspects.landscape;
 
   const c = {
@@ -117,9 +119,9 @@ export const FaqWithImage = async ({ slice }: { slice: any }): Promise<JSX.Eleme
       className={cn('w-full px-4 sm:px-6 lg:px-8 font-sans', sectionPaddingClass)}
       style={{ backgroundColor: c.sectionBg, ...sectionPaddingStyle(primary, 'Large') }}
     >
-      {/* Mobile order: header → questions → image & button. Desktop: two columns. */}
+      {/* Phones: header → image & button → questions (default). Desktop: two columns. */}
       <div className={cn('max-w-[1280px] mx-auto grid grid-cols-1 gap-x-16 xl:gap-x-24 gap-y-10 items-start', imageRight ? 'lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]')}>
-        <div className={cn('lg:row-start-1', imageRight ? 'lg:col-start-2' : 'lg:col-start-1')}>
+        <div className={cn('order-1 lg:row-start-1', imageRight ? 'lg:col-start-2' : 'lg:col-start-1')}>
           <BadgePill
             text={primary.badge_text || 'Help'}
             icon={primary.badge_icon}
@@ -151,7 +153,7 @@ export const FaqWithImage = async ({ slice }: { slice: any }): Promise<JSX.Eleme
         </div>
 
         {/* Questions */}
-        <div className={cn('lg:row-start-1 lg:row-span-2', imageRight ? 'lg:col-start-1' : 'lg:col-start-2')}>
+        <div className={cn(questionsFirst ? 'order-2' : 'order-3', 'lg:row-start-1 lg:row-span-2', imageRight ? 'lg:col-start-1' : 'lg:col-start-2')}>
           {questions.map((q, i) => (
             <details
               key={i}
@@ -187,7 +189,7 @@ export const FaqWithImage = async ({ slice }: { slice: any }): Promise<JSX.Eleme
 
         {/* Image + button */}
         {(isFilled.image(primary.image) || (primary.buttons || []).length > 0) && (
-          <div className={cn('lg:row-start-2', imageRight ? 'lg:col-start-2' : 'lg:col-start-1')}>
+          <div className={cn(questionsFirst ? 'order-3' : 'order-2', 'lg:row-start-2', imageRight ? 'lg:col-start-2' : 'lg:col-start-1')}>
             {isFilled.image(primary.image) && (
               <div className={cn('relative w-full overflow-hidden rounded-[12px]', aspect)}>
                 {aspect ? (

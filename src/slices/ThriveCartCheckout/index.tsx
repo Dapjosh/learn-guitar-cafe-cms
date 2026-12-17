@@ -53,6 +53,10 @@ const ThriveCartCheckout = ({
     ? (asLink(primary.checkout_url) as string | null)
     : null;
   const showCard = primary.show_card !== false;
+  // Cuts off empty space ThriveCart leaves under "Powered by ThriveCart" (px)
+  const trim = Math.min(Math.max(Number(primary.trim_bottom) || 0, 0), 240);
+  // Shown under ThriveCart's loading spinner (a CSS string, so it disappears with the spinner)
+  const loadingText = String(primary.loading_text ?? 'Hold on, loading the cart…').replace(/[\r\n]+/g, ' ').slice(0, 120);
 
   const titleTypo = resolveHeadingTypography({
     size: primary.title_size,
@@ -140,17 +144,25 @@ const ThriveCartCheckout = ({
 
         <div
           className={cn(
+            'lgc-tc-frame',
+            trim > 0 && 'lgc-tc-frame--trim',
             showCard &&
               'rounded-[14px] border p-4 sm:p-6 shadow-[0_24px_60px_-30px_rgba(28,25,23,0.3)]',
             embed?.mode === 'popup' && 'flex justify-center'
           )}
           style={
-            showCard
-              ? {
-                  backgroundColor: primary.card_bg_color || '#ffffff',
-                  borderColor: primary.card_border_color || '#e7dfd2',
-                }
-              : undefined
+            {
+              '--tc-trim': `${trim}px`,
+              '--tc-spinner': primary.spinner_color || buttonBg,
+              '--tc-loading-text': JSON.stringify(loadingText),
+              '--tc-loading-color': primary.loading_text_color || primary.spinner_color || buttonBg,
+              ...(showCard
+                ? {
+                    backgroundColor: primary.card_bg_color || '#ffffff',
+                    borderColor: primary.card_border_color || '#e7dfd2',
+                  }
+                : { backgroundColor: primary.frame_bg_color || 'transparent' }),
+            } as unknown as React.CSSProperties
           }
         >
           {embed ? (
