@@ -1,6 +1,6 @@
 import React from 'react';
 import { createClient } from '@/prismicio';
-import { listMailerLiteGroups, mailerLiteDefaultGroup } from '@/utils/mailerlite';
+import { listMailerLiteGroups, lookupMailerLiteSubscriber, mailerLiteDefaultGroup } from '@/utils/mailerlite';
 import { isBunnyStorageConfigured } from '@/utils/bunny-storage';
 import { checkBunnyStream, isBunnyStreamConfigured } from '@/utils/bunny-stream';
 
@@ -12,21 +12,79 @@ const why = (error: unknown) => (error instanceof Error ? error.message : 'reque
 /** p…@example.com: enough to recognise the address without showing it in full */
 const mask = (email: string) => email.replace(/^(.).*(@.*)$/, '$1…$2');
 
-async function mailerLite(): Promise<Check> {
+/** Every MailerLite group ID typed into a published page (Lead Form, Footer newsletter). */
+async function groupIdsInUse(): Promise<{ where: string; id: string }[]> {
+  const docs = await createClient({ fetchOptions: { cache: 'no-store' } } as any)
+    .dangerouslyGetAll()
+    .catch(() => [] as any[]);
+  const out: { where: string; id: string }[] = [];
+  for (const d of docs as any[]) {
+    for (const zone of Object.values(d.data || {})) {
+      if (!Array.isArray(zone)) continue;
+      for (const s of zone as any[]) {
+        const id = String(s?.primary?.mailerlite_group_id ?? '').trim();
+        if (s?.slice_type && id) out.push({ where: `${d.type.replace(/_/g, ' ')}${d.uid ? ` “${d.uid}”` : ''} (${s.slice_type.replace(/_/g, ' ')})`, id });
+      }
+    }
+  }
+  return out;
+}
+
+async function mailerLite(lookup?: string, editorKey?: string): Promise<Check> {
   if (!set('MAILERLITE_API_KEY')) return { name: 'MailerLite (sign-up forms)', state: 'off', summary: 'Add MAILERLITE_API_KEY to turn on sign-ups.' };
   try {
-    const groups = await listMailerLiteGroups();
+    const [groups, inUse] = await Promise.all([listMailerLiteGroups(), groupIdsInUse()]);
+    const known = new Map(groups.map((g) => [g.id, g.name]));
+    const unknown = inUse.filter((u) => !known.has(u.id));
+    let lookedUp: React.ReactNode = null;
+    if (lookup && EMAIL.test(lookup)) {
+      const s = await lookupMailerLiteSubscriber(lookup).catch((e) => ({ found: false, error: why(e) }) as any);
+      lookedUp = (
+        <p className="lgc-integrations__summary">
+          <strong>{mask(lookup)}:</strong>{' '}
+          {s.error
+            ? `couldn’t check (${s.error})`
+            : !s.found
+              ? 'not in MailerLite.'
+              : `status “${s.status}”, groups: ${s.groups.length ? s.groups.map((g: any) => `${g.name} (${g.id})`).join(', ') : 'none'}.${s.status === 'unconfirmed' ? ' Unconfirmed: double opt-in is on, so they must click the confirmation email first.' : ''}`}
+        </p>
+      );
+    }
     const fallback = mailerLiteDefaultGroup();
     const fallbackName = fallback && groups.find((g) => g.id === fallback)?.name;
     return {
       name: 'MailerLite (sign-up forms)',
-      state: fallback && !fallbackName ? 'warn' : 'ok',
-      summary: fallback
+      state: (fallback && !fallbackName) || unknown.length ? 'warn' : 'ok',
+      summary: (unknown.length ? `${unknown.length} group ID${unknown.length > 1 ? 's' : ''} on published pages ${unknown.length > 1 ? 'aren’t' : 'isn’t'} in this MailerLite account (see below), so those sign-ups go to the main list only. ` : '') + (fallback
         ? fallbackName
           ? `Connected. Forms without a group use “${fallbackName}”.`
           : `Connected, but MAILERLITE_GROUP_ID (${fallback}) isn’t one of your groups.`
-        : 'Connected. Forms without a group add people to the main list only.',
-      details: groups.length ? (
+        : 'Connected. Forms without a group add people to the main list only.'),
+      details: (
+        <>
+        {inUse.length > 0 && (
+          <table className="lgc-integrations__table">
+            <thead>
+              <tr>
+                <th>Used on</th>
+                <th>Group ID</th>
+                <th>In this account?</th>
+              </tr>
+            </thead>
+            <tbody>
+              {inUse.map((u, i) => (
+                <tr key={i}>
+                  <td>{u.where}</td>
+                  <td>
+                    <code>{u.id}</code>
+                  </td>
+                  <td>{known.has(u.id) ? `Yes: ${known.get(u.id)}` : 'No: not found with this API key'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {groups.length ? (
         <table className="lgc-integrations__table">
           <thead>
             <tr>
@@ -48,7 +106,20 @@ async function mailerLite(): Promise<Check> {
           </tbody>
         </table>
       ) : (
-        <p>No groups yet. Create one in MailerLite to send sign-ups to it.</p>
+        <p>No groups visible to this API key. Create one in MailerLite, or check the key is from the right account.</p>
+      )}
+        <form method="get" className="lgc-integrations__lookup">
+          {editorKey && <input type="hidden" name="key" value={editorKey} />}
+          <label>
+            Check a subscriber:{' '}
+            <input type="email" name="lookup" placeholder="test@example.com" defaultValue={lookup || ''} className="lgc-integrations__input" />
+          </label>{' '}
+          <button type="submit" className="lgc-links-btn">
+            Check
+          </button>
+        </form>
+        {lookedUp}
+        </>
       ),
     };
   } catch (error) {
@@ -106,8 +177,8 @@ async function bunny(): Promise<Check[]> {
 }
 
 /** Which services are connected, checked live. Never shows the keys themselves. */
-export async function Integrations() {
-  const checks = [...(await Promise.all([mailerLite(), contactEmail()])), ...(await bunny())];
+export async function Integrations({ lookup, editorKey }: { lookup?: string; editorKey?: string }) {
+  const checks = [...(await Promise.all([mailerLite(lookup, editorKey), contactEmail()])), ...(await bunny())];
   const labels = { ok: 'Working', warn: 'Needs attention', off: 'Not set up' };
   return (
     <details className="lgc-links__group" open>

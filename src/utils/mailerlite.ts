@@ -38,11 +38,14 @@ export async function addMailerLiteSubscriber({ email, name, groupId }: { email:
     if (res.ok) return { ok: true }; // 201 new, 200 already on the list
 
     if (res.status === 422) {
-      const errors = Object.keys((await res.json().catch(() => ({})))?.errors || {});
+      const body = await res.json().catch(() => ({}));
+      const errors = Object.keys(body?.errors || {});
       if (errors.some((key) => key.startsWith('email'))) return { ok: false, reason: 'invalid' };
       if (group && errors.some((key) => key.startsWith('groups'))) {
         // The group doesn't exist (wrong ID in Prismic or MAILERLITE_GROUP_ID): keep the sign-up, without the group
-        console.error(`[mailerlite] Group ${group} was not accepted, so the subscriber was added without it. Check the group ID.`);
+        // MailerLite's own words help tell a typo from a key that belongs to another account
+        const reason = JSON.stringify(body?.errors || body?.message || '').slice(0, 300);
+        console.error(`[mailerlite] Group ${group} was not accepted (${reason}), so the subscriber was added without it. Check the group ID and that MAILERLITE_API_KEY is from the account that owns the group.`);
         res = await send(apiKey, subscriber);
         if (res.ok) return { ok: true };
       }
@@ -54,6 +57,21 @@ export async function addMailerLiteSubscriber({ email, name, groupId }: { email:
     console.error('[mailerlite] Request failed:', error instanceof Error ? error.message : error);
   }
   return { ok: false, reason: 'failed' };
+}
+
+/** One subscriber's status and groups, as MailerLite has them (for the editor status page). */
+export async function lookupMailerLiteSubscriber(email: string): Promise<{ found: boolean; status?: string; groups?: { id: string; name: string }[] }> {
+  const apiKey = process.env.MAILERLITE_API_KEY;
+  if (!apiKey) throw new Error('MAILERLITE_API_KEY is not set');
+  const res = await fetch(`${API}/subscribers/${encodeURIComponent(email)}`, {
+    headers: { Accept: 'application/json', Authorization: `Bearer ${apiKey}` },
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
+  });
+  if (res.status === 404) return { found: false };
+  if (!res.ok) throw new Error(res.status === 401 ? 'the API key was refused' : `MailerLite answered ${res.status}`);
+  const d = (await res.json())?.data || {};
+  return { found: true, status: d.status, groups: (d.groups || []).map((g: any) => ({ id: String(g.id), name: String(g.name) })) };
 }
 
 /** Groups in the MailerLite account (for the editor status page). */

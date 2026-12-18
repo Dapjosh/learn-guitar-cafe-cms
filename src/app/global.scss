@@ -681,3 +681,6 @@ body:has(#navbar) { --lgc-menu-h: 92px; }
 @media (prefers-reduced-motion: reduce) { .lgc-tc-frame [class*="embeddable-wrapper"] .tc-v2-load-spinner { animation: none !important; } }
 .lgc-tc-frame .tc-load-spinner { padding-top: 70px; }
 .lgc-tc-frame .tc-load-spinner > div { background-color: var(--tc-spinner, #d85d18) !important; opacity: 1 !important; }
+
+.lgc-integrations__lookup { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.9rem; }
+.lgc-integrations__input { min-height: 38px; padding: 6px 10px; border: 1px solid #d6cdbf; border-radius: 6px; background: #fff; font-size: 0.9rem; }

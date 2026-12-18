@@ -19,7 +19,8 @@ export const ThriveCartEmbed = ({
   buttonStyle: React.CSSProperties;
   fallbackHref?: string | null;
 }) => {
-  const scriptId = embed.embeddable || `tc-${embed.account}-${embed.product}-button`;
+  const scriptId =
+    embed.embeddable || `tc-${embed.account}-${embed.product}-button`;
 
   useEffect(() => {
     document.getElementById(scriptId)?.remove();
@@ -53,7 +54,11 @@ export const ThriveCartEmbed = ({
   }
 
   return (
-    <div className={`${embed.className} min-h-[320px]`} data-thrivecart-embeddable={embed.embeddable || undefined} {...dataAttrs}>
+    <div
+      className={`${embed.className} min-h-[320px]`}
+      data-thrivecart-embeddable={embed.embeddable || undefined}
+      {...dataAttrs}
+    >
       {fallbackHref && (
         <noscript>
           <a href={fallbackHref}>{buttonLabel}</a>

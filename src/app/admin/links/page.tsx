@@ -51,10 +51,10 @@ const formatDate = (iso: string) =>
     minute: '2-digit',
   });
 
-type Props = { searchParams: Promise<{ key?: string }> };
+type Props = { searchParams: Promise<{ key?: string; lookup?: string }> };
 
 export default async function EditorLinksPage({ searchParams }: Props) {
-  const { key } = await searchParams;
+  const { key, lookup } = await searchParams;
   const requiredKey = process.env.EDITOR_LINKS_KEY;
 
   if (requiredKey && key !== requiredKey) {
@@ -109,7 +109,7 @@ export default async function EditorLinksPage({ searchParams }: Props) {
           here: use the Preview button in Prismic for those.
         </p>
 
-        <Integrations />
+        <Integrations lookup={lookup?.trim().slice(0, 254)} editorKey={key} />
 
         {groups.map((group) => (
           <details

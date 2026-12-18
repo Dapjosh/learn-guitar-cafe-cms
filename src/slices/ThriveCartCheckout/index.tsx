@@ -56,7 +56,11 @@ const ThriveCartCheckout = ({
   // Cuts off empty space ThriveCart leaves under "Powered by ThriveCart" (px)
   const trim = Math.min(Math.max(Number(primary.trim_bottom) || 0, 0), 240);
   // Shown under ThriveCart's loading spinner (a CSS string, so it disappears with the spinner)
-  const loadingText = String(primary.loading_text ?? 'Hold on, loading the cart…').replace(/[\r\n]+/g, ' ').slice(0, 120);
+  const loadingText = String(
+    primary.loading_text ?? 'Hold on, loading the cart…'
+  )
+    .replace(/[\r\n]+/g, ' ')
+    .slice(0, 120);
 
   const titleTypo = resolveHeadingTypography({
     size: primary.title_size,
@@ -85,10 +89,7 @@ const ThriveCartCheckout = ({
       id={primary.anchor_id || 'checkout'}
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className={cn(
-        'w-full px-4 sm:px-6 lg:px-8 font-sans scroll-mt-24',
-        sectionPaddingClass
-      )}
+      className={cn('w-full font-sans scroll-mt-24', sectionPaddingClass)}
       style={{
         backgroundColor: primary.section_bg_color || '#f3efe6',
         ...sectionPaddingStyle(primary, 'Large'),
@@ -155,7 +156,8 @@ const ThriveCartCheckout = ({
               '--tc-trim': `${trim}px`,
               '--tc-spinner': primary.spinner_color || buttonBg,
               '--tc-loading-text': JSON.stringify(loadingText),
-              '--tc-loading-color': primary.loading_text_color || primary.spinner_color || buttonBg,
+              '--tc-loading-color':
+                primary.loading_text_color || primary.spinner_color || buttonBg,
               ...(showCard
                 ? {
                     backgroundColor: primary.card_bg_color || '#ffffff',
