@@ -5,6 +5,7 @@ import { resolveFontFamily, cn } from '@lgc_cms/util';
 import { embedUrl, parseVideoSource, urlFromField } from '@components/media/media-utils';
 import { alignClasses, sectionPaddingClass, sectionPaddingStyle } from '@components/slice-ui/section-style';
 import { AudioTrack } from '../MediaStudyCard/AudioTrack';
+import { EmbedFacade } from './EmbedFacade';
 
 import type { JSX } from 'react';
 
@@ -35,6 +36,23 @@ const widths: Record<string, string> = {
   wide: 'max-w-[1200px]',
   full: 'max-w-none',
 };
+
+/**
+ * Player address for after the poster is clicked: playing straight away.
+ * A Bunny embed link keeps all its own settings (query parameters), with autoplay added.
+ */
+function facadeSrc(url: string, video: NonNullable<ReturnType<typeof parseVideoSource>>, loop: boolean) {
+  if (video.provider === 'bunny' && /mediadelivery\.net\/embed\//i.test(url)) {
+    const u = new URL(url);
+    u.searchParams.set('autoplay', 'true');
+    if (loop) u.searchParams.set('loop', 'true');
+    return u.toString();
+  }
+  let src = embedUrl(video, { autoplay: true }) || '';
+  if (loop && video.provider === 'bunny') src += '&loop=true';
+  if (loop && video.provider === 'youtube') src += `&loop=1&playlist=${video.id}`;
+  return src;
+}
 
 const radii: Record<string, string> = { none: 'rounded-none', small: 'rounded-[6px]', medium: 'rounded-[10px]', large: 'rounded-[16px]' };
 
@@ -111,6 +129,19 @@ const MediaEmbed = ({ slice, context }: MediaEmbedProps): JSX.Element | null => 
           autoPlay={autoplay}
           muted={autoplay}
           loop={loop}
+        />
+      </div>
+    );
+  } else if (isFilled.image(primary.poster) && !autoplay) {
+    // Poster set: show it with a play button, and load the player only when clicked (then it autoplays)
+    player = (
+      <div className={cn('relative w-full overflow-hidden border bg-black', radius, aspects[String(primary.aspect_ratio || 'Landscape').toLowerCase()] || aspects.landscape)} style={{ borderColor: primary.border_color || 'transparent' }}>
+        <EmbedFacade
+          poster={primary.poster}
+          src={facadeSrc(url, video!, loop)}
+          title={primary.title || 'Embedded video'}
+          playBg={primary.play_button_bg_color || 'rgba(255, 255, 255, 0.85)'}
+          playIcon={primary.play_button_icon_color || '#1c1917'}
         />
       </div>
     );

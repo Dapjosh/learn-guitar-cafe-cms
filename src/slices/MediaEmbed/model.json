@@ -151,9 +151,23 @@
         "poster": {
           "type": "Image",
           "config": {
-            "label": "Poster Image (uploaded video files only)",
+            "label": "Poster Image (optional cover image: shown until play is pressed, for uploads and Bunny/YouTube/Vimeo embeds)",
             "constraint": {},
             "thumbnails": []
+          }
+        },
+        "play_button_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Audio Play Button Background",
+            "placeholder": "#1c1917"
+          }
+        },
+        "play_button_icon_color": {
+          "type": "Color",
+          "config": {
+            "label": "Audio Play Button Icon",
+            "placeholder": "#ffffff"
           }
         },
         "audio_label": {
@@ -207,20 +221,6 @@
           "config": {
             "label": "Waveform (unplayed) Color",
             "placeholder": "#e9d2c2"
-          }
-        },
-        "play_button_bg_color": {
-          "type": "Color",
-          "config": {
-            "label": "Audio Play Button Background",
-            "placeholder": "#1c1917"
-          }
-        },
-        "play_button_icon_color": {
-          "type": "Color",
-          "config": {
-            "label": "Audio Play Button Icon",
-            "placeholder": "#ffffff"
           }
         },
         "section_bg_color": {
