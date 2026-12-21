@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
         publishedAt={d.publishing_date || post.first_publication_date}
         related={related}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
   );
 }

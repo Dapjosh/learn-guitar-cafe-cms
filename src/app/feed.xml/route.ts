@@ -1,72 +1,60 @@
 import RSS from 'rss';
-import * as prismic from '@prismicio/client';
-import config from '../../../slicemachine.config.json';
+import { isFilled } from '@prismicio/client';
 
-const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT ?? config.repositoryName;
+import { createClient } from '@/prismicio';
+import { getSiteUrl } from '@/utils/site-url';
 
+const SITE_NAME = 'Learn Guitar Cafe';
+
+/** RSS feed of the newest blog posts, linking to their real pages (/blog/lessons/...). */
 export async function GET() {
-  const client = prismic.createClient(repositoryName);
+  const client = createClient();
+  const [site, settings, posts] = await Promise.all([
+    getSiteUrl(),
+    client.getSingle('settings').catch(() => null),
+    client
+      .getByType('blog_post', {
+        pageSize: 50,
+        fetchLinks: ['author.name', 'blog_category.category'],
+        orderings: [
+          { field: 'my.blog_post.publishing_date', direction: 'desc' },
+          { field: 'document.first_publication_date', direction: 'desc' },
+        ],
+      })
+      .then((response) => response.results)
+      .catch(() => []),
+  ]);
 
-  const settings = await client.getSingle('settings');
-
-  const posts = await client
-    .getByType('blog_post', {
-      pageSize: 100,
-      page: 0,
-      fetchLinks: ['author.name', 'author.profile_image', 'post_category.name'],
-      orderings: [
-        {
-          field: 'my.posts.published_date',
-          direction: 'desc',
-        },
-      ],
-    })
-    .then(response => {
-      return response.results;
-    })
-    .catch(() => []);
-
+  const s = (settings?.data ?? {}) as any;
   const feed = new RSS({
-    title: settings.data.meta_title ?? 'Kids Guitar Dojo',
-    description: settings.data.meta_description ?? '',
-    site_url: `${process.env.NEXT_PUBLIC_BASE_URL}`,
-    feed_url: `https://${process.env.NEXT_PUBLIC_BASE_URL}`,
-    copyright: `${new Date().getFullYear()} ${settings.data.copyright_line ?? ''}`,
+    title: s.meta_title || SITE_NAME,
+    description: s.meta_description || '',
+    site_url: site,
+    feed_url: `${site}/feed.xml`,
+    copyright: `${new Date().getFullYear()} ${s.copyright_line || SITE_NAME}`,
     language: 'en',
     pubDate: new Date(),
   });
 
-  posts.map(post => {
+  for (const post of posts) {
+    if (!post.url) continue;
+    const d = post.data as any;
+    const url = `${site}${post.url}`;
+    const author = isFilled.contentRelationship(d.author) ? (d.author.data as any)?.name : '';
+    const category = isFilled.contentRelationship(d.category) ? (d.category.data as any)?.category : '';
     feed.item({
-      title: post.data.title!,
-      guid: `https://${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.uid}`,
-      url: `https://${process.env.NEXT_PUBLIC_BASE_URL}/blog/${post.uid}`,
-      date: post.data.publishing_date!.toString(),
-      description: post.data.description ?? '',
-      author:
-        post.data.author && 'data' in post.data.author
-          ? (
-              post.data.author.data as {
-                name: string;
-              }
-            ).name
-          : 'Kids Guitar Dojo',
-      categories:
-        post.data.category && 'data' in post.data.category
-          ? [
-              (
-                post.data.category.data as {
-                  name: string;
-                }
-              ).name,
-            ]
-          : [],
+      title: d.title || 'Untitled article',
+      guid: url,
+      url,
+      // A post without a publishing date uses the day it was first published
+      date: d.publishing_date || post.first_publication_date,
+      description: d.description || '',
+      author: author || SITE_NAME,
+      categories: category ? [category] : [],
     });
-  });
+  }
 
   return new Response(feed.xml({ indent: true }), {
-    headers: {
-      'Content-Type': 'application/atom+xml; charset=utf-8',
-    },
+    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
   });
 }

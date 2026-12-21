@@ -15,7 +15,8 @@ export const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || con
  */
 // TODO: Update the routes array to match your project's route structure.
 export const routes: { type: string; path: string; uid?: string }[] = [
-  { type: 'home', path: '/', uid: 'home' },
+  // Home is a single type without a UID, so no uid condition (with one, links to Home had no address)
+  { type: 'home', path: '/' },
   { type: 'page', path: '/:uid' },
   { type: 'contact', path: '/contact' },
   { type: 'blog', path: '/blog/lessons' },

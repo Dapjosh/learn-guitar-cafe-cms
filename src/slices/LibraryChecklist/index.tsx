@@ -30,11 +30,17 @@ async function courses(p: any): Promise<Row[]> {
     const docs = await createClient()
       .getAllByType('course' as any, { orderings: [{ field: 'my.course.display_order', direction: 'asc' }, { field: 'document.first_publication_date', direction: 'asc' }] })
       .catch(() => []);
-    return docs.map((d: any) => ({
-      title: d.data?.title || 'Untitled course',
-      subtitle: d.data?.meta_line || '',
-      price: num(d.data?.original_price) ?? num(d.data?.current_price),
-    }));
+    // Left out: courses switched to "Hide From Library Checklists", and courses excluded in this slice
+    const excluded = new Set(
+      (Array.isArray(p.excluded_courses) ? p.excluded_courses : []).map((c: any) => (isFilled.contentRelationship(c?.course) ? c.course.id : null)).filter(Boolean)
+    );
+    return docs
+      .filter((d: any) => d.data?.hide_from_library !== true && !excluded.has(d.id))
+      .map((d: any) => ({
+        title: d.data?.title || 'Untitled course',
+        subtitle: d.data?.meta_line || '',
+        price: num(d.data?.original_price) ?? num(d.data?.current_price),
+      }));
   }
   return (Array.isArray(p.courses) ? p.courses : [])
     .filter((c: any) => c?.title)

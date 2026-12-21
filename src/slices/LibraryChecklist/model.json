@@ -195,6 +195,25 @@
             ]
           }
         },
+        "excluded_courses": {
+          "type": "Group",
+          "config": {
+            "label": "Exclude Courses (optional - with \"Course documents\": left out of this list and its total)",
+            "repeat": true,
+            "fields": {
+              "course": {
+                "type": "Link",
+                "config": {
+                  "label": "Course",
+                  "select": "document",
+                  "customtypes": [
+                    "course"
+                  ]
+                }
+              }
+            }
+          }
+        },
         "courses": {
           "type": "Group",
           "config": {

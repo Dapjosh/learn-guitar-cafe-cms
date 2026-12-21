@@ -274,6 +274,25 @@
             }
           }
         },
+        "excluded_courses": {
+          "type": "Group",
+          "config": {
+            "label": "Exclude Courses (optional - hidden in this slice only, even if hand-picked)",
+            "repeat": true,
+            "fields": {
+              "course": {
+                "type": "Link",
+                "config": {
+                  "label": "Course",
+                  "select": "document",
+                  "customtypes": [
+                    "course"
+                  ]
+                }
+              }
+            }
+          }
+        },
         "only_category": {
           "type": "Link",
           "config": {
@@ -857,6 +876,25 @@
           "type": "Group",
           "config": {
             "label": "Hand-picked Courses (optional - leave empty to show all courses)",
+            "repeat": true,
+            "fields": {
+              "course": {
+                "type": "Link",
+                "config": {
+                  "label": "Course",
+                  "select": "document",
+                  "customtypes": [
+                    "course"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "excluded_courses": {
+          "type": "Group",
+          "config": {
+            "label": "Exclude Courses (optional - hidden in this slice only, even if hand-picked)",
             "repeat": true,
             "fields": {
               "course": {

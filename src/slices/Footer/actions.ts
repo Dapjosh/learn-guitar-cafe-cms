@@ -1,6 +1,7 @@
 'use server';
 
 import { addMailerLiteSubscriber } from '@/utils/mailerlite';
+import { allowedGroupId } from '@/utils/mailerlite-groups';
 
 export type SubscribeState = {
   status: 'idle' | 'success' | 'error';
@@ -19,7 +20,6 @@ export async function subscribeToNewsletter(
   formData: FormData
 ): Promise<SubscribeState> {
   const email = String(formData.get('email') || '').trim();
-  const groupId = String(formData.get('group_id') || '').trim();
   const successMessage =
     String(formData.get('success_message') || '').trim() ||
     'Thanks! You’re on the list.';
@@ -28,6 +28,8 @@ export async function subscribeToNewsletter(
     return { status: 'error', message: 'Please enter a valid email address.' };
   }
 
+  // Only a group an editor put on a page: the browser could send any ID
+  const groupId = await allowedGroupId(formData.get('group_id') as string | null);
   const result = await addMailerLiteSubscriber({ email, groupId });
   if (result.ok) return { status: 'success', message: successMessage };
   if (result.reason === 'not-configured') {

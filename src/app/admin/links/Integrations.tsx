@@ -1,6 +1,7 @@
 import React from 'react';
 import { createClient } from '@/prismicio';
 import { listMailerLiteGroups, lookupMailerLiteSubscriber, mailerLiteDefaultGroup } from '@/utils/mailerlite';
+import { groupIdsInUse } from '@/utils/mailerlite-groups';
 import { isBunnyStorageConfigured } from '@/utils/bunny-storage';
 import { checkBunnyStream, isBunnyStreamConfigured } from '@/utils/bunny-stream';
 
@@ -12,28 +13,10 @@ const why = (error: unknown) => (error instanceof Error ? error.message : 'reque
 /** p…@example.com: enough to recognise the address without showing it in full */
 const mask = (email: string) => email.replace(/^(.).*(@.*)$/, '$1…$2');
 
-/** Every MailerLite group ID typed into a published page (Lead Form, Footer newsletter). */
-async function groupIdsInUse(): Promise<{ where: string; id: string }[]> {
-  const docs = await createClient({ fetchOptions: { cache: 'no-store' } } as any)
-    .dangerouslyGetAll()
-    .catch(() => [] as any[]);
-  const out: { where: string; id: string }[] = [];
-  for (const d of docs as any[]) {
-    for (const zone of Object.values(d.data || {})) {
-      if (!Array.isArray(zone)) continue;
-      for (const s of zone as any[]) {
-        const id = String(s?.primary?.mailerlite_group_id ?? '').trim();
-        if (s?.slice_type && id) out.push({ where: `${d.type.replace(/_/g, ' ')}${d.uid ? ` “${d.uid}”` : ''} (${s.slice_type.replace(/_/g, ' ')})`, id });
-      }
-    }
-  }
-  return out;
-}
-
 async function mailerLite(lookup?: string, editorKey?: string): Promise<Check> {
   if (!set('MAILERLITE_API_KEY')) return { name: 'MailerLite (sign-up forms)', state: 'off', summary: 'Add MAILERLITE_API_KEY to turn on sign-ups.' };
   try {
-    const [groups, inUse] = await Promise.all([listMailerLiteGroups(), groupIdsInUse()]);
+    const [groups, inUse] = await Promise.all([listMailerLiteGroups(), groupIdsInUse({ fresh: true }).catch(() => [])]);
     const known = new Map(groups.map((g) => [g.id, g.name]));
     const unknown = inUse.filter((u) => !known.has(u.id));
     let lookedUp: React.ReactNode = null;

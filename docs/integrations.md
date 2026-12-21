@@ -12,9 +12,21 @@ This covers the Lead Form on landing and sales pages, and the footer newsletter.
 3. Paste a group ID into the **MailerLite Group ID** field of a Lead Form, or of the Footer's newsletter.
 4. Optional: set `MAILERLITE_GROUP_ID` to the group used by any form that has no group ID of its own.
 
-If a group ID is wrong, the visitor is still added to your list, just without the group, and Netlify's function log says which ID was refused. Without the key, forms say "Sign-up is temporarily unavailable".
+If a group ID is wrong, the visitor is still added to your list, just without the group, and Netlify's function log says which ID was refused. For safety, a form only uses a group ID that's on a **published** page (or a draft you're previewing), so visitors can't add themselves to other groups by editing the page. After publishing a new ID, allow about 30 seconds. Without the key, forms say "Sign-up is temporarily unavailable".
 
 To send something to new subscribers, such as a free lesson, create a MailerLite automation triggered by "joins group".
+
+## Prismic publish webhook (instant updates)
+Publishing in Prismic refreshes the site straight away through a webhook to `/api/revalidate`. Without it, pages still update within about 30 seconds.
+
+1. Choose a long random secret (for example, run `openssl rand -hex 32`).
+2. Netlify → Environment variables: add it as `PRISMIC_WEBHOOK_SECRET`, then redeploy.
+3. Prismic → Settings → Webhooks → your webhook to `https://<your site>/api/revalidate`: paste the same value into **Secret** and save. **Trigger it** should answer "Connected".
+
+Without `PRISMIC_WEBHOOK_SECRET` the webhook is refused, so nobody else can keep emptying the site's cache.
+
+## Site address (sitemap, robots.txt, RSS feed)
+`/sitemap.xml`, `/robots.txt` and `/feed.xml` use Prismic **Settings → Canonical Url**, else `NEXT_PUBLIC_SITE_URL`, else `https://www.learnguitarcafe.com`. The sitemap lists every published page automatically, except pages switched to **Hide From Search Engines** and `/share-your-story`.
 
 ## Resend: contact form emails
 1. Prismic → **Contact** document: fill in **Email Address**, the admin address that receives the messages, and publish. *It's currently empty.*

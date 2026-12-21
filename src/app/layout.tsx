@@ -16,6 +16,7 @@ import { PrismicPreview } from '@prismicio/next';
 import { Metadata, ResolvingMetadata } from 'next';
 import { draftMode } from 'next/headers';
 import { getSiteIcon, siteIconLinks } from '@/utils/site-icon';
+import { siteUrlFrom } from '@/utils/site-url';
 import { CookieConsent } from '@lgc_cms/features';
 import ClientProviders from '@components/clientProvider';
 
@@ -70,13 +71,6 @@ const interTight = Inter_Tight({
   variable: '--font-inter-tight',
 });
 
-function isURL(string: string | null | undefined): boolean {
-  if (!string) return false;
-
-  const pattern = new RegExp('^(https?|ftp):\\/\\/[^s/$.?#].[^s]*$', 'i');
-  return pattern.test(string);
-}
-
 export async function generateMetadata(
   _props: any,
   parent: ResolvingMetadata
@@ -90,12 +84,8 @@ export async function generateMetadata(
   }
 
   return {
-    metadataBase: new URL(
-      (isURL(settings.data?.canonical_url) && settings.data?.canonical_url) ||
-        // Only use the env domain when it's actually set (otherwise this became "https://undefined")
-        (process.env.NEXT_PUBLIC_DOMAIN ? `https://${process.env.NEXT_PUBLIC_DOMAIN}` : null) ||
-        'https://www.learnguitarcafe.com'
-    ),
+    // Same address as the sitemap, robots.txt and feed
+    metadataBase: new URL(siteUrlFrom(settings.data?.canonical_url)),
     alternates: {
       canonical: '/',
       types: {

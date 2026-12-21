@@ -158,6 +158,24 @@
           "placeholder": "1"
         }
       },
+      "hide_from_catalog": {
+        "type": "Boolean",
+        "config": {
+          "label": "Hide From Course Catalogs (All Courses page and every Course Catalog slice, unless hand-picked there)",
+          "default_value": false,
+          "placeholder_true": "Hidden",
+          "placeholder_false": "Shown"
+        }
+      },
+      "hide_from_library": {
+        "type": "Boolean",
+        "config": {
+          "label": "Hide From Library Checklists (left out of the course list and its total)",
+          "default_value": false,
+          "placeholder_true": "Hidden",
+          "placeholder_false": "Shown"
+        }
+      },
       "course_link": {
         "type": "Link",
         "config": {

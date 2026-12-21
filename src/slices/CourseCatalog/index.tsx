@@ -41,6 +41,12 @@ const fallbackFilters: CatalogFilter[] = [
   { id: 'sample-pro', label: 'Pro' },
 ];
 
+/** Course ids from a repeatable group of Course links (hand-picked or excluded courses). */
+const linkedCourseIds = (items: unknown): string[] =>
+  (Array.isArray(items) ? items : [])
+    .map((c: any) => (isFilled.contentRelationship(c?.course) ? c.course.id : null))
+    .filter(Boolean) as string[];
+
 async function getCatalog(primary: any) {
   const client = createClient();
 
@@ -60,6 +66,9 @@ async function getCatalog(primary: any) {
     client.getAllByType('course_category' as any).catch(() => [] as prismic.PrismicDocument[]),
   ]);
 
+  // Courses switched to "Hide From Course Catalogs" on their document
+  const hiddenIds = new Set(courseDocs.filter((doc: any) => doc.data?.hide_from_catalog === true).map((doc) => doc.id));
+
   let courses: CatalogCourse[] = courseDocs.map((doc: any) => {
     const d = doc.data || {};
     return {
@@ -78,13 +87,18 @@ async function getCatalog(primary: any) {
   });
 
   // Optional: hand-picked courses (in the editor's order)
-  const pickedIds: string[] = (primary.featured_courses || [])
-    .map((c: any) => (isFilled.contentRelationship(c?.course) ? c.course.id : null))
-    .filter(Boolean);
+  const pickedIds = linkedCourseIds(primary.featured_courses);
+  // (a hand-picked course shows even when its document hides it from catalogs: the editor chose it here)
   if (pickedIds.length > 0) {
     const byId = new Map(courses.map((c) => [c.id, c]));
     courses = pickedIds.map((id) => byId.get(id)).filter(Boolean) as CatalogCourse[];
+  } else {
+    courses = courses.filter((c) => !hiddenIds.has(c.id));
   }
+
+  // Optional: courses left out of this slice only
+  const excludedIds = new Set(linkedCourseIds(primary.excluded_courses));
+  if (excludedIds.size > 0) courses = courses.filter((c) => !excludedIds.has(c.id));
 
   // Optional: only show one category
   if (isFilled.contentRelationship(primary.only_category)) {

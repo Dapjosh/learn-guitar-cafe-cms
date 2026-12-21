@@ -6,11 +6,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'img.clerk.com',
-        port: '',
-      },
-      {
-        protocol: 'https',
         hostname: 'kids-guitar-dojo.b-cdn.net',
         port: '',
       },
