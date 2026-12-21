@@ -26,6 +26,8 @@ const widths: Record<string, string> = {
   narrow: 'max-w-[560px]',
   medium: 'max-w-[760px]',
   wide: 'max-w-[1040px]',
+  // ThriveCart shows two columns only when its checkout is over 1024px wide
+  'extra wide': 'max-w-[1280px]',
 };
 
 /**

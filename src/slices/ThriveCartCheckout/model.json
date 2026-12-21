@@ -196,13 +196,14 @@
         "width": {
           "type": "Select",
           "config": {
-            "label": "Width",
+            "label": "Width (ThriveCart shows two columns only when its checkout is over 1024px wide: use Wide or Extra Wide)",
             "placeholder": "",
             "default_value": "Medium",
             "options": [
               "Medium",
               "Narrow",
-              "Wide"
+              "Wide",
+              "Extra Wide"
             ]
           }
         },
