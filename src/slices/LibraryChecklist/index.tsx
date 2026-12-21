@@ -19,10 +19,15 @@ export type LibraryChecklistProps = {
   context?: any;
 };
 
-type Row = { title: string; subtitle: string; price: number | null };
+/** price: crossed out (the price on its own); sale: the real price shown beside it, when lower */
+type Row = { title: string; subtitle: string; price: number | null; sale: number | null };
 
 /** A number, or null when empty (also accepts numbers written as text) */
 const num = (v: unknown): number | null => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+
+/** Crossed-out price and real price. The real price only shows when it's lower; with one price, it's the crossed-out one. */
+const prices = (full: number | null, real: number | null) =>
+  full !== null && real !== null && real < full ? { price: full, sale: real } : { price: full ?? real, sale: null };
 
 /** Courses for the list: every published Course document, or the rows typed into the slice. */
 async function courses(p: any): Promise<Row[]> {
@@ -39,12 +44,12 @@ async function courses(p: any): Promise<Row[]> {
       .map((d: any) => ({
         title: d.data?.title || 'Untitled course',
         subtitle: d.data?.meta_line || '',
-        price: num(d.data?.original_price) ?? num(d.data?.current_price),
+        ...prices(num(d.data?.original_price), num(d.data?.current_price)),
       }));
   }
   return (Array.isArray(p.courses) ? p.courses : [])
     .filter((c: any) => c?.title)
-    .map((c: any) => ({ title: c.title, subtitle: c.subtitle || '', price: num(c.price) }));
+    .map((c: any) => ({ title: c.title, subtitle: c.subtitle || '', ...prices(num(c.price), num(c.sale_price)) }));
 }
 
 const SAMPLE: Row[] = [
@@ -56,7 +61,7 @@ const SAMPLE: Row[] = [
   ['Muddy Waters Open G Riffs', 'Artist style · Open G', 67],
   ['Acoustic Slide in Standard Tuning', 'Slide · Standard', 67],
   ['Travis Picking Patterns', 'Fingerstyle · Patterns', 47],
-].map(([title, subtitle, price]) => ({ title: title as string, subtitle: subtitle as string, price: price as number }));
+].map(([title, subtitle, price]) => ({ title: title as string, subtitle: subtitle as string, price: price as number, sale: Math.round((price as number) * 0.7) }));
 
 /**
  * Component for "LibraryChecklist" Slices: what a membership includes. Header and a savings card
@@ -180,9 +185,16 @@ const LibraryChecklist = async ({ slice }: LibraryChecklistProps): Promise<JSX.E
                       )}
                     </span>
                     {p.show_prices !== false && r.price !== null && (
-                      <s className="text-[0.875rem] shrink-0" style={{ color: c.muted }}>
-                        {money(r.price)}
-                      </s>
+                      <span className="shrink-0 flex items-baseline gap-2 tabular-nums">
+                        <s className="text-[0.875rem]" style={{ color: c.muted }}>
+                          {money(r.price)}
+                        </s>
+                        {p.show_real_prices !== false && r.sale !== null && (
+                          <span className="text-[0.9375rem] font-semibold" style={{ color: p.real_price_color || c.text }}>
+                            {r.sale === 0 ? p.free_label || 'Free' : money(r.sale)}
+                          </span>
+                        )}
+                      </span>
                     )}
                     {check}
                   </li>

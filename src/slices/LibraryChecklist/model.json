@@ -240,6 +240,13 @@
                   "label": "Price on its own",
                   "placeholder": "97"
                 }
+              },
+              "sale_price": {
+                "type": "Number",
+                "config": {
+                  "label": "Real Price (optional - shown beside the crossed-out price)",
+                  "placeholder": "67"
+                }
               }
             }
           }
@@ -251,6 +258,22 @@
             "default_value": true,
             "placeholder_true": "Yes",
             "placeholder_false": "No"
+          }
+        },
+        "show_real_prices": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show Real Price Beside Crossed-out Price (Course documents: Current Price beside Original Price)",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "free_label": {
+          "type": "Text",
+          "config": {
+            "label": "Label When the Real Price Is 0",
+            "placeholder": "Free"
           }
         },
         "split_in_two": {
@@ -388,6 +411,12 @@
           "config": {
             "label": "Muted Text Color",
             "placeholder": "#78716c"
+          }
+        },
+        "real_price_color": {
+          "type": "Color",
+          "config": {
+            "label": "Real Price Color (defaults to Text Color)"
           }
         },
         "card_bg_color": {
