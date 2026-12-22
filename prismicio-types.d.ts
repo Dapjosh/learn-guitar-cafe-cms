@@ -200,7 +200,8 @@ type BlogDocumentDataSlicesSlice =
   | DiscographySlice
   | ImageBlockSlice
   | VideoPlaylistSlice
-  | AuthorBioSlice;
+  | AuthorBioSlice
+  | AnnouncementBarSlice;
 
 /**
  * Content for Blog documents
@@ -618,6 +619,162 @@ interface BlogDocumentData {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   post_related_title: prismic.KeyTextField;
+
+  /**
+   * Table of Contents on Posts field in *Blog*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Hidden
+   * - **API ID Path**: blog.post_toc_display
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  post_toc_display: prismic.SelectField<
+    "Hidden" | "Before the text" | "After the text",
+    "filled"
+  >;
+
+  /**
+   * Table of Contents: Title field in *Blog*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: In this lesson
+   * - **API ID Path**: blog.post_toc_title
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  post_toc_title: prismic.KeyTextField;
+
+  /**
+   * Table of Contents: Headings to Include field in *Blog*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: H2
+   * - **API ID Path**: blog.post_toc_levels
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  post_toc_levels: prismic.SelectField<
+    "H2" | "H2 + H3" | "H2 + H3 + H4",
+    "filled"
+  >;
+
+  /**
+   * Table of Contents: List Style field in *Blog*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Numbered
+   * - **API ID Path**: blog.post_toc_list_style
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  post_toc_list_style: prismic.SelectField<
+    "Numbered" | "Bullets" | "Plain",
+    "filled"
+  >;
+
+  /**
+   * Table of Contents: Readers Can Collapse It field in *Blog*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: blog.post_toc_collapsible
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  post_toc_collapsible: prismic.BooleanField;
+
+  /**
+   * Table of Contents: Title Font field in *Blog*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: blog.post_toc_title_font
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  post_toc_title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Table of Contents: Title Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: blog.post_toc_title_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_title_color: prismic.ColorField;
+
+  /**
+   * Table of Contents: Link Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: blog.post_toc_link_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_link_color: prismic.ColorField;
+
+  /**
+   * Table of Contents: Link Hover Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: blog.post_toc_link_hover_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_link_hover_color: prismic.ColorField;
+
+  /**
+   * Table of Contents: Left Bar Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: blog.post_toc_accent_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_accent_color: prismic.ColorField;
+
+  /**
+   * Table of Contents: Background Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: blog.post_toc_bg_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_bg_color: prismic.ColorField;
+
+  /**
+   * Table of Contents: Border Color field in *Blog*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d6cdbf
+   * - **API ID Path**: blog.post_toc_border_color
+   * - **Tab**: Post Page Design
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  post_toc_border_color: prismic.ColorField;
 }
 
 /**
@@ -691,7 +848,11 @@ type BlogPostDocumentDataSlicesSlice =
   | SectionHeadersSlice
   | StatsBandSlice
   | TestimonialsSlice
-  | MediaEmbedSlice;
+  | MediaEmbedSlice
+  | TableOfContentsSlice
+  | QuickNoteSlice
+  | TableBlockSlice
+  | SlidePositionsSlice;
 
 /**
  * Item in *Blog Post → Keywords*
@@ -937,6 +1098,32 @@ interface BlogPostDocumentData {
     "Default" | "Landscape" | "Wide" | "Original",
     "filled"
   >;
+
+  /**
+   * Table of Contents (Default = Blog setting) field in *Blog Post*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Default
+   * - **API ID Path**: blog_post.toc_display
+   * - **Tab**: Design
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  toc_display: prismic.SelectField<
+    "Default" | "Before the text" | "After the text" | "Hidden",
+    "filled"
+  >;
+
+  /**
+   * Table of Contents Title (empty = Blog setting) field in *Blog Post*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: In this lesson
+   * - **API ID Path**: blog_post.toc_title
+   * - **Tab**: Design
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  toc_title: prismic.KeyTextField;
 }
 
 /**
@@ -987,7 +1174,21 @@ export type BlogTagsDocument<Lang extends string = string> =
     Lang
   >;
 
-type ContactDocumentDataSlicesSlice = CallToActionSlice;
+type ContactDocumentDataSlicesSlice =
+  | CallToActionSlice
+  | ContactInfoSlice
+  | ContactFormSlice
+  | HeaderSlice
+  | HeroHeadingSlice
+  | SectionHeadersSlice
+  | RichTextSliceSlice
+  | ContentImageSliceSlice
+  | MediaEmbedSlice
+  | ImageBlockSlice
+  | FaqsSlice
+  | TestimonialsSlice
+  | MyStorySlice
+  | AnnouncementBarSlice;
 
 /**
  * Content for Contact documents
@@ -1016,7 +1217,7 @@ interface ContactDocumentData {
   subtitle: prismic.KeyTextField;
 
   /**
-   * Email Address field in *Contact*
+   * Email Address (contact form messages are sent here) field in *Contact*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1332,6 +1533,30 @@ interface CourseDocumentData {
   display_order: prismic.NumberField;
 
   /**
+   * Hide From Course Catalogs (All Courses page and every Course Catalog slice, unless hand-picked there) field in *Course*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: course.hide_from_catalog
+   * - **Tab**: Catalog
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  hide_from_catalog: prismic.BooleanField;
+
+  /**
+   * Hide From Library Checklists (left out of the course list and its total) field in *Course*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: course.hide_from_library
+   * - **Tab**: Catalog
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  hide_from_library: prismic.BooleanField;
+
+  /**
    * View Course Link (optional - defaults to /courses/<uid>) field in *Course*
    *
    * - **Field Type**: Link
@@ -1417,7 +1642,8 @@ type CoursesPageDocumentDataSlicesSlice =
   | DiscographySlice
   | ImageBlockSlice
   | VideoPlaylistSlice
-  | AuthorBioSlice;
+  | AuthorBioSlice
+  | AnnouncementBarSlice;
 
 /**
  * Content for Courses Page documents
@@ -1588,7 +1814,19 @@ type HomeDocumentDataSlicesSlice =
   | DiscographySlice
   | ImageBlockSlice
   | VideoPlaylistSlice
-  | AuthorBioSlice;
+  | AuthorBioSlice
+  | ContactInfoSlice
+  | ContactFormSlice
+  | FaqsSlice
+  | LeadFormSlice
+  | CurriculumBreakdownSlice
+  | BonusStackSlice
+  | LibraryChecklistSlice
+  | LiveQaSlice
+  | AnnouncementBarSlice
+  | PricingTableSlice
+  | ReviewHeroSlice
+  | VideoReviewFormSlice;
 
 /**
  * Content for Home documents
@@ -1648,6 +1886,163 @@ interface HomeDocumentData {
  */
 export type HomeDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithoutUID<Simplify<HomeDocumentData>, "home", Lang>;
+
+type LandingPageDocumentDataSlicesSlice =
+  | ProductHeroSlice
+  | LeadFormSlice
+  | DeliverablesSlice
+  | CurriculumBreakdownSlice
+  | BonusStackSlice
+  | ThrivecartCheckoutSlice
+  | FaqsSlice
+  | RichTextSliceSlice
+  | ImageBlockSlice
+  | MediaEmbedSlice
+  | VideoPlaylistSlice
+  | MediaStudyCardSlice
+  | TestimonialsSlice
+  | StatsBandSlice
+  | StatsSlice
+  | CallToActionSlice
+  | ContentImageSliceSlice
+  | AuthorBioSlice
+  | MyStorySlice
+  | DiscographySlice
+  | HeroWithVideoSlice
+  | CourseCatalogSlice
+  | ContactFormSlice
+  | ContactInfoSlice
+  | SectionHeadersSlice
+  | HeaderSlice
+  | ImageGallerySlice
+  | PricingTableSlice
+  | FeaturesSlice
+  | BlogListSlice
+  | LibraryChecklistSlice
+  | LiveQaSlice
+  | AnnouncementBarSlice
+  | ReviewHeroSlice
+  | VideoReviewFormSlice;
+
+/**
+ * Content for Landing Page documents
+ */
+interface LandingPageDocumentData {
+  /**
+   * Page Title (browser tab & SEO fallback) field in *Landing Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Little Red Rooster: free lesson
+   * - **API ID Path**: landing_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Slice Zone field in *Landing Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: landing_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<LandingPageDocumentDataSlicesSlice>; /**
+   * Site Header (menu) field in *Landing Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: landing_page.show_header
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_header: prismic.BooleanField;
+
+  /**
+   * Site Footer field in *Landing Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: landing_page.show_footer
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_footer: prismic.BooleanField;
+
+  /**
+   * Back-to-top Button field in *Landing Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: landing_page.show_back_to_top
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_back_to_top: prismic.BooleanField; /**
+   * Meta Title field in *Landing Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: landing_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Landing Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: landing_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Landing Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: landing_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+
+  /**
+   * Hide From Search Engines (noindex) field in *Landing Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: landing_page.no_index
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  no_index: prismic.BooleanField;
+}
+
+/**
+ * Landing Page document from Prismic
+ *
+ * - **API ID**: `landing_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type LandingPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<LandingPageDocumentData>,
+    "landing_page",
+    Lang
+  >;
 
 type LegalDocumentDataSlicesSlice = never;
 
@@ -1814,7 +2209,11 @@ type MyStoryPageDocumentDataSlicesSlice =
   | CallToActionSlice
   | FaqsSlice
   | CourseCatalogSlice
-  | ImageGallerySlice;
+  | ImageGallerySlice
+  | ContactInfoSlice
+  | ContactFormSlice
+  | LeadFormSlice
+  | AnnouncementBarSlice;
 
 /**
  * Content for My Story documents
@@ -2153,6 +2552,54 @@ interface NavigationDocumentData {
   site_title: prismic.KeyTextField;
 
   /**
+   * Site Pre-Title Font field in *Navigation*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: navigation.site_title_font
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  site_title_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Site Pre-Title Size field in *Navigation*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: navigation.site_title_size
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  site_title_size: prismic.SelectField<
+    "Medium" | "Small" | "Large" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Site Pre-Title Color field in *Navigation*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: navigation.site_title_color
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  site_title_color: prismic.ColorField;
+
+  /**
    * Site Name field in *Navigation*
    *
    * - **Field Type**: Text
@@ -2162,6 +2609,21 @@ interface NavigationDocumentData {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   site_name: prismic.KeyTextField;
+
+  /**
+   * Site Name Size field in *Navigation*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: navigation.site_name_size
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  site_name_size: prismic.SelectField<
+    "Medium" | "Small" | "Large" | "Extra Large",
+    "filled"
+  >;
 
   /**
    * Site Name Color field in *Navigation*
@@ -2478,7 +2940,17 @@ type PageDocumentDataSlicesSlice =
   | DiscographySlice
   | ImageBlockSlice
   | VideoPlaylistSlice
-  | AuthorBioSlice;
+  | AuthorBioSlice
+  | ContactInfoSlice
+  | ContactFormSlice
+  | LeadFormSlice
+  | CurriculumBreakdownSlice
+  | BonusStackSlice
+  | LibraryChecklistSlice
+  | LiveQaSlice
+  | AnnouncementBarSlice
+  | ReviewHeroSlice
+  | VideoReviewFormSlice;
 
 /**
  * Content for Page documents
@@ -2718,6 +3190,281 @@ export type PricingDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithUID<
     Simplify<PricingDocumentData>,
     "pricing",
+    Lang
+  >;
+
+type ReviewPageDocumentDataSlicesSlice =
+  | ReviewHeroSlice
+  | VideoReviewFormSlice
+  | RichTextSliceSlice
+  | FaqsSlice
+  | TestimonialsSlice
+  | MediaEmbedSlice
+  | ImageBlockSlice
+  | ContentImageSliceSlice
+  | CallToActionSlice
+  | AnnouncementBarSlice;
+
+/**
+ * Content for Review Page documents
+ */
+interface ReviewPageDocumentData {
+  /**
+   * Page Title (browser tab) field in *Review Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Share your story
+   * - **API ID Path**: review_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Slice Zone field in *Review Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<ReviewPageDocumentDataSlicesSlice>; /**
+   * Send new review emails to (empty = Contact page email) field in *Review Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: paul@learnguitarcafe.com
+   * - **API ID Path**: review_page.notify_email
+   * - **Tab**: Notifications
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  notify_email: prismic.KeyTextField; /**
+   * Site Header (menu) field in *Review Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: review_page.show_header
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_header: prismic.BooleanField;
+
+  /**
+   * Site Footer field in *Review Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: review_page.show_footer
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_footer: prismic.BooleanField;
+
+  /**
+   * Back-to-top Button field in *Review Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: review_page.show_back_to_top
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_back_to_top: prismic.BooleanField; /**
+   * Meta Title field in *Review Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_page.meta_title
+   * - **Tab**: SEO
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Review Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_page.meta_description
+   * - **Tab**: SEO
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+}
+
+/**
+ * Review Page document from Prismic
+ *
+ * - **API ID**: `review_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ReviewPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<ReviewPageDocumentData>,
+    "review_page",
+    Lang
+  >;
+
+type SalesPageDocumentDataSlicesSlice =
+  | ProductHeroSlice
+  | LeadFormSlice
+  | DeliverablesSlice
+  | CurriculumBreakdownSlice
+  | BonusStackSlice
+  | ThrivecartCheckoutSlice
+  | FaqsSlice
+  | RichTextSliceSlice
+  | ImageBlockSlice
+  | MediaEmbedSlice
+  | VideoPlaylistSlice
+  | MediaStudyCardSlice
+  | TestimonialsSlice
+  | StatsBandSlice
+  | StatsSlice
+  | CallToActionSlice
+  | ContentImageSliceSlice
+  | AuthorBioSlice
+  | MyStorySlice
+  | DiscographySlice
+  | HeroWithVideoSlice
+  | CourseCatalogSlice
+  | ContactFormSlice
+  | ContactInfoSlice
+  | SectionHeadersSlice
+  | HeaderSlice
+  | ImageGallerySlice
+  | PricingTableSlice
+  | FeaturesSlice
+  | BlogListSlice
+  | LibraryChecklistSlice
+  | LiveQaSlice
+  | AnnouncementBarSlice
+  | ReviewHeroSlice
+  | VideoReviewFormSlice;
+
+/**
+ * Content for Sales Page documents
+ */
+interface SalesPageDocumentData {
+  /**
+   * Page Title (browser tab & SEO fallback) field in *Sales Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Little Red Rooster: free lesson
+   * - **API ID Path**: sales_page.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Slice Zone field in *Sales Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: sales_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<SalesPageDocumentDataSlicesSlice>; /**
+   * Site Header (menu) field in *Sales Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: sales_page.show_header
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_header: prismic.BooleanField;
+
+  /**
+   * Site Footer field in *Sales Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: sales_page.show_footer
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_footer: prismic.BooleanField;
+
+  /**
+   * Back-to-top Button field in *Sales Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: sales_page.show_back_to_top
+   * - **Tab**: Layout
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_back_to_top: prismic.BooleanField; /**
+   * Meta Title field in *Sales Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: sales_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Sales Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: sales_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Sales Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: sales_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+
+  /**
+   * Hide From Search Engines (noindex) field in *Sales Page*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: sales_page.no_index
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  no_index: prismic.BooleanField;
+}
+
+/**
+ * Sales Page document from Prismic
+ *
+ * - **API ID**: `sales_page`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SalesPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<SalesPageDocumentData>,
+    "sales_page",
     Lang
   >;
 
@@ -2974,7 +3721,66 @@ interface SettingsDocumentData {
    * - **Tab**: Site Icon
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
-  site_icon: prismic.ImageField<never>;
+  site_icon: prismic.ImageField<never>; /**
+   * Banner Message field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: We use cookies for a better experience and to understand how the site is used. By continuing, you agree to our use of cookies.
+   * - **API ID Path**: settings.cookie_message
+   * - **Tab**: Cookie Banner
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  cookie_message: prismic.KeyTextField;
+
+  /**
+   * Privacy Link Text field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Privacy Policy
+   * - **API ID Path**: settings.privacy_policy_label
+   * - **Tab**: Cookie Banner
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  privacy_policy_label: prismic.KeyTextField;
+
+  /**
+   * Privacy Policy Page (defaults to /legal/privacy) field in *Settings*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: settings.privacy_policy_link
+   * - **Tab**: Cookie Banner
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  privacy_policy_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Accept Button Text field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Allow cookies
+   * - **API ID Path**: settings.cookie_accept_label
+   * - **Tab**: Cookie Banner
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  cookie_accept_label: prismic.KeyTextField;
+
+  /**
+   * Decline Button Text field in *Settings*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Decline
+   * - **API ID Path**: settings.cookie_decline_label
+   * - **Tab**: Cookie Banner
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  cookie_decline_label: prismic.KeyTextField;
 }
 
 /**
@@ -3006,6 +3812,7 @@ export type AllDocumentTypes =
   | FaqDocument
   | FooterDocument
   | HomeDocument
+  | LandingPageDocument
   | LegalDocument
   | LessonDocument
   | MyStoryPageDocument
@@ -3013,7 +3820,169 @@ export type AllDocumentTypes =
   | OnboardingDocument
   | PageDocument
   | PricingDocument
+  | ReviewPageDocument
+  | SalesPageDocument
   | SettingsDocument;
+
+/**
+ * Primary content in *AnnouncementBar → Default → Primary*
+ */
+export interface AnnouncementBarSliceDefaultPrimary {
+  /**
+   * Label (bold) field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: All-Access membership
+   * - **API ID Path**: announcement_bar.default.primary.label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Message field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Every course I have made for $197 a year. Cancel anytime in one click
+   * - **API ID Path**: announcement_bar.default.primary.message
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  message: prismic.KeyTextField;
+
+  /**
+   * Link (optional: the whole bar becomes clickable) field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #checkout
+   * - **API ID Path**: announcement_bar.default.primary.link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Link Text (optional, underlined at the end) field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Join now
+   * - **API ID Path**: announcement_bar.default.primary.link_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  link_text: prismic.KeyTextField;
+
+  /**
+   * Alignment field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: announcement_bar.default.primary.alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Size field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: announcement_bar.default.primary.size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Font field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: announcement_bar.default.primary.font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Stick to the Top While Scrolling field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: announcement_bar.default.primary.sticky
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  sticky: prismic.BooleanField;
+
+  /**
+   * Visitors Can Close It field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: announcement_bar.default.primary.dismissible
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  dismissible: prismic.BooleanField;
+
+  /**
+   * Background Color field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: announcement_bar.default.primary.bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color: prismic.ColorField;
+
+  /**
+   * Text Color field in *AnnouncementBar → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: announcement_bar.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+}
+
+/**
+ * Default variation for AnnouncementBar Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Announcement bar
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AnnouncementBarSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<AnnouncementBarSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *AnnouncementBar*
+ */
+type AnnouncementBarSliceVariation = AnnouncementBarSliceDefault;
+
+/**
+ * AnnouncementBar Shared Slice
+ *
+ * - **API ID**: `announcement_bar`
+ * - **Description**: Thin full-width strip with a bold label and a message, optional link, sticky or closable.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AnnouncementBarSlice = prismic.SharedSlice<
+  "announcement_bar",
+  AnnouncementBarSliceVariation
+>;
 
 /**
  * Primary content in *AuthorBio → Card → Primary*
@@ -4743,6 +5712,549 @@ export type BlogListSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *BonusStack → Default → Primary → Bonuses*
+ */
+export interface BonusStackSliceDefaultPrimaryBonusesItem {
+  /**
+   * Illustration (shown in a round frame) field in *BonusStack → Default → Primary → Bonuses*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  icon: prismic.ImageField<never>;
+
+  /**
+   * Pill Text (optional, default "Bonus 1", "Bonus 2"…) field in *BonusStack → Default → Primary → Bonuses*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bonus 1
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Title field in *BonusStack → Default → Primary → Bonuses*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Essential chords for open tunings
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *BonusStack → Default → Primary → Bonuses*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A printable chart of the chord shapes you need…
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[].description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Value field in *BonusStack → Default → Primary → Bonuses*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $47
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[].value
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  value: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *BonusStack → Default → Primary*
+ */
+export interface BonusStackSliceDefaultPrimary {
+  /**
+   * Badge Text field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bonus Stack
+   * - **API ID Path**: bonus_stack.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: bonus_stack.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: bonus_stack.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: bonus_stack.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: bonus_stack.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: bonus_stack.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: bonus_stack.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: bonus_stack.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Description field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: bonus_stack.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: bonus_stack.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Bonuses field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.bonuses[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  bonuses: prismic.GroupField<
+    Simplify<BonusStackSliceDefaultPrimaryBonusesItem>
+  >;
+
+  /**
+   * Pill Prefix (numbered automatically) field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bonus
+   * - **API ID Path**: bonus_stack.default.primary.label_prefix
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label_prefix: prismic.KeyTextField;
+
+  /**
+   * Text under each value field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: value
+   * - **API ID Path**: bonus_stack.default.primary.value_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  value_label: prismic.KeyTextField;
+
+  /**
+   * Show Total Line field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: bonus_stack.default.primary.show_total
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_total: prismic.BooleanField;
+
+  /**
+   * Total Label field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bonuses worth
+   * - **API ID Path**: bonus_stack.default.primary.total_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  total_label: prismic.KeyTextField;
+
+  /**
+   * Total (optional; added up from the values when empty) field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $193
+   * - **API ID Path**: bonus_stack.default.primary.total_value
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  total_value: prismic.KeyTextField;
+
+  /**
+   * Total Highlight Text field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Yours free with the masterclass
+   * - **API ID Path**: bonus_stack.default.primary.total_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  total_note: prismic.KeyTextField;
+
+  /**
+   * Show Gold & Orange Ring Around Illustrations field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: bonus_stack.default.primary.show_icon_ring
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_icon_ring: prismic.BooleanField;
+
+  /**
+   * Bonus Title Font field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: bonus_stack.default.primary.item_title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  item_title_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Bonus Title Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: bonus_stack.default.primary.item_title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  item_title_color: prismic.ColorField;
+
+  /**
+   * Bonus Description Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: bonus_stack.default.primary.item_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  item_text_color: prismic.ColorField;
+
+  /**
+   * Pill Background field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.16)
+   * - **API ID Path**: bonus_stack.default.primary.pill_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  pill_bg_color: prismic.ColorField;
+
+  /**
+   * Pill Text Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: bonus_stack.default.primary.pill_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  pill_text_color: prismic.ColorField;
+
+  /**
+   * Value Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: bonus_stack.default.primary.value_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  value_color: prismic.ColorField;
+
+  /**
+   * Value Label Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: bonus_stack.default.primary.value_label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  value_label_color: prismic.ColorField;
+
+  /**
+   * Ring Color 1 field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: bonus_stack.default.primary.ring_color_1
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color_1: prismic.ColorField;
+
+  /**
+   * Ring Color 2 field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f5a623
+   * - **API ID Path**: bonus_stack.default.primary.ring_color_2
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color_2: prismic.ColorField;
+
+  /**
+   * Illustration Background field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3e6cf
+   * - **API ID Path**: bonus_stack.default.primary.icon_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_bg_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #292524
+   * - **API ID Path**: bonus_stack.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #3a3430
+   * - **API ID Path**: bonus_stack.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Total Text Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: bonus_stack.default.primary.total_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  total_text_color: prismic.ColorField;
+
+  /**
+   * Total Highlight Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: bonus_stack.default.primary.total_highlight_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  total_highlight_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: bonus_stack.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: bonus_stack.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: bonus_stack.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *BonusStack → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: bonus_stack.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for BonusStack Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Header, bonus cards and total.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BonusStackSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<BonusStackSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *BonusStack*
+ */
+type BonusStackSliceVariation = BonusStackSliceDefault;
+
+/**
+ * BonusStack Shared Slice
+ *
+ * - **API ID**: `bonus_stack`
+ * - **Description**: Stack of bonus cards with illustration, pill, title, description and value, plus a total line.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BonusStackSlice = prismic.SharedSlice<
+  "bonus_stack",
+  BonusStackSliceVariation
+>;
+
+/**
  * Primary content in *BunnyVideo → Default → Primary*
  */
 export interface BunnyVideoSliceDefaultPrimary {
@@ -4989,6 +6501,147 @@ export interface CallToActionSliceTextTwoColumnPrimaryButtonsItem {
 }
 
 /**
+ * Item in *CallToAction → Sample Pages → Primary → Sample Pages (3 fan out on desktop)*
+ */
+export interface CallToActionSliceSamplePagesPrimaryPagesItem {
+  /**
+   * Page Image (e.g. a screenshot of the PDF page) field in *CallToAction → Sample Pages → Primary → Sample Pages (3 fan out on desktop)*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.pages[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Page Title (shown when there is no image) field in *CallToAction → Sample Pages → Primary → Sample Pages (3 fan out on desktop)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Open G turnaround
+   * - **API ID Path**: call_to_action.samplePages.primary.pages[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Page Subtitle (e.g. tuning) field in *CallToAction → Sample Pages → Primary → Sample Pages (3 fan out on desktop)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Open G · D G D G B D
+   * - **API ID Path**: call_to_action.samplePages.primary.pages[].subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  subtitle: prismic.KeyTextField;
+}
+
+/**
+ * Item in *CallToAction → Sample Pages → Primary → Buttons under the pages (optional)*
+ */
+export interface CallToActionSliceSamplePagesPrimaryButtonsItem {
+  /**
+   * Label field in *CallToAction → Sample Pages → Primary → Buttons under the pages (optional)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get it free
+   * - **API ID Path**: call_to_action.samplePages.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *CallToAction → Sample Pages → Primary → Buttons under the pages (optional)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #get-the-lesson
+   * - **API ID Path**: call_to_action.samplePages.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *CallToAction → Sample Pages → Primary → Buttons under the pages (optional)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: call_to_action.samplePages.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *CallToAction → Sample Pages → Primary → Buttons under the pages (optional)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: call_to_action.samplePages.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
+ * Item in *CallToAction → Membership Offer → Primary → What's Included*
+ */
+export interface CallToActionSliceMembershipOfferPrimaryIncludesItem {
+  /**
+   * Item field in *CallToAction → Membership Offer → Primary → What's Included*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: All 26 courses with TABs and backing tracks
+   * - **API ID Path**: call_to_action.membershipOffer.primary.includes[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *CallToAction → Membership Offer → Primary → Small Notes under the Buttons*
+ */
+export interface CallToActionSliceMembershipOfferPrimaryNotesItem {
+  /**
+   * Icon field in *CallToAction → Membership Offer → Primary → Small Notes under the Buttons*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Lock
+   * - **API ID Path**: call_to_action.membershipOffer.primary.notes[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Lock"
+    | "Check"
+    | "Clock"
+    | "Phone"
+    | "Infinity"
+    | "Calendar"
+    | "Star"
+    | "Heart"
+    | "Guitar"
+    | "Video"
+    | "Mic"
+    | "Sun"
+    | "Undo"
+    | "Camera"
+    | "Bulb"
+    | "Question",
+    "filled"
+  >;
+
+  /**
+   * Note field in *CallToAction → Membership Offer → Primary → Small Notes under the Buttons*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Secure checkout by ThriveCart
+   * - **API ID Path**: call_to_action.membershipOffer.primary.notes[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *CallToAction → Default → Primary*
  */
 export interface CallToActionSliceDefaultPrimary {
@@ -5219,13 +6872,881 @@ export type CallToActionSliceTextTwoColumn = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *CallToAction → Sample Pages → Primary*
+ */
+export interface CallToActionSliceSamplePagesPrimary {
+  /**
+   * Badge Text field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Sample
+   * - **API ID Path**: call_to_action.samplePages.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: call_to_action.samplePages.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: call_to_action.samplePages.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: call_to_action.samplePages.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: call_to_action.samplePages.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.samplePages.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: call_to_action.samplePages.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: call_to_action.samplePages.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: call_to_action.samplePages.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Sample Pages (3 fan out on desktop) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.pages[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  pages: prismic.GroupField<
+    Simplify<CallToActionSliceSamplePagesPrimaryPagesItem>
+  >;
+
+  /**
+   * Fan Out the Pages (when there are 3) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: call_to_action.samplePages.primary.fan_pages
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  fan_pages: prismic.BooleanField;
+
+  /**
+   * Buttons under the pages (optional) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<
+    Simplify<CallToActionSliceSamplePagesPrimaryButtonsItem>
+  >;
+
+  /**
+   * Button Font field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: call_to_action.samplePages.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: call_to_action.samplePages.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: call_to_action.samplePages.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: call_to_action.samplePages.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: call_to_action.samplePages.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Accent (highlighted title words) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: call_to_action.samplePages.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Page Background field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: call_to_action.samplePages.primary.page_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  page_bg_color: prismic.ColorField;
+
+  /**
+   * Page Border field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: call_to_action.samplePages.primary.page_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  page_border_color: prismic.ColorField;
+
+  /**
+   * Page Title Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: call_to_action.samplePages.primary.page_title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  page_title_color: prismic.ColorField;
+
+  /**
+   * Page Subtitle Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: call_to_action.samplePages.primary.page_subtitle_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  page_subtitle_color: prismic.ColorField;
+
+  /**
+   * Drawn Staff Line Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: call_to_action.samplePages.primary.staff_line_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  staff_line_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: call_to_action.samplePages.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.samplePages.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.samplePages.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *CallToAction → Sample Pages → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.samplePages.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Sample Pages variation for CallToAction Slice
+ *
+ * - **API ID**: `samplePages`
+ * - **Description**: Centred header and a fan of sample pages, e.g. inside a TAB book.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CallToActionSliceSamplePages = prismic.SharedSliceVariation<
+  "samplePages",
+  Simplify<CallToActionSliceSamplePagesPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *CallToAction → Membership Offer → Primary*
+ */
+export interface CallToActionSliceMembershipOfferPrimary {
+  /**
+   * Badge Text field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ready when you are
+   * - **API ID Path**: call_to_action.membershipOffer.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: call_to_action.membershipOffer.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: call_to_action.membershipOffer.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: call_to_action.membershipOffer.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: call_to_action.membershipOffer.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.membershipOffer.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: call_to_action.membershipOffer.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: call_to_action.membershipOffer.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Show Testimonial field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: call_to_action.membershipOffer.primary.show_testimonial
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_testimonial: prismic.BooleanField;
+
+  /**
+   * Stars (0-5) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 5
+   * - **API ID Path**: call_to_action.membershipOffer.primary.rating
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  rating: prismic.NumberField;
+
+  /**
+   * Testimonial Quote field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: "Having every course in one place is great value."
+   * - **API ID Path**: call_to_action.membershipOffer.primary.quote
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  quote: prismic.KeyTextField;
+
+  /**
+   * Testimonial Name field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Antonio D.
+   * - **API ID Path**: call_to_action.membershipOffer.primary.author
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author: prismic.KeyTextField;
+
+  /**
+   * Testimonial Location field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Rome, Italy
+   * - **API ID Path**: call_to_action.membershipOffer.primary.author_location
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author_location: prismic.KeyTextField;
+
+  /**
+   * Testimonial Photo field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.author_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  author_image: prismic.ImageField<never>;
+
+  /**
+   * Card Title field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Your membership
+   * - **API ID Path**: call_to_action.membershipOffer.primary.card_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  card_title: prismic.KeyTextField;
+
+  /**
+   * What's Included field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.includes[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  includes: prismic.GroupField<
+    Simplify<CallToActionSliceMembershipOfferPrimaryIncludesItem>
+  >;
+
+  /**
+   * Total Label field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Total today
+   * - **API ID Path**: call_to_action.membershipOffer.primary.total_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  total_label: prismic.KeyTextField;
+
+  /**
+   * Total Note field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: About $16 a month, billed yearly
+   * - **API ID Path**: call_to_action.membershipOffer.primary.total_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  total_note: prismic.KeyTextField;
+
+  /**
+   * Price field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $197
+   * - **API ID Path**: call_to_action.membershipOffer.primary.price
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  price: prismic.KeyTextField;
+
+  /**
+   * Price Font field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fraunces
+   * - **API ID Path**: call_to_action.membershipOffer.primary.price_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  price_font: prismic.SelectField<
+    "Fraunces" | "Bebas Neue" | "Inter Tight" | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Main Button Text field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Join All-Access
+   * - **API ID Path**: call_to_action.membershipOffer.primary.primary_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  primary_label: prismic.KeyTextField;
+
+  /**
+   * Main Button Link (e.g. #checkout) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.primary_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  primary_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Second Button Text field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Browse single courses
+   * - **API ID Path**: call_to_action.membershipOffer.primary.secondary_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  secondary_label: prismic.KeyTextField;
+
+  /**
+   * Second Button Link field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.secondary_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  secondary_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Small Notes under the Buttons field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.notes[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  notes: prismic.GroupField<
+    Simplify<CallToActionSliceMembershipOfferPrimaryNotesItem>
+  >;
+
+  /**
+   * Accent field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: call_to_action.membershipOffer.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Accent Hover field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: call_to_action.membershipOffer.primary.accent_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_hover_color: prismic.ColorField;
+
+  /**
+   * Star Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d99a2b
+   * - **API ID Path**: call_to_action.membershipOffer.primary.star_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  star_color: prismic.ColorField;
+
+  /**
+   * Quote Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: call_to_action.membershipOffer.primary.quote_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  quote_color: prismic.ColorField;
+
+  /**
+   * Testimonial Background field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ebe3d7
+   * - **API ID Path**: call_to_action.membershipOffer.primary.testimonial_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  testimonial_bg_color: prismic.ColorField;
+
+  /**
+   * Testimonial Border field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: call_to_action.membershipOffer.primary.testimonial_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  testimonial_border_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: call_to_action.membershipOffer.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: call_to_action.membershipOffer.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Card Text field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: call_to_action.membershipOffer.primary.card_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_text_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: call_to_action.membershipOffer.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.membershipOffer.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: call_to_action.membershipOffer.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *CallToAction → Membership Offer → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: call_to_action.membershipOffer.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Membership Offer variation for CallToAction Slice
+ *
+ * - **API ID**: `membershipOffer`
+ * - **Description**: Testimonial beside an offer card with what is included, price and buttons.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CallToActionSliceMembershipOffer = prismic.SharedSliceVariation<
+  "membershipOffer",
+  Simplify<CallToActionSliceMembershipOfferPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *CallToAction*
  */
 type CallToActionSliceVariation =
   | CallToActionSliceDefault
   | CallToActionSliceImage
   | CallToActionSliceCenter
-  | CallToActionSliceTextTwoColumn;
+  | CallToActionSliceTextTwoColumn
+  | CallToActionSliceSamplePages
+  | CallToActionSliceMembershipOffer;
 
 /**
  * CallToAction Shared Slice
@@ -5237,6 +7758,1054 @@ type CallToActionSliceVariation =
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Primary content in *ContactForm → Default → Primary*
+ */
+export interface ContactFormSliceDefaultPrimary {
+  /**
+   * Title field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: contact_form.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_form.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_form.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro Text field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Intro Font field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: contact_form.default.primary.description_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Intro Size field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: contact_form.default.primary.description_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Intro Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: contact_form.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Photo (square works best) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Photo Style field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Circle with rings
+   * - **API ID Path**: contact_form.default.primary.image_style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_style: prismic.SelectField<
+    "Circle with rings" | "Rounded rectangle" | "Hidden",
+    "filled"
+  >;
+
+  /**
+   * Photo Position (desktop) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: contact_form.default.primary.image_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_position: prismic.SelectField<"Left" | "Right", "filled">;
+
+  /**
+   * Show Third Ring field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: contact_form.default.primary.show_third_ring
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_third_ring: prismic.BooleanField;
+
+  /**
+   * Outer Ring Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e8b04b
+   * - **API ID Path**: contact_form.default.primary.ring_outer_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_outer_color: prismic.ColorField;
+
+  /**
+   * Middle Ring Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_form.default.primary.ring_inner_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_inner_color: prismic.ColorField;
+
+  /**
+   * Inner Ring Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e8b04b
+   * - **API ID Path**: contact_form.default.primary.ring_extra_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_extra_color: prismic.ColorField;
+
+  /**
+   * First Name Label field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: First name
+   * - **API ID Path**: contact_form.default.primary.first_name_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  first_name_label: prismic.KeyTextField;
+
+  /**
+   * First Name Placeholder field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Jamie
+   * - **API ID Path**: contact_form.default.primary.first_name_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  first_name_placeholder: prismic.KeyTextField;
+
+  /**
+   * Last Name Label field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Last name
+   * - **API ID Path**: contact_form.default.primary.last_name_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  last_name_label: prismic.KeyTextField;
+
+  /**
+   * Last Name Placeholder field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Walker
+   * - **API ID Path**: contact_form.default.primary.last_name_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  last_name_placeholder: prismic.KeyTextField;
+
+  /**
+   * Email Label field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Email
+   * - **API ID Path**: contact_form.default.primary.email_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email_label: prismic.KeyTextField;
+
+  /**
+   * Email Placeholder field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: you@example.com
+   * - **API ID Path**: contact_form.default.primary.email_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email_placeholder: prismic.KeyTextField;
+
+  /**
+   * Message Label field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Message
+   * - **API ID Path**: contact_form.default.primary.message_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  message_label: prismic.KeyTextField;
+
+  /**
+   * Message Placeholder field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Ask about a lesson, your gear or a tuning
+   * - **API ID Path**: contact_form.default.primary.message_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  message_placeholder: prismic.KeyTextField;
+
+  /**
+   * Message Character Limit (default 1000) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 1000
+   * - **API ID Path**: contact_form.default.primary.message_max_length
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  message_max_length: prismic.NumberField;
+
+  /**
+   * Hint Under Message (default 'Up to 1,000 characters.') field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.message_hint
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  message_hint: prismic.KeyTextField;
+
+  /**
+   * Button Label field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Send message
+   * - **API ID Path**: contact_form.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+
+  /**
+   * Success Message field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Thanks! Your message has been sent. We’ll reply by email.
+   * - **API ID Path**: contact_form.default.primary.success_message
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  success_message: prismic.KeyTextField;
+
+  /**
+   * Form Font field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: contact_form.default.primary.form_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  form_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Label Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_form.default.primary.label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  label_color: prismic.ColorField;
+
+  /**
+   * Required Star Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d92d20
+   * - **API ID Path**: contact_form.default.primary.required_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  required_color: prismic.ColorField;
+
+  /**
+   * Field Background field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: contact_form.default.primary.input_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_bg_color: prismic.ColorField;
+
+  /**
+   * Field Border field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: contact_form.default.primary.input_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_border_color: prismic.ColorField;
+
+  /**
+   * Field Text field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_form.default.primary.input_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_text_color: prismic.ColorField;
+
+  /**
+   * Field Focus Ring field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_form.default.primary.focus_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  focus_color: prismic.ColorField;
+
+  /**
+   * Hint Color field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: contact_form.default.primary.hint_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  hint_color: prismic.ColorField;
+
+  /**
+   * Button Background field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_form.default.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Button Text field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: contact_form.default.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Button Hover Background field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_form.default.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Button Hover Text field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: contact_form.default.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Section ID for links (optional, e.g. 'message' → /contact#message) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  anchor_id: prismic.KeyTextField;
+
+  /**
+   * Section Background field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: contact_form.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_form.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_form.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ContactForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_form.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for ContactForm Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Photo + contact form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ContactFormSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ContactForm*
+ */
+type ContactFormSliceVariation = ContactFormSliceDefault;
+
+/**
+ * ContactForm Shared Slice
+ *
+ * - **API ID**: `contact_form`
+ * - **Description**: Photo with rings beside a contact form that emails you (messages go to the Contact page's email address)
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactFormSlice = prismic.SharedSlice<
+  "contact_form",
+  ContactFormSliceVariation
+>;
+
+/**
+ * Item in *ContactInfo → Default → Primary → Cards*
+ */
+export interface ContactInfoSliceDefaultPrimaryCardsItem {
+  /**
+   * Icon field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Email
+   * - **API ID Path**: contact_info.default.primary.cards[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    "Email" | "Community" | "Phone" | "Location" | "Calendar" | "Link",
+    "filled"
+  >;
+
+  /**
+   * Title field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Email
+   * - **API ID Path**: contact_info.default.primary.cards[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Text (optional) field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.cards[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+
+  /**
+   * Email Address (optional - becomes a mailto link) field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: paul@learnguitarcafe.com
+   * - **API ID Path**: contact_info.default.primary.cards[].email
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email: prismic.KeyTextField;
+
+  /**
+   * Phone Number (optional - becomes a call link) field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.cards[].phone
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  phone: prismic.KeyTextField;
+
+  /**
+   * Link (optional) field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.cards[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Link Label field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Learn more
+   * - **API ID Path**: contact_info.default.primary.cards[].link_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  link_label: prismic.KeyTextField;
+
+  /**
+   * Show Social Icons (from the list below) field in *ContactInfo → Default → Primary → Cards*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: contact_info.default.primary.cards[].show_social
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_social: prismic.BooleanField;
+}
+
+/**
+ * Item in *ContactInfo → Default → Primary → Social Links*
+ */
+export interface ContactInfoSliceDefaultPrimarySocialLinksItem {
+  /**
+   * Platform field in *ContactInfo → Default → Primary → Social Links*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: YouTube
+   * - **API ID Path**: contact_info.default.primary.social_links[].platform
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  platform: prismic.SelectField<
+    | "YouTube"
+    | "Instagram"
+    | "Facebook"
+    | "X"
+    | "TikTok"
+    | "Spotify"
+    | "Website",
+    "filled"
+  >;
+
+  /**
+   * Link field in *ContactInfo → Default → Primary → Social Links*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.social_links[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *ContactInfo → Default → Primary*
+ */
+export interface ContactInfoSliceDefaultPrimary {
+  /**
+   * Badge Text field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get in touch
+   * - **API ID Path**: contact_info.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: contact_info.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: contact_info.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_info.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: contact_info.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: contact_info.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_info.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_info.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Description field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: contact_info.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: contact_info.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Cards field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.cards[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  cards: prismic.GroupField<Simplify<ContactInfoSliceDefaultPrimaryCardsItem>>;
+
+  /**
+   * Social Links field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.social_links[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  social_links: prismic.GroupField<
+    Simplify<ContactInfoSliceDefaultPrimarySocialLinksItem>
+  >;
+
+  /**
+   * Card Title Font field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: contact_info.default.primary.card_title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  card_title_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Card Background field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: contact_info.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: contact_info.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Icon Circle Background field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f8d5c0
+   * - **API ID Path**: contact_info.default.primary.icon_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_bg_color: prismic.ColorField;
+
+  /**
+   * Icon Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_info.default.primary.icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_color: prismic.ColorField;
+
+  /**
+   * Card Title Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_info.default.primary.card_title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_title_color: prismic.ColorField;
+
+  /**
+   * Card Text Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #57534e
+   * - **API ID Path**: contact_info.default.primary.card_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_text_color: prismic.ColorField;
+
+  /**
+   * Link / Email Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_info.default.primary.link_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  link_color: prismic.ColorField;
+
+  /**
+   * Social Icon Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: contact_info.default.primary.social_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  social_icon_color: prismic.ColorField;
+
+  /**
+   * Social Icon Hover Color field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: contact_info.default.primary.social_icon_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  social_icon_hover_color: prismic.ColorField;
+
+  /**
+   * Section Background field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: contact_info.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_info.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: contact_info.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ContactInfo → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: contact_info.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for ContactInfo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Header + contact cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactInfoSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ContactInfoSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ContactInfo*
+ */
+type ContactInfoSliceVariation = ContactInfoSliceDefault;
+
+/**
+ * ContactInfo Shared Slice
+ *
+ * - **API ID**: `contact_info`
+ * - **Description**: Centred header with contact cards (email, phone, social links...)
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactInfoSlice = prismic.SharedSlice<
+  "contact_info",
+  ContactInfoSliceVariation
 >;
 
 /**
@@ -6961,6 +10530,21 @@ export interface CourseCatalogSliceListPrimaryFeaturedCoursesItem {
 }
 
 /**
+ * Item in *CourseCatalog → Numbered List → Primary → Exclude Courses (optional - hidden in this slice only, even if hand-picked)*
+ */
+export interface CourseCatalogSliceListPrimaryExcludedCoursesItem {
+  /**
+   * Course field in *CourseCatalog → Numbered List → Primary → Exclude Courses (optional - hidden in this slice only, even if hand-picked)*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_catalog.list.primary.excluded_courses[].course
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  course: prismic.ContentRelationshipField<"course">;
+}
+
+/**
  * Item in *CourseCatalog → Numbered List → Primary → Filter Tabs (Course Categories, in order - leave empty to show every category)*
  */
 export interface CourseCatalogSliceListPrimaryFiltersItem {
@@ -6995,6 +10579,21 @@ export interface CourseCatalogSliceGridPrimaryFeaturedCoursesItem {
    * - **Field Type**: Content Relationship
    * - **Placeholder**: *None*
    * - **API ID Path**: course_catalog.grid.primary.featured_courses[].course
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  course: prismic.ContentRelationshipField<"course">;
+}
+
+/**
+ * Item in *CourseCatalog → Card Grid → Primary → Exclude Courses (optional - hidden in this slice only, even if hand-picked)*
+ */
+export interface CourseCatalogSliceGridPrimaryExcludedCoursesItem {
+  /**
+   * Course field in *CourseCatalog → Card Grid → Primary → Exclude Courses (optional - hidden in this slice only, even if hand-picked)*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_catalog.grid.primary.excluded_courses[].course
    * - **Documentation**: https://prismic.io/docs/fields/content-relationship
    */
   course: prismic.ContentRelationshipField<"course">;
@@ -7349,6 +10948,18 @@ export interface CourseCatalogSliceListPrimary {
   >;
 
   /**
+   * Exclude Courses (optional - hidden in this slice only, even if hand-picked) field in *CourseCatalog → Numbered List → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_catalog.list.primary.excluded_courses[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  excluded_courses: prismic.GroupField<
+    Simplify<CourseCatalogSliceListPrimaryExcludedCoursesItem>
+  >;
+
+  /**
    * Only Show This Category (optional) field in *CourseCatalog → Numbered List → Primary*
    *
    * - **Field Type**: Content Relationship
@@ -7627,6 +11238,49 @@ export interface CourseCatalogSliceListPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/color
    */
   section_bg_color: prismic.ColorField;
+
+  /**
+   * Course Image Shape field in *CourseCatalog → Numbered List → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 3:2 (Classic)
+   * - **API ID Path**: course_catalog.list.primary.image_shape
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_shape: prismic.SelectField<
+    | "3:2 (Classic)"
+    | "16:9 (Landscape)"
+    | "4:3"
+    | "1:1 (Square)"
+    | "16:7 (Wide)"
+    | "Original (no cropping)",
+    "filled"
+  >;
+
+  /**
+   * Course Image Fit field in *CourseCatalog → Numbered List → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fill the frame (may crop edges)
+   * - **API ID Path**: course_catalog.list.primary.image_fit
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_fit: prismic.SelectField<
+    "Fill the frame (may crop edges)" | "Show the whole image",
+    "filled"
+  >;
+
+  /**
+   * Background Behind Image (when showing the whole image) field in *CourseCatalog → Numbered List → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: course_catalog.list.primary.image_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  image_bg_color: prismic.ColorField;
 
   /**
    * Course Image Border Color field in *CourseCatalog → Numbered List → Primary*
@@ -8056,6 +11710,18 @@ export interface CourseCatalogSliceGridPrimary {
   >;
 
   /**
+   * Exclude Courses (optional - hidden in this slice only, even if hand-picked) field in *CourseCatalog → Card Grid → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: course_catalog.grid.primary.excluded_courses[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  excluded_courses: prismic.GroupField<
+    Simplify<CourseCatalogSliceGridPrimaryExcludedCoursesItem>
+  >;
+
+  /**
    * Only Show This Category (optional) field in *CourseCatalog → Card Grid → Primary*
    *
    * - **Field Type**: Content Relationship
@@ -8334,6 +12000,49 @@ export interface CourseCatalogSliceGridPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/color
    */
   section_bg_color: prismic.ColorField;
+
+  /**
+   * Course Image Shape field in *CourseCatalog → Card Grid → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 16:9 (Landscape)
+   * - **API ID Path**: course_catalog.grid.primary.image_shape
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_shape: prismic.SelectField<
+    | "16:9 (Landscape)"
+    | "3:2 (Classic)"
+    | "4:3"
+    | "1:1 (Square)"
+    | "16:7 (Wide)"
+    | "Original (no cropping)",
+    "filled"
+  >;
+
+  /**
+   * Course Image Fit field in *CourseCatalog → Card Grid → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fill the frame (may crop edges)
+   * - **API ID Path**: course_catalog.grid.primary.image_fit
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_fit: prismic.SelectField<
+    "Fill the frame (may crop edges)" | "Show the whole image",
+    "filled"
+  >;
+
+  /**
+   * Background Behind Image (when showing the whole image) field in *CourseCatalog → Card Grid → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: course_catalog.grid.primary.image_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  image_bg_color: prismic.ColorField;
 
   /**
    * Course Image Border Color field in *CourseCatalog → Card Grid → Primary*
@@ -8731,6 +12440,20 @@ export interface CourseCurriculumSliceDefaultPrimary {
     | "Inter"
     | "Nunito"
     | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Course Badge Size on Desktop (Medium 72px, Large 80px, Extra Large 96px) field in *CourseCurriculum → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: course_curriculum.default.primary.icon_size_large_screens
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon_size_large_screens: prismic.SelectField<
+    "Large" | "Medium" | "Extra Large",
     "filled"
   >;
 }
@@ -9354,6 +13077,923 @@ export type CourseGridSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *CurriculumBreakdown → Default → Primary → Modules*
+ */
+export interface CurriculumBreakdownSliceDefaultPrimaryModulesItem {
+  /**
+   * Module Title field in *CurriculumBreakdown → Default → Primary → Modules*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Slide guitar basics
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Details field in *CurriculumBreakdown → Default → Primary → Modules*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: 3 lessons · 24 min
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[].details
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  details: prismic.KeyTextField;
+
+  /**
+   * Free Preview? field in *CurriculumBreakdown → Default → Primary → Modules*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[].free_preview
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  free_preview: prismic.BooleanField;
+
+  /**
+   * Pill Text (optional, overrides the default) field in *CurriculumBreakdown → Default → Primary → Modules*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Free preview
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[].preview_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  preview_label: prismic.KeyTextField;
+
+  /**
+   * Link (optional: preview video, lesson page or #section) field in *CurriculumBreakdown → Default → Primary → Modules*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *CurriculumBreakdown → Default → Primary*
+ */
+export interface CurriculumBreakdownSliceDefaultPrimary {
+  /**
+   * Badge Text field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Curriculum
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: curriculum_breakdown.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: curriculum_breakdown.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: curriculum_breakdown.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: curriculum_breakdown.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Description field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: curriculum_breakdown.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: curriculum_breakdown.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Modules field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.modules[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  modules: prismic.GroupField<
+    Simplify<CurriculumBreakdownSliceDefaultPrimaryModulesItem>
+  >;
+
+  /**
+   * Columns (desktop) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 2
+   * - **API ID Path**: curriculum_breakdown.default.primary.columns
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  columns: prismic.SelectField<"2" | "1", "filled">;
+
+  /**
+   * Show Numbers (01, 02…) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: curriculum_breakdown.default.primary.show_numbers
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_numbers: prismic.BooleanField;
+
+  /**
+   * First Number (default 1) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 1
+   * - **API ID Path**: curriculum_breakdown.default.primary.number_start
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  number_start: prismic.NumberField;
+
+  /**
+   * Show Play Icon field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: curriculum_breakdown.default.primary.show_play_icon
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_play_icon: prismic.BooleanField;
+
+  /**
+   * Free Preview Pill Text field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Free preview
+   * - **API ID Path**: curriculum_breakdown.default.primary.preview_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  preview_label: prismic.KeyTextField;
+
+  /**
+   * Module Title Font field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: curriculum_breakdown.default.primary.module_title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  module_title_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Module Title Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: curriculum_breakdown.default.primary.module_title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  module_title_color: prismic.ColorField;
+
+  /**
+   * Details Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: curriculum_breakdown.default.primary.details_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  details_color: prismic.ColorField;
+
+  /**
+   * Number Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: curriculum_breakdown.default.primary.number_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  number_color: prismic.ColorField;
+
+  /**
+   * Pill Background field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.14)
+   * - **API ID Path**: curriculum_breakdown.default.primary.pill_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  pill_bg_color: prismic.ColorField;
+
+  /**
+   * Pill Text Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: curriculum_breakdown.default.primary.pill_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  pill_text_color: prismic.ColorField;
+
+  /**
+   * Play Icon Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: curriculum_breakdown.default.primary.icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_color: prismic.ColorField;
+
+  /**
+   * Row Background field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: curriculum_breakdown.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Row Hover Background (linked rows) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: curriculum_breakdown.default.primary.card_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Row Border Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: curriculum_breakdown.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: curriculum_breakdown.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: curriculum_breakdown.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: curriculum_breakdown.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *CurriculumBreakdown → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: curriculum_breakdown.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for CurriculumBreakdown Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Header plus numbered module rows.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CurriculumBreakdownSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<CurriculumBreakdownSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *CurriculumBreakdown*
+ */
+type CurriculumBreakdownSliceVariation = CurriculumBreakdownSliceDefault;
+
+/**
+ * CurriculumBreakdown Shared Slice
+ *
+ * - **API ID**: `curriculum_breakdown`
+ * - **Description**: Numbered list of course modules (title, lessons/duration, free preview pill, play icon) in one or two columns.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CurriculumBreakdownSlice = prismic.SharedSlice<
+  "curriculum_breakdown",
+  CurriculumBreakdownSliceVariation
+>;
+
+/**
+ * Item in *Deliverables → Default → Primary → Deliverables*
+ */
+export interface DeliverablesSliceDefaultPrimaryItemsItem {
+  /**
+   * Illustration (shown in a round frame) field in *Deliverables → Default → Primary → Deliverables*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.items[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  icon: prismic.ImageField<never>;
+
+  /**
+   * Title field in *Deliverables → Default → Primary → Deliverables*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Video lesson
+   * - **API ID Path**: deliverables.default.primary.items[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *Deliverables → Default → Primary → Deliverables*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A step-by-step masterclass on the classic slide tune, filmed close up.
+   * - **API ID Path**: deliverables.default.primary.items[].description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Deliverables → Default → Primary*
+ */
+export interface DeliverablesSliceDefaultPrimary {
+  /**
+   * Badge Text field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Deliverables
+   * - **API ID Path**: deliverables.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: deliverables.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: deliverables.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: deliverables.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: deliverables.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: deliverables.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: deliverables.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: deliverables.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Description (optional) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: deliverables.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: deliverables.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Deliverables field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.items[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  items: prismic.GroupField<Simplify<DeliverablesSliceDefaultPrimaryItemsItem>>;
+
+  /**
+   * Cards per Row (desktop) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 3
+   * - **API ID Path**: deliverables.default.primary.columns
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  columns: prismic.SelectField<"3" | "2" | "4", "filled">;
+
+  /**
+   * Show Numbers (01, 02…) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: deliverables.default.primary.show_numbers
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_numbers: prismic.BooleanField;
+
+  /**
+   * Show Gold & Orange Ring Around Illustrations field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: deliverables.default.primary.show_icon_ring
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_icon_ring: prismic.BooleanField;
+
+  /**
+   * Card Title Font field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: deliverables.default.primary.item_title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  item_title_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Card Title Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: deliverables.default.primary.item_title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  item_title_color: prismic.ColorField;
+
+  /**
+   * Card Text Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: deliverables.default.primary.item_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  item_text_color: prismic.ColorField;
+
+  /**
+   * Number Color field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: deliverables.default.primary.number_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  number_color: prismic.ColorField;
+
+  /**
+   * Ring Color 1 field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: deliverables.default.primary.ring_color_1
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color_1: prismic.ColorField;
+
+  /**
+   * Ring Color 2 field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f5a623
+   * - **API ID Path**: deliverables.default.primary.ring_color_2
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color_2: prismic.ColorField;
+
+  /**
+   * Illustration Background field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: deliverables.default.primary.icon_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_bg_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: deliverables.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ebe4d8
+   * - **API ID Path**: deliverables.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Section Background field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: deliverables.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: deliverables.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: deliverables.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *Deliverables → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: deliverables.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for Deliverables Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Deliverable cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DeliverablesSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<DeliverablesSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Deliverables*
+ */
+type DeliverablesSliceVariation = DeliverablesSliceDefault;
+
+/**
+ * Deliverables Shared Slice
+ *
+ * - **API ID**: `deliverables`
+ * - **Description**: Numbered 'What you get inside' cards with framed illustrations
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DeliverablesSlice = prismic.SharedSlice<
+  "deliverables",
+  DeliverablesSliceVariation
+>;
+
+/**
  * Item in *Discography → Default → Primary → Albums*
  */
 export interface DiscographySliceDefaultPrimaryAlbumsItem {
@@ -9940,6 +14580,88 @@ export interface FaqsSliceDefaultPrimaryFaqsItem {
 }
 
 /**
+ * Item in *Faqs → With Image → Primary → Questions (type them here, or link an FAQ document)*
+ */
+export interface FaqsSliceWithImagePrimaryQuestionsItem {
+  /**
+   * FAQ Document (optional) field in *Faqs → With Image → Primary → Questions (type them here, or link an FAQ document)*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.questions[].faq
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  faq: prismic.ContentRelationshipField<"faq">;
+
+  /**
+   * Question (overrides the FAQ document's heading) field in *Faqs → With Image → Primary → Questions (type them here, or link an FAQ document)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: What kind of guitar do I need to start?
+   * - **API ID Path**: faqs.withImage.primary.questions[].question
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  question: prismic.KeyTextField;
+
+  /**
+   * Answer (overrides the FAQ document's body) field in *Faqs → With Image → Primary → Questions (type them here, or link an FAQ document)*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.questions[].answer
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  answer: prismic.RichTextField;
+}
+
+/**
+ * Item in *Faqs → With Image → Primary → Buttons (under the image)*
+ */
+export interface FaqsSliceWithImagePrimaryButtonsItem {
+  /**
+   * Label field in *Faqs → With Image → Primary → Buttons (under the image)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Still have a question? Contact Paul
+   * - **API ID Path**: faqs.withImage.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *Faqs → With Image → Primary → Buttons (under the image)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: /contact
+   * - **API ID Path**: faqs.withImage.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *Faqs → With Image → Primary → Buttons (under the image)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: faqs.withImage.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *Faqs → With Image → Primary → Buttons (under the image)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: faqs.withImage.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
  * Primary content in *Faqs → Default → Primary*
  */
 export interface FaqsSliceDefaultPrimary {
@@ -9998,9 +14720,555 @@ export type FaqsSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *Faqs → With Image → Primary*
+ */
+export interface FaqsSliceWithImagePrimary {
+  /**
+   * Badge Text field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Help
+   * - **API ID Path**: faqs.withImage.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: faqs.withImage.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: faqs.withImage.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: faqs.withImage.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: faqs.withImage.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: faqs.withImage.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: faqs.withImage.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro Text field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Intro Font field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: faqs.withImage.primary.description_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Intro Size field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: faqs.withImage.primary.description_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Intro Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: faqs.withImage.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Questions (type them here, or link an FAQ document) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.questions[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  questions: prismic.GroupField<
+    Simplify<FaqsSliceWithImagePrimaryQuestionsItem>
+  >;
+
+  /**
+   * Opening Behaviour field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: First open, one at a time
+   * - **API ID Path**: faqs.withImage.primary.open_behaviour
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  open_behaviour: prismic.SelectField<
+    | "First open, one at a time"
+    | "All closed, one at a time"
+    | "First open, several at once"
+    | "All closed, several at once",
+    "filled"
+  >;
+
+  /**
+   * Add FAQ Structured Data for Google field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: faqs.withImage.primary.add_faq_schema
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  add_faq_schema: prismic.BooleanField;
+
+  /**
+   * Question Font field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: faqs.withImage.primary.question_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  question_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Question Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.question_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  question_color: prismic.ColorField;
+
+  /**
+   * Answer Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: faqs.withImage.primary.answer_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  answer_color: prismic.ColorField;
+
+  /**
+   * Open Question Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: faqs.withImage.primary.open_item_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  open_item_bg_color: prismic.ColorField;
+
+  /**
+   * Divider Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: faqs.withImage.primary.divider_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  divider_color: prismic.ColorField;
+
+  /**
+   * Arrow Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_color: prismic.ColorField;
+
+  /**
+   * Arrow Color (open) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: faqs.withImage.primary.icon_open_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  icon_open_color: prismic.ColorField;
+
+  /**
+   * Image field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Image & Title Side (desktop) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: faqs.withImage.primary.image_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_position: prismic.SelectField<"Left" | "Right", "filled">;
+
+  /**
+   * Image Shape field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Landscape
+   * - **API ID Path**: faqs.withImage.primary.image_aspect_ratio
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_aspect_ratio: prismic.SelectField<
+    "Landscape" | "Square" | "Portrait" | "Wide" | "Original",
+    "filled"
+  >;
+
+  /**
+   * Buttons (under the image) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<Simplify<FaqsSliceWithImagePrimaryButtonsItem>>;
+
+  /**
+   * Button Font field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: faqs.withImage.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: faqs.withImage.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: faqs.withImage.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: faqs.withImage.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Text field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: faqs.withImage.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Outline Button Color field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.outline_button_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: faqs.withImage.primary.outline_button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Text field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: faqs.withImage.primary.outline_button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Section Background field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: faqs.withImage.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: faqs.withImage.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: faqs.withImage.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: faqs.withImage.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+
+  /**
+   * On Phones field in *Faqs → With Image → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Heading & image first
+   * - **API ID Path**: faqs.withImage.primary.mobile_order
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  mobile_order: prismic.SelectField<
+    "Heading & image first" | "Questions first",
+    "filled"
+  >;
+}
+
+/**
+ * With Image variation for Faqs Slice
+ *
+ * - **API ID**: `withImage`
+ * - **Description**: Title, intro, image and button beside an accordion of questions
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FaqsSliceWithImage = prismic.SharedSliceVariation<
+  "withImage",
+  Simplify<FaqsSliceWithImagePrimary>,
+  never
+>;
+
+/**
  * Slice variation for *Faqs*
  */
-type FaqsSliceVariation = FaqsSliceDefault;
+type FaqsSliceVariation = FaqsSliceDefault | FaqsSliceWithImage;
 
 /**
  * Faqs Shared Slice
@@ -14250,6 +19518,421 @@ export type ImageGridSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *LeadForm → Default → Primary*
+ */
+export interface LeadFormSliceDefaultPrimary {
+  /**
+   * Title field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Send me the free lesson
+   * - **API ID Path**: lead_form.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Title Font field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fraunces
+   * - **API ID Path**: lead_form.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Fraunces"
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Intro field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Enter your details and I'll email the video, TABs and backing track straight away.
+   * - **API ID Path**: lead_form.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Ask for Name field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: lead_form.default.primary.show_name_field
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_name_field: prismic.BooleanField;
+
+  /**
+   * Name Required field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: lead_form.default.primary.name_required
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  name_required: prismic.BooleanField;
+
+  /**
+   * Name Label field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Your name
+   * - **API ID Path**: lead_form.default.primary.name_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  name_label: prismic.KeyTextField;
+
+  /**
+   * Name Placeholder field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: First name
+   * - **API ID Path**: lead_form.default.primary.name_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  name_placeholder: prismic.KeyTextField;
+
+  /**
+   * Email Label field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Your email address
+   * - **API ID Path**: lead_form.default.primary.email_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email_label: prismic.KeyTextField;
+
+  /**
+   * Email Placeholder field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: you@example.com
+   * - **API ID Path**: lead_form.default.primary.email_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email_placeholder: prismic.KeyTextField;
+
+  /**
+   * Button Label field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Send my free lesson
+   * - **API ID Path**: lead_form.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+
+  /**
+   * Fine Print field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Free, no card needed. You'll also get my acoustic roots newsletter, and you can unsubscribe anytime.
+   * - **API ID Path**: lead_form.default.primary.fine_print
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  fine_print: prismic.KeyTextField;
+
+  /**
+   * MailerLite Group ID (subscribers are added here; trigger your lesson email from this group) field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lead_form.default.primary.mailerlite_group_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  mailerlite_group_id: prismic.KeyTextField;
+
+  /**
+   * Success Message field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Thanks! Check your inbox: the lesson is on its way.
+   * - **API ID Path**: lead_form.default.primary.success_message
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  success_message: prismic.KeyTextField;
+
+  /**
+   * Thank-you Page (optional - redirect after signing up) field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lead_form.default.primary.success_redirect
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  success_redirect: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Section ID (for links, default 'get-the-lesson') field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lead_form.default.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  anchor_id: prismic.KeyTextField;
+
+  /**
+   * Show Card Around the Form field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: lead_form.default.primary.show_card
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_card: prismic.BooleanField;
+
+  /**
+   * Card Width field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: lead_form.default.primary.width
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  width: prismic.SelectField<"Medium" | "Narrow" | "Wide", "filled">;
+
+  /**
+   * Card Alignment field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: lead_form.default.primary.alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  alignment: prismic.SelectField<"Center" | "Left" | "Right", "filled">;
+
+  /**
+   * Section Background field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: lead_form.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: lead_form.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: lead_form.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Title Color field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: lead_form.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro / Fine Print Color field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: lead_form.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Field Label Color field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: lead_form.default.primary.label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  label_color: prismic.ColorField;
+
+  /**
+   * Field Background field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: lead_form.default.primary.input_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_bg_color: prismic.ColorField;
+
+  /**
+   * Field Border field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: lead_form.default.primary.input_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_border_color: prismic.ColorField;
+
+  /**
+   * Field Text field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: lead_form.default.primary.input_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  input_text_color: prismic.ColorField;
+
+  /**
+   * Button Background field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: lead_form.default.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Button Text field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: lead_form.default.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Button Hover Background field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: lead_form.default.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Button Hover Text field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: lead_form.default.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: lead_form.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: lead_form.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lead_form.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *LeadForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lead_form.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for LeadForm Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Sign-up card
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LeadFormSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LeadFormSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LeadForm*
+ */
+type LeadFormSliceVariation = LeadFormSliceDefault;
+
+/**
+ * LeadForm Shared Slice
+ *
+ * - **API ID**: `lead_form`
+ * - **Description**: Sign-up form (name + email) that adds people to a MailerLite group, with optional thank-you page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LeadFormSlice = prismic.SharedSlice<
+  "lead_form",
+  LeadFormSliceVariation
+>;
+
+/**
  * Primary content in *LessonRickText → Default → Primary*
  */
 export interface LessonRickTextSliceDefaultPrimary {
@@ -14464,6 +20147,1080 @@ export type LessonRickTextSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *LibraryChecklist → Default → Primary → Exclude Courses (optional - with "Course documents": left out of this list and its total)*
+ */
+export interface LibraryChecklistSliceDefaultPrimaryExcludedCoursesItem {
+  /**
+   * Course field in *LibraryChecklist → Default → Primary → Exclude Courses (optional - with "Course documents": left out of this list and its total)*
+   *
+   * - **Field Type**: Content Relationship
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.excluded_courses[].course
+   * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+   */
+  course: prismic.ContentRelationshipField<"course">;
+}
+
+/**
+ * Item in *LibraryChecklist → Default → Primary → Courses (when "Typed below")*
+ */
+export interface LibraryChecklistSliceDefaultPrimaryCoursesItem {
+  /**
+   * Title field in *LibraryChecklist → Default → Primary → Courses (when "Typed below")*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Open G Slide Guitar Mastery
+   * - **API ID Path**: library_checklist.default.primary.courses[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Details field in *LibraryChecklist → Default → Primary → Courses (when "Typed below")*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Slide · Open G
+   * - **API ID Path**: library_checklist.default.primary.courses[].subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  subtitle: prismic.KeyTextField;
+
+  /**
+   * Price on its own field in *LibraryChecklist → Default → Primary → Courses (when "Typed below")*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 97
+   * - **API ID Path**: library_checklist.default.primary.courses[].price
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  price: prismic.NumberField;
+
+  /**
+   * Real Price (optional - shown beside the crossed-out price) field in *LibraryChecklist → Default → Primary → Courses (when "Typed below")*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 67
+   * - **API ID Path**: library_checklist.default.primary.courses[].sale_price
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  sale_price: prismic.NumberField;
+}
+
+/**
+ * Item in *LibraryChecklist → Default → Primary → Membership Extras*
+ */
+export interface LibraryChecklistSliceDefaultPrimaryExtrasItem {
+  /**
+   * Icon field in *LibraryChecklist → Default → Primary → Membership Extras*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Star
+   * - **API ID Path**: library_checklist.default.primary.extras[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Star"
+    | "Check"
+    | "Clock"
+    | "Phone"
+    | "Lock"
+    | "Infinity"
+    | "Calendar"
+    | "Heart"
+    | "Guitar"
+    | "Video"
+    | "Mic"
+    | "Sun"
+    | "Undo"
+    | "Camera"
+    | "Bulb"
+    | "Question",
+    "filled"
+  >;
+
+  /**
+   * Title field in *LibraryChecklist → Default → Primary → Membership Extras*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Monthly live Q&A with Paul
+   * - **API ID Path**: library_checklist.default.primary.extras[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Details field in *LibraryChecklist → Default → Primary → Membership Extras*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: On Zoom, recorded for the replay vault
+   * - **API ID Path**: library_checklist.default.primary.extras[].subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  subtitle: prismic.KeyTextField;
+}
+
+/**
+ * Item in *LibraryChecklist → Default → Primary → Not Included*
+ */
+export interface LibraryChecklistSliceDefaultPrimaryNotIncludedItem {
+  /**
+   * Item field in *LibraryChecklist → Default → Primary → Not Included*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: One-to-one private lessons
+   * - **API ID Path**: library_checklist.default.primary.not_included[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *LibraryChecklist → Default → Primary*
+ */
+export interface LibraryChecklistSliceDefaultPrimary {
+  /**
+   * Badge Text field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: The library
+   * - **API ID Path**: library_checklist.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: library_checklist.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: library_checklist.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: library_checklist.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: library_checklist.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: library_checklist.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: library_checklist.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: library_checklist.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Show Savings Card field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: library_checklist.default.primary.show_savings
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_savings: prismic.BooleanField;
+
+  /**
+   * Separate Price Label ({count} = number of courses) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: {count} courses bought one by one
+   * - **API ID Path**: library_checklist.default.primary.separate_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  separate_label: prismic.KeyTextField;
+
+  /**
+   * Separate Price Total (empty = add up the course prices) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.separate_total
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  separate_total: prismic.NumberField;
+
+  /**
+   * Membership Label field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: All-Access for a year
+   * - **API ID Path**: library_checklist.default.primary.membership_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  membership_label: prismic.KeyTextField;
+
+  /**
+   * Membership Price field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 197
+   * - **API ID Path**: library_checklist.default.primary.membership_price
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  membership_price: prismic.NumberField;
+
+  /**
+   * Currency Symbol field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $
+   * - **API ID Path**: library_checklist.default.primary.currency_symbol
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  currency_symbol: prismic.KeyTextField;
+
+  /**
+   * Savings Label field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: You save
+   * - **API ID Path**: library_checklist.default.primary.savings_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  savings_label: prismic.KeyTextField;
+
+  /**
+   * Button Text field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get All-Access
+   * - **API ID Path**: library_checklist.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+
+  /**
+   * Button Link (e.g. #checkout) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Courses field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Course documents
+   * - **API ID Path**: library_checklist.default.primary.course_source
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  course_source: prismic.SelectField<
+    "Course documents" | "Typed below",
+    "filled"
+  >;
+
+  /**
+   * Exclude Courses (optional - with "Course documents": left out of this list and its total) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.excluded_courses[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  excluded_courses: prismic.GroupField<
+    Simplify<LibraryChecklistSliceDefaultPrimaryExcludedCoursesItem>
+  >;
+
+  /**
+   * Courses (when "Typed below") field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.courses[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  courses: prismic.GroupField<
+    Simplify<LibraryChecklistSliceDefaultPrimaryCoursesItem>
+  >;
+
+  /**
+   * Show Crossed-out Prices field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: library_checklist.default.primary.show_prices
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_prices: prismic.BooleanField;
+
+  /**
+   * Show Real Price Beside Crossed-out Price (Course documents: Current Price beside Original Price) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: library_checklist.default.primary.show_real_prices
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_real_prices: prismic.BooleanField;
+
+  /**
+   * Label When the Real Price Is 0 field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Free
+   * - **API ID Path**: library_checklist.default.primary.free_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  free_label: prismic.KeyTextField;
+
+  /**
+   * Split Into Two Lists (Side A / Side B) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: library_checklist.default.primary.split_in_two
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  split_in_two: prismic.BooleanField;
+
+  /**
+   * First List Label field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Side A - Courses {from}–{to}
+   * - **API ID Path**: library_checklist.default.primary.side_a_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  side_a_label: prismic.KeyTextField;
+
+  /**
+   * Second List Label field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Side B - Courses {from}–{to}
+   * - **API ID Path**: library_checklist.default.primary.side_b_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  side_b_label: prismic.KeyTextField;
+
+  /**
+   * Label When Not Split field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: The courses
+   * - **API ID Path**: library_checklist.default.primary.single_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  single_label: prismic.KeyTextField;
+
+  /**
+   * Extras Title field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Membership extras
+   * - **API ID Path**: library_checklist.default.primary.extras_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  extras_title: prismic.KeyTextField;
+
+  /**
+   * Membership Extras field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.extras[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  extras: prismic.GroupField<
+    Simplify<LibraryChecklistSliceDefaultPrimaryExtrasItem>
+  >;
+
+  /**
+   * Not Included Label field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Not included
+   * - **API ID Path**: library_checklist.default.primary.not_included_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  not_included_label: prismic.KeyTextField;
+
+  /**
+   * Not Included field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.not_included[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  not_included: prismic.GroupField<
+    Simplify<LibraryChecklistSliceDefaultPrimaryNotIncludedItem>
+  >;
+
+  /**
+   * Accent field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: library_checklist.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Accent Hover field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: library_checklist.default.primary.accent_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_hover_color: prismic.ColorField;
+
+  /**
+   * Text Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: library_checklist.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Muted Text Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: library_checklist.default.primary.muted_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  muted_color: prismic.ColorField;
+
+  /**
+   * Real Price Color (defaults to Text Color) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.real_price_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  real_price_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: library_checklist.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: library_checklist.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ebe3d7
+   * - **API ID Path**: library_checklist.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: library_checklist.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: library_checklist.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *LibraryChecklist → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: library_checklist.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for LibraryChecklist Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Library checklist
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LibraryChecklistSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LibraryChecklistSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LibraryChecklist*
+ */
+type LibraryChecklistSliceVariation = LibraryChecklistSliceDefault;
+
+/**
+ * LibraryChecklist Shared Slice
+ *
+ * - **API ID**: `library_checklist`
+ * - **Description**: What a membership includes: savings card, course list in two sides, extras and what is not included.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LibraryChecklistSlice = prismic.SharedSlice<
+  "library_checklist",
+  LibraryChecklistSliceVariation
+>;
+
+/**
+ * Item in *LiveQa → Default → Primary → Replays (newest first; the first one is in the player)*
+ */
+export interface LiveQaSliceDefaultPrimaryReplaysItem {
+  /**
+   * Video (Bunny, YouTube, Vimeo link or uploaded video) field in *LiveQa → Default → Primary → Replays (newest first; the first one is in the player)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.replays[].video
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  video: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Thumbnail field in *LiveQa → Default → Primary → Replays (newest first; the first one is in the player)*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.replays[].thumbnail
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  thumbnail: prismic.ImageField<never>;
+
+  /**
+   * Title field in *LiveQa → Default → Primary → Replays (newest first; the first one is in the player)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Nov 2026 · Slide intonation and vibrato
+   * - **API ID Path**: live_qa.default.primary.replays[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Length field in *LiveQa → Default → Primary → Replays (newest first; the first one is in the player)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: 58:12
+   * - **API ID Path**: live_qa.default.primary.replays[].duration
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  duration: prismic.KeyTextField;
+}
+
+/**
+ * Item in *LiveQa → Default → Primary → Checklist*
+ */
+export interface LiveQaSliceDefaultPrimaryPointsItem {
+  /**
+   * Item field in *LiveQa → Default → Primary → Checklist*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Send questions ahead if you can't attend live
+   * - **API ID Path**: live_qa.default.primary.points[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *LiveQa → Default → Primary*
+ */
+export interface LiveQaSliceDefaultPrimary {
+  /**
+   * Badge Text field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Live with Paul
+   * - **API ID Path**: live_qa.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: live_qa.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: live_qa.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: live_qa.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: live_qa.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: live_qa.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: live_qa.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: live_qa.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: live_qa.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Left" | "Center", "filled">;
+
+  /**
+   * Replays (newest first; the first one is in the player) field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.replays[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  replays: prismic.GroupField<Simplify<LiveQaSliceDefaultPrimaryReplaysItem>>;
+
+  /**
+   * Caption Under the Player field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Can't make it live? Every call is recorded...
+   * - **API ID Path**: live_qa.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+
+  /**
+   * Replay List Title field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Replay vault
+   * - **API ID Path**: live_qa.default.primary.vault_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  vault_title: prismic.KeyTextField;
+
+  /**
+   * Replay List Note field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Newest first · scroll for more
+   * - **API ID Path**: live_qa.default.primary.vault_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  vault_note: prismic.KeyTextField;
+
+  /**
+   * Show Checklist field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: live_qa.default.primary.show_points
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_points: prismic.BooleanField;
+
+  /**
+   * Checklist field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.points[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  points: prismic.GroupField<Simplify<LiveQaSliceDefaultPrimaryPointsItem>>;
+
+  /**
+   * Accent field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: live_qa.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Text Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: live_qa.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Muted Text Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: live_qa.default.primary.muted_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  muted_color: prismic.ColorField;
+
+  /**
+   * Replay List Background field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #292524
+   * - **API ID Path**: live_qa.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Replay List Border field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #3a3430
+   * - **API ID Path**: live_qa.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: live_qa.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: live_qa.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: live_qa.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *LiveQa → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: live_qa.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for LiveQa Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Live Q&A
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LiveQaSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LiveQaSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LiveQa*
+ */
+type LiveQaSliceVariation = LiveQaSliceDefault;
+
+/**
+ * LiveQa Shared Slice
+ *
+ * - **API ID**: `live_qa`
+ * - **Description**: Monthly live Q&A: player with a replay vault list and a checklist.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LiveQaSlice = prismic.SharedSlice<"live_qa", LiveQaSliceVariation>;
+
+/**
  * Primary content in *MediaEmbed → Default → Primary*
  */
 export interface MediaEmbedSliceDefaultPrimary {
@@ -14624,7 +21381,7 @@ export interface MediaEmbedSliceDefaultPrimary {
   loop: prismic.BooleanField;
 
   /**
-   * Poster Image (uploaded video files only) field in *MediaEmbed → Default → Primary*
+   * Poster Image (optional cover image: shown until play is pressed, for uploads and Bunny/YouTube/Vimeo embeds) field in *MediaEmbed → Default → Primary*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -14632,6 +21389,26 @@ export interface MediaEmbedSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
   poster: prismic.ImageField<never>;
+
+  /**
+   * Audio Play Button Background field in *MediaEmbed → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: media_embed.default.primary.play_button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  play_button_bg_color: prismic.ColorField;
+
+  /**
+   * Audio Play Button Icon field in *MediaEmbed → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: media_embed.default.primary.play_button_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  play_button_icon_color: prismic.ColorField;
 
   /**
    * Audio Label field in *MediaEmbed → Default → Primary*
@@ -14704,26 +21481,6 @@ export interface MediaEmbedSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/color
    */
   waveform_color: prismic.ColorField;
-
-  /**
-   * Audio Play Button Background field in *MediaEmbed → Default → Primary*
-   *
-   * - **Field Type**: Color
-   * - **Placeholder**: #1c1917
-   * - **API ID Path**: media_embed.default.primary.play_button_bg_color
-   * - **Documentation**: https://prismic.io/docs/fields/color
-   */
-  play_button_bg_color: prismic.ColorField;
-
-  /**
-   * Audio Play Button Icon field in *MediaEmbed → Default → Primary*
-   *
-   * - **Field Type**: Color
-   * - **Placeholder**: #ffffff
-   * - **API ID Path**: media_embed.default.primary.play_button_icon_color
-   * - **Documentation**: https://prismic.io/docs/fields/color
-   */
-  play_button_icon_color: prismic.ColorField;
 
   /**
    * Background Color field in *MediaEmbed → Default → Primary*
@@ -15118,6 +21875,180 @@ export interface MediaStudyCardSliceDefaultPrimary {
   max_tempo: prismic.NumberField;
 
   /**
+   * Guitar Pro File (.gp - upload it, or link to it on Bunny) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: media_study_card.default.primary.gp_file
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  gp_file: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Show Interactive Tab (needs a Guitar Pro file) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: media_study_card.default.primary.show_sheet
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_sheet: prismic.BooleanField;
+
+  /**
+   * Tab Heading (optional) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Interactive tab
+   * - **API ID Path**: media_study_card.default.primary.sheet_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  sheet_label: prismic.KeyTextField;
+
+  /**
+   * Track Number in the Guitar Pro File (default 1) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 1
+   * - **API ID Path**: media_study_card.default.primary.sheet_track
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  sheet_track: prismic.NumberField;
+
+  /**
+   * Show field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: TAB only
+   * - **API ID Path**: media_study_card.default.primary.sheet_notation
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  sheet_notation: prismic.SelectField<"TAB only" | "TAB + notation", "filled">;
+
+  /**
+   * Bars per Line (desktop) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 2
+   * - **API ID Path**: media_study_card.default.primary.sheet_bars_per_row
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  sheet_bars_per_row: prismic.SelectField<"2" | "1" | "3" | "4", "filled">;
+
+  /**
+   * Bars per Line (phones) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 1
+   * - **API ID Path**: media_study_card.default.primary.sheet_bars_per_row_mobile
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  sheet_bars_per_row_mobile: prismic.SelectField<"1" | "2", "filled">;
+
+  /**
+   * Tab Size field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: media_study_card.default.primary.sheet_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  sheet_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Scroll Along While Playing field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: media_study_card.default.primary.sheet_auto_scroll
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  sheet_auto_scroll: prismic.BooleanField;
+
+  /**
+   * Bar 1 Starts at (seconds) - only for files with audio but no sync markers field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 0
+   * - **API ID Path**: media_study_card.default.primary.sheet_audio_offset
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  sheet_audio_offset: prismic.NumberField;
+
+  /**
+   * Backing Track to Download (guitar-free MP3, optional - shown at the bottom of the card) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: media_study_card.default.primary.backing_track
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  backing_track: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Download Button Text field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Download Backing Track
+   * - **API ID Path**: media_study_card.default.primary.backing_track_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  backing_track_label: prismic.KeyTextField;
+
+  /**
+   * PDF to Download (e.g. the tab, optional) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: media_study_card.default.primary.pdf_file
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  pdf_file: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * PDF Button Text field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Download PDF
+   * - **API ID Path**: media_study_card.default.primary.pdf_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  pdf_label: prismic.KeyTextField;
+
+  /**
+   * Downloads Bar Text (optional, beside the buttons) field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Practise offline
+   * - **API ID Path**: media_study_card.default.primary.downloads_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  downloads_label: prismic.KeyTextField;
+
+  /**
    * Show Practice Tab field in *MediaStudyCard → Default → Primary*
    *
    * - **Field Type**: Boolean
@@ -15337,6 +22268,116 @@ export interface MediaStudyCardSliceDefaultPrimary {
    * - **Documentation**: https://prismic.io/docs/fields/color
    */
   practice_tab_bg_color: prismic.ColorField;
+
+  /**
+   * Tab Background field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: media_study_card.default.primary.sheet_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sheet_bg_color: prismic.ColorField;
+
+  /**
+   * Tab Notes Color field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: media_study_card.default.primary.sheet_note_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sheet_note_color: prismic.ColorField;
+
+  /**
+   * Tab Lines Color field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: media_study_card.default.primary.sheet_line_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sheet_line_color: prismic.ColorField;
+
+  /**
+   * Tab Cursor Color field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: media_study_card.default.primary.sheet_cursor_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sheet_cursor_color: prismic.ColorField;
+
+  /**
+   * Current Bar Color field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(232, 176, 75, 0.28)
+   * - **API ID Path**: media_study_card.default.primary.sheet_bar_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sheet_bar_color: prismic.ColorField;
+
+  /**
+   * Download Button Background field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: media_study_card.default.primary.download_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  download_bg_color: prismic.ColorField;
+
+  /**
+   * Download Button Text Color field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: media_study_card.default.primary.download_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  download_text_color: prismic.ColorField;
+
+  /**
+   * Download Button Border field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: media_study_card.default.primary.download_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  download_border_color: prismic.ColorField;
+
+  /**
+   * Download Button Hover Background field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: media_study_card.default.primary.download_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  download_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Download Button Hover Text field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: media_study_card.default.primary.download_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  download_hover_text_color: prismic.ColorField;
+
+  /**
+   * Downloads Bar Background field in *MediaStudyCard → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: media_study_card.default.primary.downloads_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  downloads_bg_color: prismic.ColorField;
 }
 
 /**
@@ -15361,7 +22402,7 @@ type MediaStudyCardSliceVariation = MediaStudyCardSliceDefault;
  * MediaStudyCard Shared Slice
  *
  * - **API ID**: `media_study_card`
- * - **Description**: Lesson card: video with chapters, play-along audio (chapters, waveform, tempo) and practice tab
+ * - **Description**: Lesson card: video with chapters, play-along audio (chapters, waveform, tempo), interactive Guitar Pro tab, backing track download and practice tab
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MediaStudyCardSlice = prismic.SharedSlice<
@@ -16448,6 +23489,58 @@ export interface PricingTableSliceDefaultPrimaryTiersItem {
 }
 
 /**
+ * Item in *PricingTable → Comparison → Primary → Plan A: Features*
+ */
+export interface PricingTableSliceComparisonPrimaryPlanAFeaturesItem {
+  /**
+   * Feature field in *PricingTable → Comparison → Primary → Plan A: Features*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Keep that course for good
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_features[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+
+  /**
+   * Included (unticked shows a cross) field in *PricingTable → Comparison → Primary → Plan A: Features*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_features[].included
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  included: prismic.BooleanField;
+}
+
+/**
+ * Item in *PricingTable → Comparison → Primary → Plan B: Features*
+ */
+export interface PricingTableSliceComparisonPrimaryPlanBFeaturesItem {
+  /**
+   * Feature field in *PricingTable → Comparison → Primary → Plan B: Features*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Keep that course for good
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_features[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+
+  /**
+   * Included (unticked shows a cross) field in *PricingTable → Comparison → Primary → Plan B: Features*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_features[].included
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  included: prismic.BooleanField;
+}
+
+/**
  * Primary content in *PricingTable → Default → Primary*
  */
 export interface PricingTableSliceDefaultPrimary {
@@ -16476,9 +23569,559 @@ export type PricingTableSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *PricingTable → Comparison → Primary*
+ */
+export interface PricingTableSliceComparisonPrimary {
+  /**
+   * Badge Text field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Pricing
+   * - **API ID Path**: pricing_table.comparison.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: pricing_table.comparison.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: pricing_table.comparison.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: pricing_table.comparison.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: pricing_table.comparison.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: pricing_table.comparison.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: pricing_table.comparison.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: pricing_table.comparison.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * Intro field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: pricing_table.comparison.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Plan A: Name field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Single courses
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_name: prismic.KeyTextField;
+
+  /**
+   * Plan A: Price field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $47–97
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_price
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_price: prismic.KeyTextField;
+
+  /**
+   * Plan A: After the Price field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: per course
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_suffix
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_suffix: prismic.KeyTextField;
+
+  /**
+   * Plan A: Note (write {struck} where the crossed-out value goes) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Buy one course and keep it. A good fit if you only want one tuning
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_note: prismic.KeyTextField;
+
+  /**
+   * Plan A: Crossed-out Value field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $1,562
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_struck
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_struck: prismic.KeyTextField;
+
+  /**
+   * Plan A: Badge (e.g. Best value) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_badge
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_badge: prismic.KeyTextField;
+
+  /**
+   * Plan A: Card Style field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Light
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  plan_a_style: prismic.SelectField<"Light" | "Dark", "filled">;
+
+  /**
+   * Plan A: Features field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_features[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  plan_a_features: prismic.GroupField<
+    Simplify<PricingTableSliceComparisonPrimaryPlanAFeaturesItem>
+  >;
+
+  /**
+   * Plan A: Button Text field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Browse single courses
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_a_button_label: prismic.KeyTextField;
+
+  /**
+   * Plan A: Button Link (e.g. #checkout) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.plan_a_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  plan_a_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Plan B: Name field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: All-Access membership
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_name: prismic.KeyTextField;
+
+  /**
+   * Plan B: Price field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $197
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_price
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_price: prismic.KeyTextField;
+
+  /**
+   * Plan B: After the Price field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: per year
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_suffix
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_suffix: prismic.KeyTextField;
+
+  /**
+   * Plan B: Note (write {struck} where the crossed-out value goes) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Total value {struck}. About $16 a month, billed once a year
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_note: prismic.KeyTextField;
+
+  /**
+   * Plan B: Crossed-out Value field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $1,562
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_struck
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_struck: prismic.KeyTextField;
+
+  /**
+   * Plan B: Badge (e.g. Best value) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Best value
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_badge
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_badge: prismic.KeyTextField;
+
+  /**
+   * Plan B: Card Style field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dark
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  plan_b_style: prismic.SelectField<"Dark" | "Light", "filled">;
+
+  /**
+   * Plan B: Features field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_features[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  plan_b_features: prismic.GroupField<
+    Simplify<PricingTableSliceComparisonPrimaryPlanBFeaturesItem>
+  >;
+
+  /**
+   * Plan B: Button Text field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Join All-Access for $197 a year
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  plan_b_button_label: prismic.KeyTextField;
+
+  /**
+   * Plan B: Button Link (e.g. #checkout) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.plan_b_button_link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  plan_b_button_link: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Note Under the Cards field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Prices in US dollars. Checkout is handled securely by ThriveCart
+   * - **API ID Path**: pricing_table.comparison.primary.footnote
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  footnote: prismic.KeyTextField;
+
+  /**
+   * Price Font field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fraunces
+   * - **API ID Path**: pricing_table.comparison.primary.price_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  price_font: prismic.SelectField<
+    "Fraunces" | "Bebas Neue" | "Inter Tight" | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Section ID (for links like #pricing) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: pricing
+   * - **API ID Path**: pricing_table.comparison.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  anchor_id: prismic.KeyTextField;
+
+  /**
+   * Accent (ticks, main button) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: pricing_table.comparison.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Accent Hover field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: pricing_table.comparison.primary.accent_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_hover_color: prismic.ColorField;
+
+  /**
+   * Text Color (light card) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: pricing_table.comparison.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Muted Text Color field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: pricing_table.comparison.primary.muted_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  muted_color: prismic.ColorField;
+
+  /**
+   * Light Card Background field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: pricing_table.comparison.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Light Card Border field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: pricing_table.comparison.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Dark Card Background field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #2a2421
+   * - **API ID Path**: pricing_table.comparison.primary.dark_card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  dark_card_bg_color: prismic.ColorField;
+
+  /**
+   * Dark Card Border field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: pricing_table.comparison.primary.dark_card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  dark_card_border_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: pricing_table.comparison.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: pricing_table.comparison.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: pricing_table.comparison.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *PricingTable → Comparison → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: pricing_table.comparison.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Comparison variation for PricingTable Slice
+ *
+ * - **API ID**: `comparison`
+ * - **Description**: Two plans side by side with prices, ticked or crossed-out features and buttons.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PricingTableSliceComparison = prismic.SharedSliceVariation<
+  "comparison",
+  Simplify<PricingTableSliceComparisonPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *PricingTable*
  */
-type PricingTableSliceVariation = PricingTableSliceDefault;
+type PricingTableSliceVariation =
+  | PricingTableSliceDefault
+  | PricingTableSliceComparison;
 
 /**
  * PricingTable Shared Slice
@@ -16490,6 +24133,3083 @@ type PricingTableSliceVariation = PricingTableSliceDefault;
 export type PricingTableSlice = prismic.SharedSlice<
   "pricing_table",
   PricingTableSliceVariation
+>;
+
+/**
+ * Item in *ProductHero → Default → Primary → Checklist*
+ */
+export interface ProductHeroSliceDefaultPrimaryChecklistItem {
+  /**
+   * Item field in *ProductHero → Default → Primary → Checklist*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Complete video breakdown of the classic slide tune
+   * - **API ID Path**: product_hero.default.primary.checklist[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *ProductHero → Default → Primary → Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson)*
+ */
+export interface ProductHeroSliceDefaultPrimaryButtonsItem {
+  /**
+   * Label field in *ProductHero → Default → Primary → Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get it free
+   * - **API ID Path**: product_hero.default.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *ProductHero → Default → Primary → Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #get-the-lesson
+   * - **API ID Path**: product_hero.default.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *ProductHero → Default → Primary → Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: product_hero.default.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *ProductHero → Default → Primary → Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: product_hero.default.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
+ * Item in *ProductHero → Video Showcase → Primary → Buttons under the intro (optional)*
+ */
+export interface ProductHeroSliceVideoShowcasePrimaryButtonsItem {
+  /**
+   * Label field in *ProductHero → Video Showcase → Primary → Buttons under the intro (optional)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get it free
+   * - **API ID Path**: product_hero.videoShowcase.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *ProductHero → Video Showcase → Primary → Buttons under the intro (optional)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #get-the-lesson
+   * - **API ID Path**: product_hero.videoShowcase.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *ProductHero → Video Showcase → Primary → Buttons under the intro (optional)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: product_hero.videoShowcase.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *ProductHero → Video Showcase → Primary → Buttons under the intro (optional)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: product_hero.videoShowcase.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
+ * Item in *ProductHero → Image Panel with Price → Primary → Checklist*
+ */
+export interface ProductHeroSliceImagePanelPrimaryChecklistItem {
+  /**
+   * Item field in *ProductHero → Image Panel with Price → Primary → Checklist*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Complete video breakdown of the classic slide tune
+   * - **API ID Path**: product_hero.imagePanel.primary.checklist[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *ProductHero → Image Panel with Price → Primary → Buttons (e.g. Get instant access → #checkout)*
+ */
+export interface ProductHeroSliceImagePanelPrimaryButtonsItem {
+  /**
+   * Label field in *ProductHero → Image Panel with Price → Primary → Buttons (e.g. Get instant access → #checkout)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get it free
+   * - **API ID Path**: product_hero.imagePanel.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *ProductHero → Image Panel with Price → Primary → Buttons (e.g. Get instant access → #checkout)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #get-the-lesson
+   * - **API ID Path**: product_hero.imagePanel.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *ProductHero → Image Panel with Price → Primary → Buttons (e.g. Get instant access → #checkout)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: product_hero.imagePanel.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *ProductHero → Image Panel with Price → Primary → Buttons (e.g. Get instant access → #checkout)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: product_hero.imagePanel.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
+ * Item in *ProductHero → Membership Hero → Primary → Buttons (stacked)*
+ */
+export interface ProductHeroSliceMembershipHeroPrimaryButtonsItem {
+  /**
+   * Label field in *ProductHero → Membership Hero → Primary → Buttons (stacked)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Get it free
+   * - **API ID Path**: product_hero.membershipHero.primary.buttons[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Link field in *ProductHero → Membership Hero → Primary → Buttons (stacked)*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: #get-the-lesson
+   * - **API ID Path**: product_hero.membershipHero.primary.buttons[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+  /**
+   * Style field in *ProductHero → Membership Hero → Primary → Buttons (stacked)*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Filled
+   * - **API ID Path**: product_hero.membershipHero.primary.buttons[].style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  style: prismic.SelectField<"Filled" | "Outline", "filled">;
+
+  /**
+   * Show Arrow field in *ProductHero → Membership Hero → Primary → Buttons (stacked)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: product_hero.membershipHero.primary.buttons[].show_arrow
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_arrow: prismic.BooleanField;
+}
+
+/**
+ * Item in *ProductHero → Membership Hero → Primary → Small Features Row*
+ */
+export interface ProductHeroSliceMembershipHeroPrimaryFeaturesItem {
+  /**
+   * Icon field in *ProductHero → Membership Hero → Primary → Small Features Row*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Infinity
+   * - **API ID Path**: product_hero.membershipHero.primary.features[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Infinity"
+    | "Check"
+    | "Clock"
+    | "Phone"
+    | "Lock"
+    | "Calendar"
+    | "Star"
+    | "Heart"
+    | "Guitar"
+    | "Video"
+    | "Mic"
+    | "Sun"
+    | "Undo"
+    | "Camera"
+    | "Bulb"
+    | "Question",
+    "filled"
+  >;
+
+  /**
+   * Text field in *ProductHero → Membership Hero → Primary → Small Features Row*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: New courses included
+   * - **API ID Path**: product_hero.membershipHero.primary.features[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *ProductHero → Default → Primary*
+ */
+export interface ProductHeroSliceDefaultPrimary {
+  /**
+   * Badge Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Free lesson pack
+   * - **API ID Path**: product_hero.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: product_hero.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.16)
+   * - **API ID Path**: product_hero.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: product_hero.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: product_hero.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: product_hero.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Extra Large
+   * - **API ID Path**: product_hero.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Extra Large" | "Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Intro Font field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: product_hero.default.primary.description_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Intro Size field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: product_hero.default.primary.description_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  description_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Intro Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: product_hero.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Checklist field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.checklist[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  checklist: prismic.GroupField<
+    Simplify<ProductHeroSliceDefaultPrimaryChecklistItem>
+  >;
+
+  /**
+   * Checklist Text Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.default.primary.checklist_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  checklist_text_color: prismic.ColorField;
+
+  /**
+   * Check Icon Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.16)
+   * - **API ID Path**: product_hero.default.primary.check_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  check_bg_color: prismic.ColorField;
+
+  /**
+   * Check Icon Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: product_hero.default.primary.check_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  check_color: prismic.ColorField;
+
+  /**
+   * Product Image (transparent PNG works best, e.g. the book mockup) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.product_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  product_image: prismic.ImageField<never>;
+
+  /**
+   * Product Image Side (desktop) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: product_hero.default.primary.image_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_position: prismic.SelectField<"Left" | "Right", "filled">;
+
+  /**
+   * Show Vinyl Record Behind Product field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: product_hero.default.primary.show_vinyl
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_vinyl: prismic.BooleanField;
+
+  /**
+   * Vinyl Label Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Learn Guitar Cafe
+   * - **API ID Path**: product_hero.default.primary.vinyl_label_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  vinyl_label_text: prismic.KeyTextField;
+
+  /**
+   * Vinyl Label Small Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Side A · 33⅓
+   * - **API ID Path**: product_hero.default.primary.vinyl_label_subtext
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  vinyl_label_subtext: prismic.KeyTextField;
+
+  /**
+   * Vinyl Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.default.primary.vinyl_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_color: prismic.ColorField;
+
+  /**
+   * Vinyl Groove Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.55)
+   * - **API ID Path**: product_hero.default.primary.vinyl_groove_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_groove_color: prismic.ColorField;
+
+  /**
+   * Vinyl Label Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.default.primary.vinyl_label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_label_color: prismic.ColorField;
+
+  /**
+   * Vinyl Label Text Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbe3d4
+   * - **API ID Path**: product_hero.default.primary.vinyl_label_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_label_text_color: prismic.ColorField;
+
+  /**
+   * Hero Buttons (optional, e.g. 'Get it free' → #get-the-lesson) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<
+    Simplify<ProductHeroSliceDefaultPrimaryButtonsItem>
+  >;
+
+  /**
+   * Button Font field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: product_hero.default.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: product_hero.default.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.default.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.default.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: product_hero.default.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.default.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Outline Button Color field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.default.primary.outline_button_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.default.primary.outline_button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Text field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.default.primary.outline_button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Hero Background field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.default.primary.hero_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  hero_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ProductHero → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for ProductHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Product hero
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ProductHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ProductHero → Video Showcase → Primary*
+ */
+export interface ProductHeroSliceVideoShowcasePrimary {
+  /**
+   * Badge Text field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Lesson overview
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: product_hero.videoShowcase.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: product_hero.videoShowcase.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Extra Large
+   * - **API ID Path**: product_hero.videoShowcase.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.videoShowcase.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: product_hero.videoShowcase.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Video (Bunny, YouTube, Vimeo link or uploaded video) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: https://iframe.mediadelivery.net/embed/…
+   * - **API ID Path**: product_hero.videoShowcase.primary.video_url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  video_url: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Poster / Header Image (shown before play, or on its own when there is no video) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.poster_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster_image: prismic.ImageField<never>;
+
+  /**
+   * Label on the Video (top left) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Lesson 1 · Tuning to open G
+   * - **API ID Path**: product_hero.videoShowcase.primary.video_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  video_label: prismic.KeyTextField;
+
+  /**
+   * Label Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.videoShowcase.primary.video_label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  video_label_color: prismic.ColorField;
+
+  /**
+   * Video Width field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.videoShowcase.primary.media_width
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_width: prismic.SelectField<"Large" | "Medium" | "Wide", "filled">;
+
+  /**
+   * Video Shape field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Landscape
+   * - **API ID Path**: product_hero.videoShowcase.primary.media_aspect
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_aspect: prismic.SelectField<
+    "Landscape" | "Classic" | "Cinema",
+    "filled"
+  >;
+
+  /**
+   * Video Corners field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: product_hero.videoShowcase.primary.media_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_radius: prismic.SelectField<
+    "Medium" | "None" | "Small" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Video Border Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(255, 255, 255, 0.08)
+   * - **API ID Path**: product_hero.videoShowcase.primary.media_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  media_border_color: prismic.ColorField;
+
+  /**
+   * Play Button Background field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(255, 255, 255, 0.18)
+   * - **API ID Path**: product_hero.videoShowcase.primary.play_button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  play_button_bg_color: prismic.ColorField;
+
+  /**
+   * Play Button Icon Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.videoShowcase.primary.play_button_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  play_button_icon_color: prismic.ColorField;
+
+  /**
+   * Buttons under the intro (optional) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<
+    Simplify<ProductHeroSliceVideoShowcasePrimaryButtonsItem>
+  >;
+
+  /**
+   * Button Font field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Text field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.videoShowcase.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Outline Button Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.videoShowcase.primary.outline_button_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Background field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.videoShowcase.primary.outline_button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Text field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.videoShowcase.primary.outline_button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Show Record Grooves (orange rings) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: product_hero.videoShowcase.primary.show_rings
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_rings: prismic.BooleanField;
+
+  /**
+   * Groove Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.75)
+   * - **API ID Path**: product_hero.videoShowcase.primary.ring_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color: prismic.ColorField;
+
+  /**
+   * Show Vinyl Record (behind the video) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: product_hero.videoShowcase.primary.show_vinyl
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_vinyl: prismic.BooleanField;
+
+  /**
+   * Vinyl Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #0f0d0c
+   * - **API ID Path**: product_hero.videoShowcase.primary.vinyl_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_color: prismic.ColorField;
+
+  /**
+   * Vinyl Groove Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.55)
+   * - **API ID Path**: product_hero.videoShowcase.primary.vinyl_groove_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_groove_color: prismic.ColorField;
+
+  /**
+   * Vinyl Centre Label Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #efe6d6
+   * - **API ID Path**: product_hero.videoShowcase.primary.vinyl_label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_label_color: prismic.ColorField;
+
+  /**
+   * Show Sparkles field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: product_hero.videoShowcase.primary.show_sparkles
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_sparkles: prismic.BooleanField;
+
+  /**
+   * Sparkle Color field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: product_hero.videoShowcase.primary.sparkle_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  sparkle_color: prismic.ColorField;
+
+  /**
+   * Background Color (top) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.videoShowcase.primary.bg_color_top
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color_top: prismic.ColorField;
+
+  /**
+   * Background Color (bottom) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #3a2116
+   * - **API ID Path**: product_hero.videoShowcase.primary.bg_color_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color_bottom: prismic.ColorField;
+
+  /**
+   * Space Above field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.videoShowcase.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.videoShowcase.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ProductHero → Video Showcase → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.videoShowcase.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Video Showcase variation for ProductHero Slice
+ *
+ * - **API ID**: `videoShowcase`
+ * - **Description**: Centred title and intro over a dark gradient, then a large video (or header image) with record grooves, vinyl and sparkles.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductHeroSliceVideoShowcase = prismic.SharedSliceVariation<
+  "videoShowcase",
+  Simplify<ProductHeroSliceVideoShowcasePrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ProductHero → Image Panel with Price → Primary*
+ */
+export interface ProductHeroSliceImagePanelPrimary {
+  /**
+   * Badge Text field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Instant digital download
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: product_hero.imagePanel.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: product_hero.imagePanel.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Extra Large
+   * - **API ID Path**: product_hero.imagePanel.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.imagePanel.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: product_hero.imagePanel.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Checklist field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.checklist[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  checklist: prismic.GroupField<
+    Simplify<ProductHeroSliceImagePanelPrimaryChecklistItem>
+  >;
+
+  /**
+   * Checklist Text Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.imagePanel.primary.checklist_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  checklist_text_color: prismic.ColorField;
+
+  /**
+   * Check Icon Background field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.14)
+   * - **API ID Path**: product_hero.imagePanel.primary.check_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  check_bg_color: prismic.ColorField;
+
+  /**
+   * Check Icon Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.imagePanel.primary.check_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  check_color: prismic.ColorField;
+
+  /**
+   * Price field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $17
+   * - **API ID Path**: product_hero.imagePanel.primary.price
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  price: prismic.KeyTextField;
+
+  /**
+   * Was Price (optional, shown crossed out) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: $29
+   * - **API ID Path**: product_hero.imagePanel.primary.compare_at_price
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  compare_at_price: prismic.KeyTextField;
+
+  /**
+   * Price Note field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: one-time payment
+   * - **API ID Path**: product_hero.imagePanel.primary.price_note
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  price_note: prismic.KeyTextField;
+
+  /**
+   * Price Font field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fraunces
+   * - **API ID Path**: product_hero.imagePanel.primary.price_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  price_font: prismic.SelectField<
+    "Fraunces" | "Bebas Neue" | "Inter Tight" | "Inter" | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Price Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.imagePanel.primary.price_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  price_color: prismic.ColorField;
+
+  /**
+   * Price Note Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: product_hero.imagePanel.primary.price_note_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  price_note_color: prismic.ColorField;
+
+  /**
+   * Product Image field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.product_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  product_image: prismic.ImageField<never>;
+
+  /**
+   * Image Fit field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Contain
+   * - **API ID Path**: product_hero.imagePanel.primary.image_fit
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_fit: prismic.SelectField<"Contain" | "Cover", "filled">;
+
+  /**
+   * Product Image Side (desktop) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: product_hero.imagePanel.primary.image_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  image_position: prismic.SelectField<"Left" | "Right", "filled">;
+
+  /**
+   * Image Panel Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ebe3d7
+   * - **API ID Path**: product_hero.imagePanel.primary.panel_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  panel_bg_color: prismic.ColorField;
+
+  /**
+   * Image Panel Corners field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: product_hero.imagePanel.primary.panel_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  panel_radius: prismic.SelectField<
+    "Medium" | "None" | "Small" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Buttons (e.g. Get instant access → #checkout) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<
+    Simplify<ProductHeroSliceImagePanelPrimaryButtonsItem>
+  >;
+
+  /**
+   * Button Font field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: product_hero.imagePanel.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: product_hero.imagePanel.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.imagePanel.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.imagePanel.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: product_hero.imagePanel.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Text field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.imagePanel.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Outline Button Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.imagePanel.primary.outline_button_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Background field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.imagePanel.primary.outline_button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Outline Button Hover Text field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.imagePanel.primary.outline_button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.imagePanel.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.imagePanel.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.imagePanel.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ProductHero → Image Panel with Price → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.imagePanel.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Image Panel with Price variation for ProductHero Slice
+ *
+ * - **API ID**: `imagePanel`
+ * - **Description**: Product image on a soft panel beside the title, checklist, price and buttons.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductHeroSliceImagePanel = prismic.SharedSliceVariation<
+  "imagePanel",
+  Simplify<ProductHeroSliceImagePanelPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ProductHero → Membership Hero → Primary*
+ */
+export interface ProductHeroSliceMembershipHeroPrimary {
+  /**
+   * Badge Text field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: All-Access membership
+   * - **API ID Path**: product_hero.membershipHero.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: product_hero.membershipHero.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.membershipHero.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.membershipHero.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: product_hero.membershipHero.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Extra Large
+   * - **API ID Path**: product_hero.membershipHero.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.membershipHero.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: product_hero.membershipHero.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Buttons (stacked) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.buttons[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  buttons: prismic.GroupField<
+    Simplify<ProductHeroSliceMembershipHeroPrimaryButtonsItem>
+  >;
+
+  /**
+   * Button Font field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: product_hero.membershipHero.primary.button_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Button Corners field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Rounded (Medium)
+   * - **API ID Path**: product_hero.membershipHero.primary.button_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  button_radius: prismic.SelectField<
+    | "Rounded (Medium)"
+    | "Slightly Rounded (Small)"
+    | "Large Rounded"
+    | "Pill"
+    | "Sharp",
+    "filled"
+  >;
+
+  /**
+   * Filled Button Background field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: product_hero.membershipHero.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Filled Button Text field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: product_hero.membershipHero.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Filled Button Hover Background field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: product_hero.membershipHero.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Outline Button Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: product_hero.membershipHero.primary.outline_button_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  outline_button_color: prismic.ColorField;
+
+  /**
+   * Small Features Row field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.features[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  features: prismic.GroupField<
+    Simplify<ProductHeroSliceMembershipHeroPrimaryFeaturesItem>
+  >;
+
+  /**
+   * Video (Bunny, YouTube, Vimeo link or uploaded video) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.video_url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  video_url: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Poster / Image field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.poster_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster_image: prismic.ImageField<never>;
+
+  /**
+   * Label on the Video field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Inside the All-Access library
+   * - **API ID Path**: product_hero.membershipHero.primary.video_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  video_label: prismic.KeyTextField;
+
+  /**
+   * Video Side (desktop) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Right
+   * - **API ID Path**: product_hero.membershipHero.primary.media_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_position: prismic.SelectField<"Right" | "Left", "filled">;
+
+  /**
+   * Show Vinyl Record field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: product_hero.membershipHero.primary.show_vinyl
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_vinyl: prismic.BooleanField;
+
+  /**
+   * Accent (highlighted title words, icons) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e07b39
+   * - **API ID Path**: product_hero.membershipHero.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Features Text Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #a8a29e
+   * - **API ID Path**: product_hero.membershipHero.primary.features_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  features_text_color: prismic.ColorField;
+
+  /**
+   * Vinyl Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #0f0d0c
+   * - **API ID Path**: product_hero.membershipHero.primary.vinyl_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_color: prismic.ColorField;
+
+  /**
+   * Vinyl Groove Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.7)
+   * - **API ID Path**: product_hero.membershipHero.primary.ring_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  ring_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: product_hero.membershipHero.primary.hero_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  hero_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.membershipHero.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: product_hero.membershipHero.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ProductHero → Membership Hero → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_hero.membershipHero.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Membership Hero variation for ProductHero Slice
+ *
+ * - **API ID**: `membershipHero`
+ * - **Description**: Dark split hero with two-tone title, stacked buttons, a features row and a video with a vinyl record.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductHeroSliceMembershipHero = prismic.SharedSliceVariation<
+  "membershipHero",
+  Simplify<ProductHeroSliceMembershipHeroPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ProductHero*
+ */
+type ProductHeroSliceVariation =
+  | ProductHeroSliceDefault
+  | ProductHeroSliceVideoShowcase
+  | ProductHeroSliceImagePanel
+  | ProductHeroSliceMembershipHero;
+
+/**
+ * ProductHero Shared Slice
+ *
+ * - **API ID**: `product_hero`
+ * - **Description**: Product landing hero: title, checklist, product image with optional vinyl record, and buttons (use the Lead Form slice for the sign-up form)
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductHeroSlice = prismic.SharedSlice<
+  "product_hero",
+  ProductHeroSliceVariation
+>;
+
+/**
+ * Primary content in *QuickNote → Quick Note → Primary*
+ */
+export interface QuickNoteSliceDefaultPrimary {
+  /**
+   * Title field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Quick spec & core principle
+   * - **API ID Path**: quick_note.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Emoji Before Title field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: 🛠️
+   * - **API ID Path**: quick_note.default.primary.emoji_before
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  emoji_before: prismic.KeyTextField;
+
+  /**
+   * Emoji After Title field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: ✍️
+   * - **API ID Path**: quick_note.default.primary.emoji_after
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  emoji_after: prismic.KeyTextField;
+
+  /**
+   * Icon Image (replaces the emoji before the title) field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quick_note.default.primary.icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  icon: prismic.ImageField<never>;
+
+  /**
+   * Text field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quick_note.default.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+
+  /**
+   * Title Font field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: quick_note.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Uppercase Title field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quick_note.default.primary.uppercase_title
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  uppercase_title: prismic.BooleanField;
+
+  /**
+   * Title Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: quick_note.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Text Font field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: quick_note.default.primary.text_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Text Size field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: quick_note.default.primary.text_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Text Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: quick_note.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Link Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: quick_note.default.primary.link_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  link_color: prismic.ColorField;
+
+  /**
+   * Left Bar Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: quick_note.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Show Left Bar field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quick_note.default.primary.show_accent_bar
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_accent_bar: prismic.BooleanField;
+
+  /**
+   * Background Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: quick_note.default.primary.bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color: prismic.ColorField;
+
+  /**
+   * Border Color field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: quick_note.default.primary.border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  border_color: prismic.ColorField;
+
+  /**
+   * Corners field in *QuickNote → Quick Note → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: quick_note.default.primary.corner_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  corner_radius: prismic.SelectField<
+    "Medium" | "None" | "Small" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Quick Note variation for QuickNote Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Note card with title, emoji and text
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QuickNoteSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<QuickNoteSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *QuickNote → Quote → Primary*
+ */
+export interface QuickNoteSliceQuotePrimary {
+  /**
+   * Quote field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quick_note.quote.primary.quote
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  quote: prismic.RichTextField;
+
+  /**
+   * Author field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Paul Greig
+   * - **API ID Path**: quick_note.quote.primary.author
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author: prismic.KeyTextField;
+
+  /**
+   * Author Role (optional) field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Guitar teacher
+   * - **API ID Path**: quick_note.quote.primary.author_role
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author_role: prismic.KeyTextField;
+
+  /**
+   * Author Photo (optional) field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: quick_note.quote.primary.author_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  author_image: prismic.ImageField<never>;
+
+  /**
+   * Alignment field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Left
+   * - **API ID Path**: quick_note.quote.primary.alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  alignment: prismic.SelectField<"Left" | "Center", "filled">;
+
+  /**
+   * Show Quote Mark field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quick_note.quote.primary.show_quote_mark
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_quote_mark: prismic.BooleanField;
+
+  /**
+   * Italic field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quick_note.quote.primary.italic
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  italic: prismic.BooleanField;
+
+  /**
+   * Quote Font field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Fraunces
+   * - **API ID Path**: quick_note.quote.primary.text_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_font: prismic.SelectField<
+    | "Fraunces"
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Quote Size field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: quick_note.quote.primary.text_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_size: prismic.SelectField<"Large" | "Medium" | "Small", "filled">;
+
+  /**
+   * Quote Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: quick_note.quote.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Author Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: quick_note.quote.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Link Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: quick_note.quote.primary.link_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  link_color: prismic.ColorField;
+
+  /**
+   * Left Bar Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: quick_note.quote.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Show Left Bar field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: quick_note.quote.primary.show_accent_bar
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_accent_bar: prismic.BooleanField;
+
+  /**
+   * Background Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: quick_note.quote.primary.bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color: prismic.ColorField;
+
+  /**
+   * Border Color field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e2d9cb
+   * - **API ID Path**: quick_note.quote.primary.border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  border_color: prismic.ColorField;
+
+  /**
+   * Corners field in *QuickNote → Quote → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: quick_note.quote.primary.corner_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  corner_radius: prismic.SelectField<
+    "Medium" | "None" | "Small" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Quote variation for QuickNote Slice
+ *
+ * - **API ID**: `quote`
+ * - **Description**: Quote with author
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QuickNoteSliceQuote = prismic.SharedSliceVariation<
+  "quote",
+  Simplify<QuickNoteSliceQuotePrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *QuickNote*
+ */
+type QuickNoteSliceVariation = QuickNoteSliceDefault | QuickNoteSliceQuote;
+
+/**
+ * QuickNote Shared Slice
+ *
+ * - **API ID**: `quick_note`
+ * - **Description**: Highlighted note about the article, or a quote.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type QuickNoteSlice = prismic.SharedSlice<
+  "quick_note",
+  QuickNoteSliceVariation
+>;
+
+/**
+ * Item in *ReviewHero → Share Your Story → Primary → Checklist*
+ */
+export interface ReviewHeroSliceDefaultPrimaryPointsItem {
+  /**
+   * Icon field in *ReviewHero → Share Your Story → Primary → Checklist*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Check
+   * - **API ID Path**: review_hero.default.primary.points[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Check"
+    | "Clock"
+    | "Phone"
+    | "Lock"
+    | "Guitar"
+    | "Sun"
+    | "Mic"
+    | "Undo"
+    | "Video"
+    | "Camera"
+    | "Heart"
+    | "Star"
+    | "Question"
+    | "Bulb",
+    "filled"
+  >;
+
+  /**
+   * Text field in *ReviewHero → Share Your Story → Primary → Checklist*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Takes about 30 seconds
+   * - **API ID Path**: review_hero.default.primary.points[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *ReviewHero → Share Your Story → Primary*
+ */
+export interface ReviewHeroSliceDefaultPrimary {
+  /**
+   * Badge Text field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Share your story
+   * - **API ID Path**: review_hero.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: review_hero.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: review_hero.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: review_hero.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Title (bold or italic words take the accent colour) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: review_hero.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Extra Large
+   * - **API ID Path**: review_hero.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: review_hero.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Intro field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Intro Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: review_hero.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Checklist field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.points[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  points: prismic.GroupField<Simplify<ReviewHeroSliceDefaultPrimaryPointsItem>>;
+
+  /**
+   * Checklist Text Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: review_hero.default.primary.points_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  points_text_color: prismic.ColorField;
+
+  /**
+   * Video (Bunny, YouTube, Vimeo link or uploaded video) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.video_url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  video_url: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Poster / Image (shown before play, or alone when there is no video) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.poster_image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster_image: prismic.ImageField<never>;
+
+  /**
+   * Label on the Video field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A 20-second hello from Paul
+   * - **API ID Path**: review_hero.default.primary.video_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  video_label: prismic.KeyTextField;
+
+  /**
+   * Video Side (desktop) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Right
+   * - **API ID Path**: review_hero.default.primary.media_position
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  media_position: prismic.SelectField<"Right" | "Left", "filled">;
+
+  /**
+   * Show Vinyl Record field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: review_hero.default.primary.show_vinyl
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_vinyl: prismic.BooleanField;
+
+  /**
+   * Vinyl Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: review_hero.default.primary.vinyl_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_color: prismic.ColorField;
+
+  /**
+   * Vinyl Groove Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: rgba(216, 93, 24, 0.55)
+   * - **API ID Path**: review_hero.default.primary.vinyl_groove_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  vinyl_groove_color: prismic.ColorField;
+
+  /**
+   * Accent (highlighted title words, icons) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: review_hero.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: review_hero.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: review_hero.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: review_hero.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ReviewHero → Share Your Story → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: review_hero.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Share Your Story variation for ReviewHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Intro for the video review page: badge, two-tone title, checklist and a video with a vinyl record.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReviewHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ReviewHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ReviewHero*
+ */
+type ReviewHeroSliceVariation = ReviewHeroSliceDefault;
+
+/**
+ * ReviewHero Shared Slice
+ *
+ * - **API ID**: `review_hero`
+ * - **Description**: "Share your story" hero: badge, two-tone title, checklist and a video with a vinyl record (used on the video review page).
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReviewHeroSlice = prismic.SharedSlice<
+  "review_hero",
+  ReviewHeroSliceVariation
 >;
 
 /**
@@ -17373,6 +28093,348 @@ export type SectionHeadersSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Item in *SlidePositions → Default → Primary → Bars*
+ */
+export interface SlidePositionsSliceDefaultPrimaryBarsItem {
+  /**
+   * Chord (use % to repeat the previous bar) field in *SlidePositions → Default → Primary → Bars*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: G7
+   * - **API ID Path**: slide_positions.default.primary.bars[].chord
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  chord: prismic.KeyTextField;
+
+  /**
+   * Slide Position field in *SlidePositions → Default → Primary → Bars*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Open / 12th
+   * - **API ID Path**: slide_positions.default.primary.bars[].position
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  position: prismic.KeyTextField;
+
+  /**
+   * Highlight field in *SlidePositions → Default → Primary → Bars*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: slide_positions.default.primary.bars[].highlight
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  highlight: prismic.SelectField<"None" | "Color 1" | "Color 2", "filled">;
+
+  /**
+   * Label (optional, numbered automatically) field in *SlidePositions → Default → Primary → Bars*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bar 1
+   * - **API ID Path**: slide_positions.default.primary.bars[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *SlidePositions → Default → Primary*
+ */
+export interface SlidePositionsSliceDefaultPrimary {
+  /**
+   * Title (optional) field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: slide_positions.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Bars field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: slide_positions.default.primary.bars[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  bars: prismic.GroupField<Simplify<SlidePositionsSliceDefaultPrimaryBarsItem>>;
+
+  /**
+   * Caption (optional) field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: slide_positions.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+
+  /**
+   * Bars per Row field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 4
+   * - **API ID Path**: slide_positions.default.primary.bars_per_row
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  bars_per_row: prismic.SelectField<"4" | "2" | "3" | "6" | "8", "filled">;
+
+  /**
+   * Bars per Row on Phones field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: 4
+   * - **API ID Path**: slide_positions.default.primary.bars_per_row_mobile
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  bars_per_row_mobile: prismic.SelectField<"4" | "2" | "3" | "1", "filled">;
+
+  /**
+   * Show Bar Numbers field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: slide_positions.default.primary.show_labels
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_labels: prismic.BooleanField;
+
+  /**
+   * Bar Number Prefix field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Bar
+   * - **API ID Path**: slide_positions.default.primary.label_prefix
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label_prefix: prismic.KeyTextField;
+
+  /**
+   * First Bar Number (default 1) field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: slide_positions.default.primary.number_start
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  number_start: prismic.NumberField;
+
+  /**
+   * Brackets Around Bar Numbers field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: slide_positions.default.primary.label_brackets
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  label_brackets: prismic.BooleanField;
+
+  /**
+   * Brackets Around Positions (Auto: [ ] for chords, ( ) for repeats) field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Auto
+   * - **API ID Path**: slide_positions.default.primary.position_brackets
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  position_brackets: prismic.SelectField<
+    "Auto" | "Square" | "Round" | "None",
+    "filled"
+  >;
+
+  /**
+   * Title Font field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: slide_positions.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Chord Font field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: slide_positions.default.primary.chord_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  chord_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Text Font field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: slide_positions.default.primary.text_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: slide_positions.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Bar Number Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: slide_positions.default.primary.label_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  label_color: prismic.ColorField;
+
+  /**
+   * Chord Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: slide_positions.default.primary.chord_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  chord_color: prismic.ColorField;
+
+  /**
+   * Position Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #44403c
+   * - **API ID Path**: slide_positions.default.primary.position_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  position_color: prismic.ColorField;
+
+  /**
+   * Bar Background field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: slide_positions.default.primary.bar_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bar_bg_color: prismic.ColorField;
+
+  /**
+   * Highlight Color 1 field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f8d592
+   * - **API ID Path**: slide_positions.default.primary.highlight_1_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  highlight_1_color: prismic.ColorField;
+
+  /**
+   * Highlight Color 2 field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3e0cd
+   * - **API ID Path**: slide_positions.default.primary.highlight_2_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  highlight_2_color: prismic.ColorField;
+
+  /**
+   * Border Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #57534e
+   * - **API ID Path**: slide_positions.default.primary.border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  border_color: prismic.ColorField;
+
+  /**
+   * Caption Color field in *SlidePositions → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: slide_positions.default.primary.caption_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  caption_color: prismic.ColorField;
+}
+
+/**
+ * Default variation for SlidePositions Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Bar chart
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SlidePositionsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<SlidePositionsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *SlidePositions*
+ */
+type SlidePositionsSliceVariation = SlidePositionsSliceDefault;
+
+/**
+ * SlidePositions Shared Slice
+ *
+ * - **API ID**: `slide_positions`
+ * - **Description**: Bar-by-bar chart with chords and slide positions (e.g. a 12-bar blues).
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SlidePositionsSlice = prismic.SharedSlice<
+  "slide_positions",
+  SlidePositionsSliceVariation
+>;
+
+/**
  * Item in *Stats → Default → Primary → Items*
  */
 export interface StatsSliceDefaultPrimaryItemsItem {
@@ -17831,6 +28893,551 @@ type StatsBandSliceVariation = StatsBandSliceDefault;
 export type StatsBandSlice = prismic.SharedSlice<
   "stats_band",
   StatsBandSliceVariation
+>;
+
+/**
+ * Primary content in *TableBlock → Default → Primary*
+ */
+export interface TableBlockSliceDefaultPrimary {
+  /**
+   * Title (optional) field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_block.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Table field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Table
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_block.default.primary.table
+   * - **Documentation**: https://prismic.io/docs/fields/table
+   */
+  table: prismic.TableField;
+
+  /**
+   * Caption (optional) field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_block.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+
+  /**
+   * On Phones field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Scroll sideways
+   * - **API ID Path**: table_block.default.primary.mobile_layout
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  mobile_layout: prismic.SelectField<
+    "Scroll sideways" | "Stack rows",
+    "filled"
+  >;
+
+  /**
+   * Text Alignment field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: table_block.default.primary.text_align
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_align: prismic.SelectField<"Center" | "Left" | "Right", "filled">;
+
+  /**
+   * Cell Spacing field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Normal
+   * - **API ID Path**: table_block.default.primary.cell_spacing
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  cell_spacing: prismic.SelectField<"Normal" | "Compact" | "Roomy", "filled">;
+
+  /**
+   * Text Size field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: table_block.default.primary.text_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_size: prismic.SelectField<"Medium" | "Small" | "Large", "filled">;
+
+  /**
+   * Bold First Column field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: table_block.default.primary.bold_first_column
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  bold_first_column: prismic.BooleanField;
+
+  /**
+   * Bold All Text field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: table_block.default.primary.bold_text
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  bold_text: prismic.BooleanField;
+
+  /**
+   * Striped Rows field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: table_block.default.primary.striped
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  striped: prismic.BooleanField;
+
+  /**
+   * Title Font field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: table_block.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: table_block.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Table Font field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: table_block.default.primary.text_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  text_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Text Color field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: table_block.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Header Background field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e3d5c5
+   * - **API ID Path**: table_block.default.primary.header_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  header_bg_color: prismic.ColorField;
+
+  /**
+   * Header Text Color field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: table_block.default.primary.header_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  header_text_color: prismic.ColorField;
+
+  /**
+   * Row Background field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: table_block.default.primary.row_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  row_bg_color: prismic.ColorField;
+
+  /**
+   * Striped Row Background field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3ebdf
+   * - **API ID Path**: table_block.default.primary.row_alt_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  row_alt_bg_color: prismic.ColorField;
+
+  /**
+   * Border Color field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #57534e
+   * - **API ID Path**: table_block.default.primary.border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  border_color: prismic.ColorField;
+
+  /**
+   * Corners field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: table_block.default.primary.corner_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  corner_radius: prismic.SelectField<
+    "None" | "Small" | "Medium" | "Large",
+    "filled"
+  >;
+
+  /**
+   * Caption Color field in *TableBlock → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: table_block.default.primary.caption_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  caption_color: prismic.ColorField;
+}
+
+/**
+ * Default variation for TableBlock Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Table
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TableBlockSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<TableBlockSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *TableBlock*
+ */
+type TableBlockSliceVariation = TableBlockSliceDefault;
+
+/**
+ * TableBlock Shared Slice
+ *
+ * - **API ID**: `table_block`
+ * - **Description**: Table with editable colours, borders and alignment.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TableBlockSlice = prismic.SharedSlice<
+  "table_block",
+  TableBlockSliceVariation
+>;
+
+/**
+ * Item in *TableOfContents → Default → Primary → Manual Links (used when Links = Manual)*
+ */
+export interface TableOfContentsSliceDefaultPrimaryItemsItem {
+  /**
+   * Text field in *TableOfContents → Default → Primary → Manual Links (used when Links = Manual)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: What is Open G tuning?
+   * - **API ID Path**: table_of_contents.default.primary.items[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+
+  /**
+   * Links to: heading text, #section-id or page address (empty = heading with the same text) field in *TableOfContents → Default → Primary → Manual Links (used when Links = Manual)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_of_contents.default.primary.items[].target
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  target: prismic.KeyTextField;
+
+  /**
+   * Indent field in *TableOfContents → Default → Primary → Manual Links (used when Links = Manual)*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: table_of_contents.default.primary.items[].indent
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  indent: prismic.BooleanField;
+}
+
+/**
+ * Primary content in *TableOfContents → Default → Primary*
+ */
+export interface TableOfContentsSliceDefaultPrimary {
+  /**
+   * Title field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: In this lesson
+   * - **API ID Path**: table_of_contents.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Links field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Automatic
+   * - **API ID Path**: table_of_contents.default.primary.source
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  source: prismic.SelectField<"Automatic" | "Manual", "filled">;
+
+  /**
+   * Headings to include (automatic) field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: H2
+   * - **API ID Path**: table_of_contents.default.primary.levels
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  levels: prismic.SelectField<"H2" | "H2 + H3" | "H2 + H3 + H4", "filled">;
+
+  /**
+   * Manual Links (used when Links = Manual) field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: table_of_contents.default.primary.items[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  items: prismic.GroupField<
+    Simplify<TableOfContentsSliceDefaultPrimaryItemsItem>
+  >;
+
+  /**
+   * List Style field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Numbered
+   * - **API ID Path**: table_of_contents.default.primary.list_style
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  list_style: prismic.SelectField<"Numbered" | "Bullets" | "Plain", "filled">;
+
+  /**
+   * Underline Links field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: table_of_contents.default.primary.underline_links
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  underline_links: prismic.BooleanField;
+
+  /**
+   * Readers Can Collapse It field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: false
+   * - **API ID Path**: table_of_contents.default.primary.collapsible
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  collapsible: prismic.BooleanField;
+
+  /**
+   * Title Font field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: table_of_contents.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Link Font field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Inter Tight
+   * - **API ID Path**: table_of_contents.default.primary.link_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  link_font: prismic.SelectField<
+    | "Inter Tight"
+    | "Bebas Neue"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: table_of_contents.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Link Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: table_of_contents.default.primary.link_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  link_color: prismic.ColorField;
+
+  /**
+   * Link Hover Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: table_of_contents.default.primary.link_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  link_hover_color: prismic.ColorField;
+
+  /**
+   * Left Bar Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: table_of_contents.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: table_of_contents.default.primary.bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  bg_color: prismic.ColorField;
+
+  /**
+   * Border Color field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d6cdbf
+   * - **API ID Path**: table_of_contents.default.primary.border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  border_color: prismic.ColorField;
+
+  /**
+   * Corners field in *TableOfContents → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: table_of_contents.default.primary.corner_radius
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  corner_radius: prismic.SelectField<
+    "Medium" | "None" | "Small" | "Large",
+    "filled"
+  >;
+}
+
+/**
+ * Default variation for TableOfContents Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Table of contents card
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TableOfContentsSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<TableOfContentsSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *TableOfContents*
+ */
+type TableOfContentsSliceVariation = TableOfContentsSliceDefault;
+
+/**
+ * TableOfContents Shared Slice
+ *
+ * - **API ID**: `table_of_contents`
+ * - **Description**: Linked list of the headings in a post ("In this lesson"), built automatically or by hand.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TableOfContentsSlice = prismic.SharedSlice<
+  "table_of_contents",
+  TableOfContentsSliceVariation
 >;
 
 /**
@@ -18558,6 +30165,461 @@ export type TextSectionSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *ThriveCartCheckout → Default → Primary*
+ */
+export interface ThrivecartCheckoutSliceDefaultPrimary {
+  /**
+   * Badge Text field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  badge_text: prismic.KeyTextField;
+
+  /**
+   * Badge Icon field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Dot
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_icon_preset
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  badge_icon_preset: prismic.SelectField<
+    "Dot" | "Trophy" | "Star" | "Music" | "None",
+    "filled"
+  >;
+
+  /**
+   * Badge Icon Image (optional) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_icon
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  badge_icon: prismic.ImageField<never>;
+
+  /**
+   * Badge Background field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_bg_color: prismic.ColorField;
+
+  /**
+   * Badge Text Color field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_text_color: prismic.ColorField;
+
+  /**
+   * Badge Icon Color field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_icon_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_icon_color: prismic.ColorField;
+
+  /**
+   * Badge Border field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: thrivecart_checkout.default.primary.badge_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  badge_border_color: prismic.ColorField;
+
+  /**
+   * Title field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Title Font field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Bebas Neue
+   * - **API ID Path**: thrivecart_checkout.default.primary.title_font
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_font: prismic.SelectField<
+    | "Bebas Neue"
+    | "Inter Tight"
+    | "Fraunces"
+    | "Inter"
+    | "Raleway"
+    | "Nunito"
+    | "Mochiy Pop One"
+    | "Anton",
+    "filled"
+  >;
+
+  /**
+   * Title Size field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: thrivecart_checkout.default.primary.title_size
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  title_size: prismic.SelectField<
+    "Large" | "Extra Large" | "Medium" | "Small",
+    "filled"
+  >;
+
+  /**
+   * Title Color field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: thrivecart_checkout.default.primary.title_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  title_color: prismic.ColorField;
+
+  /**
+   * Description (optional) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Description / Fine Print Color field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: thrivecart_checkout.default.primary.description_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  description_color: prismic.ColorField;
+
+  /**
+   * Header Alignment field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Center
+   * - **API ID Path**: thrivecart_checkout.default.primary.header_alignment
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  header_alignment: prismic.SelectField<"Center" | "Left", "filled">;
+
+  /**
+   * ThriveCart Embed Code (paste it as 'Preformatted' text, from ThriveCart → Checkout → Embed) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.embed_code
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  embed_code: prismic.RichTextField;
+
+  /**
+   * Button Label (popup checkout only) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Buy now
+   * - **API ID Path**: thrivecart_checkout.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+
+  /**
+   * Checkout Page URL (optional fallback if scripts are blocked) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.checkout_url
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  checkout_url: prismic.LinkField<
+    string,
+    string,
+    unknown,
+    prismic.FieldState,
+    never
+  >;
+
+  /**
+   * Button Background field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: thrivecart_checkout.default.primary.button_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_bg_color: prismic.ColorField;
+
+  /**
+   * Button Text field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: thrivecart_checkout.default.primary.button_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_text_color: prismic.ColorField;
+
+  /**
+   * Button Hover Background field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: thrivecart_checkout.default.primary.button_hover_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_bg_color: prismic.ColorField;
+
+  /**
+   * Button Hover Text field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: thrivecart_checkout.default.primary.button_hover_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  button_hover_text_color: prismic.ColorField;
+
+  /**
+   * Width (ThriveCart shows two columns only when its checkout is over 1024px wide: use Wide or Extra Wide) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Medium
+   * - **API ID Path**: thrivecart_checkout.default.primary.width
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  width: prismic.SelectField<
+    "Medium" | "Narrow" | "Wide" | "Extra Wide",
+    "filled"
+  >;
+
+  /**
+   * Show White Card Around Checkout field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: thrivecart_checkout.default.primary.show_card
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_card: prismic.BooleanField;
+
+  /**
+   * Card Background field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #ffffff
+   * - **API ID Path**: thrivecart_checkout.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: thrivecart_checkout.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Background Behind the Checkout (when there is no card; empty = transparent) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: transparent
+   * - **API ID Path**: thrivecart_checkout.default.primary.frame_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  frame_bg_color: prismic.ColorField;
+
+  /**
+   * Trim Empty Space Under the Checkout (px, e.g. 60; 0 = none) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 0
+   * - **API ID Path**: thrivecart_checkout.default.primary.trim_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  trim_bottom: prismic.NumberField;
+
+  /**
+   * Text Under the Loading Spinner (empty = none) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Hold on, loading the cart…
+   * - **API ID Path**: thrivecart_checkout.default.primary.loading_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  loading_text: prismic.KeyTextField;
+
+  /**
+   * Loading Spinner Color (empty = button color) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: thrivecart_checkout.default.primary.spinner_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  spinner_color: prismic.ColorField;
+
+  /**
+   * Loading Text Color (empty = spinner color) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: thrivecart_checkout.default.primary.loading_text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  loading_text_color: prismic.ColorField;
+
+  /**
+   * Fine Print (e.g. 'Secure checkout · 30-day money-back guarantee') field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.fine_print
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  fine_print: prismic.KeyTextField;
+
+  /**
+   * Show Lock Icon field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: thrivecart_checkout.default.primary.show_lock_icon
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_lock_icon: prismic.BooleanField;
+
+  /**
+   * Section ID (default 'checkout' → link to #checkout) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  anchor_id: prismic.KeyTextField;
+
+  /**
+   * Section Background field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: thrivecart_checkout.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: thrivecart_checkout.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: thrivecart_checkout.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *ThriveCartCheckout → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: thrivecart_checkout.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for ThriveCartCheckout Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Checkout
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ThrivecartCheckoutSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ThrivecartCheckoutSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ThriveCartCheckout*
+ */
+type ThrivecartCheckoutSliceVariation = ThrivecartCheckoutSliceDefault;
+
+/**
+ * ThriveCartCheckout Shared Slice
+ *
+ * - **API ID**: `thrivecart_checkout`
+ * - **Description**: ThriveCart checkout (embedded form or popup button) from a pasted embed code
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ThrivecartCheckoutSlice = prismic.SharedSlice<
+  "thrivecart_checkout",
+  ThrivecartCheckoutSliceVariation
+>;
+
+/**
  * Item in *Timeline → Default → Primary → Items*
  */
 export interface TimelineSliceDefaultPrimaryItemsItem {
@@ -18943,6 +31005,593 @@ export type VideoPlaylistSlice = prismic.SharedSlice<
   VideoPlaylistSliceVariation
 >;
 
+/**
+ * Item in *VideoReviewForm → Default → Primary → Questions*
+ */
+export interface VideoReviewFormSliceDefaultPrimaryQuestionsItem {
+  /**
+   * Question field in *VideoReviewForm → Default → Primary → Questions*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Where were you stuck before?
+   * - **API ID Path**: video_review_form.default.primary.questions[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *VideoReviewForm → Default → Primary → Tips*
+ */
+export interface VideoReviewFormSliceDefaultPrimaryTipsItem {
+  /**
+   * Icon field in *VideoReviewForm → Default → Primary → Tips*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Check
+   * - **API ID Path**: video_review_form.default.primary.tips[].icon
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  icon: prismic.SelectField<
+    | "Check"
+    | "Clock"
+    | "Phone"
+    | "Lock"
+    | "Guitar"
+    | "Sun"
+    | "Mic"
+    | "Undo"
+    | "Video"
+    | "Camera"
+    | "Heart"
+    | "Star"
+    | "Question"
+    | "Bulb",
+    "filled"
+  >;
+
+  /**
+   * Tip field in *VideoReviewForm → Default → Primary → Tips*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Face a window so the light falls on you
+   * - **API ID Path**: video_review_form.default.primary.tips[].text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *VideoReviewForm → Default → Primary*
+ */
+export interface VideoReviewFormSliceDefaultPrimary {
+  /**
+   * Step 1 Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Record or upload your video
+   * - **API ID Path**: video_review_form.default.primary.step1_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step1_title: prismic.KeyTextField;
+
+  /**
+   * Step 1 Subtitle field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Use the questions on the right if you're not sure what to say
+   * - **API ID Path**: video_review_form.default.primary.step1_subtitle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step1_subtitle: prismic.KeyTextField;
+
+  /**
+   * Upload Box Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Record a short video, or upload one
+   * - **API ID Path**: video_review_form.default.primary.drop_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  drop_title: prismic.KeyTextField;
+
+  /**
+   * Upload Box Hint field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Aim for 30 to 90 seconds. MP4 or MOV, up to 500 MB
+   * - **API ID Path**: video_review_form.default.primary.drop_hint
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  drop_hint: prismic.KeyTextField;
+
+  /**
+   * Record Button field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Record video
+   * - **API ID Path**: video_review_form.default.primary.record_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  record_label: prismic.KeyTextField;
+
+  /**
+   * Upload Button field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Upload a file
+   * - **API ID Path**: video_review_form.default.primary.upload_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  upload_label: prismic.KeyTextField;
+
+  /**
+   * Drop Hint field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: or drop a file anywhere in this box
+   * - **API ID Path**: video_review_form.default.primary.drop_anywhere_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  drop_anywhere_text: prismic.KeyTextField;
+
+  /**
+   * Re-record Button field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Re-record
+   * - **API ID Path**: video_review_form.default.primary.rerecord_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  rerecord_label: prismic.KeyTextField;
+
+  /**
+   * Choose Another Button field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Choose a different video
+   * - **API ID Path**: video_review_form.default.primary.choose_other_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  choose_other_label: prismic.KeyTextField;
+
+  /**
+   * Step 2 Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Your details
+   * - **API ID Path**: video_review_form.default.primary.step2_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  step2_title: prismic.KeyTextField;
+
+  /**
+   * Name Field Label field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Your first name and city
+   * - **API ID Path**: video_review_form.default.primary.name_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  name_label: prismic.KeyTextField;
+
+  /**
+   * Name Field Placeholder field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g. Mark, Brisbane AU
+   * - **API ID Path**: video_review_form.default.primary.name_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  name_placeholder: prismic.KeyTextField;
+
+  /**
+   * Course Field Label field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Course or lesson (optional)
+   * - **API ID Path**: video_review_form.default.primary.course_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  course_label: prismic.KeyTextField;
+
+  /**
+   * Course Field Placeholder field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g. Open G Slide Guitar Mastery
+   * - **API ID Path**: video_review_form.default.primary.course_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  course_placeholder: prismic.KeyTextField;
+
+  /**
+   * Quote Field Label field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A line we can quote (optional)
+   * - **API ID Path**: video_review_form.default.primary.quote_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  quote_label: prismic.KeyTextField;
+
+  /**
+   * Quote Field Placeholder field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: e.g. The 3-string triad map finally made open G make sense
+   * - **API ID Path**: video_review_form.default.primary.quote_placeholder
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  quote_placeholder: prismic.KeyTextField;
+
+  /**
+   * Quote Field Help field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Shown under your video. One or two sentences is plenty
+   * - **API ID Path**: video_review_form.default.primary.quote_help
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  quote_help: prismic.KeyTextField;
+
+  /**
+   * Permission Checkbox Text field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: You can show my video on learnguitarcafe.com, never on social media
+   * - **API ID Path**: video_review_form.default.primary.consent_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  consent_label: prismic.KeyTextField;
+
+  /**
+   * Send Button field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Send my video to Paul
+   * - **API ID Path**: video_review_form.default.primary.submit_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  submit_label: prismic.KeyTextField;
+
+  /**
+   * Hint Before Ready field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Add a video and tick the permission box to send
+   * - **API ID Path**: video_review_form.default.primary.disabled_hint
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  disabled_hint: prismic.KeyTextField;
+
+  /**
+   * Hint When Ready field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Paul watches every one. We only trim the start and end
+   * - **API ID Path**: video_review_form.default.primary.ready_hint
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  ready_hint: prismic.KeyTextField;
+
+  /**
+   * Thank-you Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Thank you! Your video is on its way to Paul
+   * - **API ID Path**: video_review_form.default.primary.success_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  success_title: prismic.KeyTextField;
+
+  /**
+   * Thank-you Message field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: He watches every one.
+   * - **API ID Path**: video_review_form.default.primary.success_message
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  success_message: prismic.KeyTextField;
+
+  /**
+   * Largest Video Allowed (MB, default 500, at most 1024) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 500
+   * - **API ID Path**: video_review_form.default.primary.max_size_mb
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  max_size_mb: prismic.NumberField;
+
+  /**
+   * Longest In-browser Recording (seconds, default 180) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: 180
+   * - **API ID Path**: video_review_form.default.primary.max_record_seconds
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  max_record_seconds: prismic.NumberField;
+
+  /**
+   * Show Questions Card field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: video_review_form.default.primary.show_questions
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_questions: prismic.BooleanField;
+
+  /**
+   * Questions Card Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Three questions to answer
+   * - **API ID Path**: video_review_form.default.primary.questions_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  questions_title: prismic.KeyTextField;
+
+  /**
+   * Questions field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: video_review_form.default.primary.questions[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  questions: prismic.GroupField<
+    Simplify<VideoReviewFormSliceDefaultPrimaryQuestionsItem>
+  >;
+
+  /**
+   * Show Script Card field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: video_review_form.default.primary.show_script
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_script: prismic.BooleanField;
+
+  /**
+   * Script Card Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Not sure how to start? Try this
+   * - **API ID Path**: video_review_form.default.primary.script_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  script_title: prismic.KeyTextField;
+
+  /**
+   * Script field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: "Hi, I'm [name] from [city]..."
+   * - **API ID Path**: video_review_form.default.primary.script_text
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  script_text: prismic.KeyTextField;
+
+  /**
+   * Show Tips Card field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: video_review_form.default.primary.show_tips
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  show_tips: prismic.BooleanField;
+
+  /**
+   * Tips Card Title field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: Quick recording tips
+   * - **API ID Path**: video_review_form.default.primary.tips_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  tips_title: prismic.KeyTextField;
+
+  /**
+   * Tips field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: video_review_form.default.primary.tips[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  tips: prismic.GroupField<
+    Simplify<VideoReviewFormSliceDefaultPrimaryTipsItem>
+  >;
+
+  /**
+   * Section ID (for links like #send-your-video) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: send-your-video
+   * - **API ID Path**: video_review_form.default.primary.anchor_id
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  anchor_id: prismic.KeyTextField;
+
+  /**
+   * Accent (buttons, numbers, icons) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #d85d18
+   * - **API ID Path**: video_review_form.default.primary.accent_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_color: prismic.ColorField;
+
+  /**
+   * Accent Hover field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #b94c10
+   * - **API ID Path**: video_review_form.default.primary.accent_hover_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_hover_color: prismic.ColorField;
+
+  /**
+   * Soft Accent (icon backgrounds) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbe3d4
+   * - **API ID Path**: video_review_form.default.primary.accent_soft_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  accent_soft_color: prismic.ColorField;
+
+  /**
+   * Text Color field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #1c1917
+   * - **API ID Path**: video_review_form.default.primary.text_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  text_color: prismic.ColorField;
+
+  /**
+   * Muted Text Color field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #78716c
+   * - **API ID Path**: video_review_form.default.primary.muted_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  muted_color: prismic.ColorField;
+
+  /**
+   * Card Background field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #fbf9f5
+   * - **API ID Path**: video_review_form.default.primary.card_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_bg_color: prismic.ColorField;
+
+  /**
+   * Card Border field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #e7dfd2
+   * - **API ID Path**: video_review_form.default.primary.card_border_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  card_border_color: prismic.ColorField;
+
+  /**
+   * Upload Box Background field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f1ebe1
+   * - **API ID Path**: video_review_form.default.primary.drop_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  drop_bg_color: prismic.ColorField;
+
+  /**
+   * Background Color field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Color
+   * - **Placeholder**: #f3efe6
+   * - **API ID Path**: video_review_form.default.primary.section_bg_color
+   * - **Documentation**: https://prismic.io/docs/fields/color
+   */
+  section_bg_color: prismic.ColorField;
+
+  /**
+   * Space Above field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: video_review_form.default.primary.padding_top
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_top: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Below field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: Large
+   * - **API ID Path**: video_review_form.default.primary.padding_bottom
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  padding_bottom: prismic.SelectField<
+    "Large" | "None" | "Small" | "Medium" | "Extra Large",
+    "filled"
+  >;
+
+  /**
+   * Space Above in px (optional) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: video_review_form.default.primary.padding_top_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_top_custom: prismic.NumberField;
+
+  /**
+   * Space Below in px (optional) field in *VideoReviewForm → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: video_review_form.default.primary.padding_bottom_custom
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  padding_bottom_custom: prismic.NumberField;
+}
+
+/**
+ * Default variation for VideoReviewForm Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Students record or upload a video review that goes straight to Bunny Stream, with question, script and tip cards.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoReviewFormSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VideoReviewFormSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VideoReviewForm*
+ */
+type VideoReviewFormSliceVariation = VideoReviewFormSliceDefault;
+
+/**
+ * VideoReviewForm Shared Slice
+ *
+ * - **API ID**: `video_review_form`
+ * - **Description**: Students record or upload a video review that goes straight to Bunny Stream, with question, script and tip cards.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoReviewFormSlice = prismic.SharedSlice<
+  "video_review_form",
+  VideoReviewFormSliceVariation
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -19000,6 +31649,9 @@ declare module "@prismicio/client" {
       HomeDocument,
       HomeDocumentData,
       HomeDocumentDataSlicesSlice,
+      LandingPageDocument,
+      LandingPageDocumentData,
+      LandingPageDocumentDataSlicesSlice,
       LegalDocument,
       LegalDocumentData,
       LegalDocumentDataSlicesSlice,
@@ -19020,12 +31672,22 @@ declare module "@prismicio/client" {
       PricingDocument,
       PricingDocumentData,
       PricingDocumentDataFeaturesItem,
+      ReviewPageDocument,
+      ReviewPageDocumentData,
+      ReviewPageDocumentDataSlicesSlice,
+      SalesPageDocument,
+      SalesPageDocumentData,
+      SalesPageDocumentDataSlicesSlice,
       SettingsDocument,
       SettingsDocumentData,
       SettingsDocumentDataContactFormEnquiriesItem,
       SettingsDocumentDataSecondaryNavigationItem,
       SettingsDocumentDataSocialMediaItem,
       AllDocumentTypes,
+      AnnouncementBarSlice,
+      AnnouncementBarSliceDefaultPrimary,
+      AnnouncementBarSliceVariation,
+      AnnouncementBarSliceDefault,
       AuthorBioSlice,
       AuthorBioSliceCardPrimary,
       AuthorBioSliceCompactPrimary,
@@ -19042,6 +31704,11 @@ declare module "@prismicio/client" {
       BlogListSliceDefault,
       BlogListSliceFeaturedGrid,
       BlogListSliceFilterableGrid,
+      BonusStackSlice,
+      BonusStackSliceDefaultPrimaryBonusesItem,
+      BonusStackSliceDefaultPrimary,
+      BonusStackSliceVariation,
+      BonusStackSliceDefault,
       BunnyVideoSlice,
       BunnyVideoSliceDefaultPrimary,
       BunnyVideoSliceVariation,
@@ -19055,11 +31722,29 @@ declare module "@prismicio/client" {
       CallToActionSliceCenterPrimary,
       CallToActionSliceTextTwoColumnPrimaryButtonsItem,
       CallToActionSliceTextTwoColumnPrimary,
+      CallToActionSliceSamplePagesPrimaryPagesItem,
+      CallToActionSliceSamplePagesPrimaryButtonsItem,
+      CallToActionSliceSamplePagesPrimary,
+      CallToActionSliceMembershipOfferPrimaryIncludesItem,
+      CallToActionSliceMembershipOfferPrimaryNotesItem,
+      CallToActionSliceMembershipOfferPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
       CallToActionSliceImage,
       CallToActionSliceCenter,
       CallToActionSliceTextTwoColumn,
+      CallToActionSliceSamplePages,
+      CallToActionSliceMembershipOffer,
+      ContactFormSlice,
+      ContactFormSliceDefaultPrimary,
+      ContactFormSliceVariation,
+      ContactFormSliceDefault,
+      ContactInfoSlice,
+      ContactInfoSliceDefaultPrimaryCardsItem,
+      ContactInfoSliceDefaultPrimarySocialLinksItem,
+      ContactInfoSliceDefaultPrimary,
+      ContactInfoSliceVariation,
+      ContactInfoSliceDefault,
       ContentImageSliceSlice,
       ContentImageSliceSliceDefaultPrimary,
       ContentImageSliceSliceSectionContentImagePrimaryItemsItem,
@@ -19078,9 +31763,11 @@ declare module "@prismicio/client" {
       ContentImageSliceSliceImageChecklist,
       CourseCatalogSlice,
       CourseCatalogSliceListPrimaryFeaturedCoursesItem,
+      CourseCatalogSliceListPrimaryExcludedCoursesItem,
       CourseCatalogSliceListPrimaryFiltersItem,
       CourseCatalogSliceListPrimary,
       CourseCatalogSliceGridPrimaryFeaturedCoursesItem,
+      CourseCatalogSliceGridPrimaryExcludedCoursesItem,
       CourseCatalogSliceGridPrimaryFiltersItem,
       CourseCatalogSliceGridPrimary,
       CourseCatalogSliceVariation,
@@ -19099,6 +31786,16 @@ declare module "@prismicio/client" {
       CourseGridSliceVariation,
       CourseGridSliceDefault,
       CourseGridSliceCurriculum,
+      CurriculumBreakdownSlice,
+      CurriculumBreakdownSliceDefaultPrimaryModulesItem,
+      CurriculumBreakdownSliceDefaultPrimary,
+      CurriculumBreakdownSliceVariation,
+      CurriculumBreakdownSliceDefault,
+      DeliverablesSlice,
+      DeliverablesSliceDefaultPrimaryItemsItem,
+      DeliverablesSliceDefaultPrimary,
+      DeliverablesSliceVariation,
+      DeliverablesSliceDefault,
       DiscographySlice,
       DiscographySliceDefaultPrimaryAlbumsItem,
       DiscographySliceDefaultPrimaryButtonsItem,
@@ -19108,8 +31805,12 @@ declare module "@prismicio/client" {
       FaqsSlice,
       FaqsSliceDefaultPrimaryFaqsItem,
       FaqsSliceDefaultPrimary,
+      FaqsSliceWithImagePrimaryQuestionsItem,
+      FaqsSliceWithImagePrimaryButtonsItem,
+      FaqsSliceWithImagePrimary,
       FaqsSliceVariation,
       FaqsSliceDefault,
+      FaqsSliceWithImage,
       FeaturesSlice,
       FeaturesSliceDefaultPrimaryButtonsItem,
       FeaturesSliceDefaultPrimaryFeaturesItem,
@@ -19182,6 +31883,10 @@ declare module "@prismicio/client" {
       ImageGridSliceDefaultPrimary,
       ImageGridSliceVariation,
       ImageGridSliceDefault,
+      LeadFormSlice,
+      LeadFormSliceDefaultPrimary,
+      LeadFormSliceVariation,
+      LeadFormSliceDefault,
       LessonRickTextSlice,
       LessonRickTextSliceDefaultPrimary,
       LessonRickTextSliceTwoColumnsWithHeaderPrimary,
@@ -19192,6 +31897,20 @@ declare module "@prismicio/client" {
       LessonRickTextSliceTwoColumnsWithHeader,
       LessonRickTextSliceTwoColumns,
       LessonRickTextSliceImageGrid,
+      LibraryChecklistSlice,
+      LibraryChecklistSliceDefaultPrimaryExcludedCoursesItem,
+      LibraryChecklistSliceDefaultPrimaryCoursesItem,
+      LibraryChecklistSliceDefaultPrimaryExtrasItem,
+      LibraryChecklistSliceDefaultPrimaryNotIncludedItem,
+      LibraryChecklistSliceDefaultPrimary,
+      LibraryChecklistSliceVariation,
+      LibraryChecklistSliceDefault,
+      LiveQaSlice,
+      LiveQaSliceDefaultPrimaryReplaysItem,
+      LiveQaSliceDefaultPrimaryPointsItem,
+      LiveQaSliceDefaultPrimary,
+      LiveQaSliceVariation,
+      LiveQaSliceDefault,
       MediaEmbedSlice,
       MediaEmbedSliceDefaultPrimary,
       MediaEmbedSliceVariation,
@@ -19214,8 +31933,40 @@ declare module "@prismicio/client" {
       PricingTableSlice,
       PricingTableSliceDefaultPrimaryTiersItem,
       PricingTableSliceDefaultPrimary,
+      PricingTableSliceComparisonPrimaryPlanAFeaturesItem,
+      PricingTableSliceComparisonPrimaryPlanBFeaturesItem,
+      PricingTableSliceComparisonPrimary,
       PricingTableSliceVariation,
       PricingTableSliceDefault,
+      PricingTableSliceComparison,
+      ProductHeroSlice,
+      ProductHeroSliceDefaultPrimaryChecklistItem,
+      ProductHeroSliceDefaultPrimaryButtonsItem,
+      ProductHeroSliceDefaultPrimary,
+      ProductHeroSliceVideoShowcasePrimaryButtonsItem,
+      ProductHeroSliceVideoShowcasePrimary,
+      ProductHeroSliceImagePanelPrimaryChecklistItem,
+      ProductHeroSliceImagePanelPrimaryButtonsItem,
+      ProductHeroSliceImagePanelPrimary,
+      ProductHeroSliceMembershipHeroPrimaryButtonsItem,
+      ProductHeroSliceMembershipHeroPrimaryFeaturesItem,
+      ProductHeroSliceMembershipHeroPrimary,
+      ProductHeroSliceVariation,
+      ProductHeroSliceDefault,
+      ProductHeroSliceVideoShowcase,
+      ProductHeroSliceImagePanel,
+      ProductHeroSliceMembershipHero,
+      QuickNoteSlice,
+      QuickNoteSliceDefaultPrimary,
+      QuickNoteSliceQuotePrimary,
+      QuickNoteSliceVariation,
+      QuickNoteSliceDefault,
+      QuickNoteSliceQuote,
+      ReviewHeroSlice,
+      ReviewHeroSliceDefaultPrimaryPointsItem,
+      ReviewHeroSliceDefaultPrimary,
+      ReviewHeroSliceVariation,
+      ReviewHeroSliceDefault,
       RichTextSliceSlice,
       RichTextSliceSliceDefaultPrimary,
       RichTextSliceSliceTwoColumnsPrimary,
@@ -19237,6 +31988,11 @@ declare module "@prismicio/client" {
       SectionHeadersSliceDefault,
       SectionHeadersSliceWithButtons,
       SectionHeadersSliceVideo,
+      SlidePositionsSlice,
+      SlidePositionsSliceDefaultPrimaryBarsItem,
+      SlidePositionsSliceDefaultPrimary,
+      SlidePositionsSliceVariation,
+      SlidePositionsSliceDefault,
       StatsSlice,
       StatsSliceDefaultPrimaryItemsItem,
       StatsSliceDefaultPrimary,
@@ -19247,6 +32003,15 @@ declare module "@prismicio/client" {
       StatsBandSliceDefaultPrimary,
       StatsBandSliceVariation,
       StatsBandSliceDefault,
+      TableBlockSlice,
+      TableBlockSliceDefaultPrimary,
+      TableBlockSliceVariation,
+      TableBlockSliceDefault,
+      TableOfContentsSlice,
+      TableOfContentsSliceDefaultPrimaryItemsItem,
+      TableOfContentsSliceDefaultPrimary,
+      TableOfContentsSliceVariation,
+      TableOfContentsSliceDefault,
       TestimonialsSlice,
       TestimonialsSliceDefaultPrimaryItemsItem,
       TestimonialsSliceDefaultPrimary,
@@ -19259,6 +32024,10 @@ declare module "@prismicio/client" {
       TextSectionSliceDefaultPrimary,
       TextSectionSliceVariation,
       TextSectionSliceDefault,
+      ThrivecartCheckoutSlice,
+      ThrivecartCheckoutSliceDefaultPrimary,
+      ThrivecartCheckoutSliceVariation,
+      ThrivecartCheckoutSliceDefault,
       TimelineSlice,
       TimelineSliceDefaultPrimaryItemsItem,
       TimelineSliceDefaultPrimary,
@@ -19269,6 +32038,12 @@ declare module "@prismicio/client" {
       VideoPlaylistSliceDefaultPrimary,
       VideoPlaylistSliceVariation,
       VideoPlaylistSliceDefault,
+      VideoReviewFormSlice,
+      VideoReviewFormSliceDefaultPrimaryQuestionsItem,
+      VideoReviewFormSliceDefaultPrimaryTipsItem,
+      VideoReviewFormSliceDefaultPrimary,
+      VideoReviewFormSliceVariation,
+      VideoReviewFormSliceDefault,
     };
   }
 }
