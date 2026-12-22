@@ -17,7 +17,7 @@ export type FaqsProps = SliceComponentProps<Content.FaqsSlice>;
  */
 const Faqs = async ({ slice }: FaqsProps) => {
   // Cast so the check compiles before prismicio-types.d.ts is regenerated with the new variation
-  if ((slice.variation as string) === 'withImage') return <FaqWithImage slice={slice} />;
+  if (slice.variation === 'withImage') return <FaqWithImage slice={slice} />;
 
   const client = createClient();
   const faqItems: AllDocumentTypes[] = [];

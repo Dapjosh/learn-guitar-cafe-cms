@@ -16,8 +16,8 @@ export type CallToActionProps = SliceComponentProps<Content.CallToActionSlice>;
  * Component for "CallToAction" Slices.
  */
 const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
-  if ((slice.variation as string) === 'samplePages') return <SamplePages slice={slice} />;
-  if ((slice.variation as string) === 'membershipOffer') return <MembershipOffer slice={slice} />;
+  if (slice.variation === 'samplePages') return <SamplePages slice={slice} />;
+  if (slice.variation === 'membershipOffer') return <MembershipOffer slice={slice} />;
 
   if (slice.variation === 'image') {
     return (
