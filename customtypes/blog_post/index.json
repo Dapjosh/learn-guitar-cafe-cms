@@ -149,6 +149,9 @@
             },
             "slide_positions": {
               "type": "SharedSlice"
+            },
+            "mailerlite_form": {
+              "type": "SharedSlice"
             }
           }
         }

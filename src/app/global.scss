@@ -824,3 +824,48 @@ button.lgc-rt__play:hover { background: rgba(255, 255, 255, 0.32); }
 .lgc-st-cta h2 { margin: 0; }
 .lgc-st-cta__text { margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.45; }
 @media (min-width: 768px) { .lgc-st-cta__wrap { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; } }
+
+/* ---------- MailerLite form slice (.lgc-ml) ---------- */
+.lgc-ml { background: var(--ml-bg); color: var(--ml-text); font-family: 'Inter Tight', system-ui, sans-serif; padding-left: 20px; padding-right: 20px; }
+.lgc-ml__wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 32px; align-items: center; }
+.lgc-ml__wrap--stacked { max-width: 760px; }
+.lgc-ml__copy { min-width: 0; }
+.lgc-ml__copy--center { text-align: center; }
+.lgc-ml__eyebrow { margin: 0 0 12px; color: var(--ml-eyebrow); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.lgc-ml__title { margin: 0; overflow-wrap: anywhere; }
+.lgc-ml__text { margin-top: 16px; font-size: 1.0625rem; line-height: 1.6; }
+.lgc-ml__text p { margin: 0 0 12px; }
+.lgc-ml__text p:last-child { margin-bottom: 0; }
+.lgc-ml__text ul, .lgc-ml__text ol { margin: 0 0 12px; padding-left: 1.25em; }
+.lgc-ml__text ul { list-style: disc; }
+.lgc-ml__text ol { list-style: decimal; }
+.lgc-ml__text a { color: var(--ml-eyebrow); text-decoration: underline; }
+.lgc-ml__copy--center ul, .lgc-ml__copy--center ol { display: inline-block; text-align: left; }
+.lgc-ml__embed { min-width: 0; max-width: 100%; }
+.lgc-ml__embed .ml-embedded { max-width: 100%; }
+/* The site sets a tall line height on headings; MailerLite form titles wrap better with a tighter one */
+.lgc-ml .ml-embedded h4 { line-height: 1.15; }
+/* "Form background colour" overrides the one set in MailerLite (its rule uses an ID, hence !important) */
+.lgc-ml--form-bg .ml-embedded .ml-form-embedWrapper { background-color: var(--ml-form-bg) !important; }
+.lgc-ml--form-text .ml-embedded .ml-form-embedWrapper h4,
+.lgc-ml--form-text .ml-embedded .ml-form-embedWrapper p,
+.lgc-ml--form-text .ml-embedded .ml-form-embedWrapper a,
+.lgc-ml--form-text .ml-embedded .ml-form-embedWrapper label,
+.lgc-ml--form-text .ml-embedded .ml-form-embedWrapper .label-description { color: var(--ml-form-text) !important; }
+.lgc-ml__status { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 120px; margin: 0; font-size: 0.9375rem; opacity: 0.75; text-align: center; }
+.lgc-ml__status--failed { opacity: 1; padding: 24px; border: 1px dashed currentColor; border-radius: 8px; }
+.lgc-ml__spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: lgc-ml-spin 0.9s linear infinite; }
+@keyframes lgc-ml-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lgc-ml__spinner { animation: none; } }
+/* "Form position" overrides MailerLite's own alignment (its rules use an ID, hence !important) */
+.lgc-ml--form-left .ml-embedded .ml-form-align-center,
+.lgc-ml--form-left .ml-embedded .ml-form-align-default { text-align: left !important; }
+.lgc-ml--form-right .ml-embedded .ml-form-align-center,
+.lgc-ml--form-right .ml-embedded .ml-form-align-default { text-align: right !important; }
+.lgc-ml--form-center .ml-embedded .ml-form-align-left,
+.lgc-ml--form-center .ml-embedded .ml-form-align-right,
+.lgc-ml--form-center .ml-embedded .ml-form-align-default { text-align: center !important; }
+@media (min-width: 992px) {
+  .lgc-ml__wrap--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .lgc-ml__wrap--form-first .lgc-ml__embed { order: -1; }
+}

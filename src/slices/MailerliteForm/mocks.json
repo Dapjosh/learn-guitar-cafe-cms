@@ -1,0 +1,37 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "form_id": {
+        "__TYPE__": "FieldContent",
+        "value": "aXakWC",
+        "type": "Text"
+      },
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "value": "Free course",
+        "type": "Text"
+      },
+      "title": {
+        "__TYPE__": "FieldContent",
+        "value": "Start playing slide guitar today",
+        "type": "Text"
+      },
+      "text": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Get instant access to the free starter course. Your login details arrive in your inbox in a minute.",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "id": "mailerlite_form",
+  "type": "SharedSlice",
+  "name": "MailerliteForm",
+  "description": "A MailerLite embedded signup form, chosen by its form ID, with optional text beside or above it.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "MailerLite form with optional text",
+      "imageUrl": "",
+      "primary": {
+        "form_id": {
+          "type": "Text",
+          "config": {
+            "label": "MailerLite form ID",
+            "placeholder": "e.g. aXakWC (or paste the embed code: <div class=\"ml-embedded\" data-form=\"aXakWC\"></div>)"
+          }
+        },
+        "account_id": {
+          "type": "Text",
+          "config": {
+            "label": "MailerLite account ID (optional)",
+            "placeholder": "Leave empty to use 380649"
+          }
+        },
+        "form_position": {
+          "type": "Select",
+          "config": {
+            "label": "Form position",
+            "placeholder": "",
+            "options": [
+              "As set in MailerLite",
+              "Left",
+              "Center",
+              "Right"
+            ],
+            "default_value": "As set in MailerLite"
+          }
+        },
+        "layout": {
+          "type": "Select",
+          "config": {
+            "label": "Layout (leave the title and text empty to show only the form)",
+            "placeholder": "",
+            "options": [
+              "Text left, form right",
+              "Form left, text right",
+              "Text above the form"
+            ],
+            "default_value": "Text left, form right"
+          }
+        },
+        "text_alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Text alignment",
+            "placeholder": "",
+            "options": [
+              "Left",
+              "Center"
+            ],
+            "default_value": "Left"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Small label above the title",
+            "placeholder": "Free course"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Start playing slide guitar today"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title font",
+            "placeholder": "",
+            "options": [
+              "Bebas Neue",
+              "Inter Tight",
+              "Fraunces",
+              "Inter",
+              "Raleway",
+              "Nunito",
+              "Mochiy Pop One",
+              "Anton"
+            ],
+            "default_value": "Bebas Neue"
+          }
+        },
+        "title_size": {
+          "type": "Select",
+          "config": {
+            "label": "Title size",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title colour"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "placeholder": "A few words about what they get",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text colour"
+          }
+        },
+        "eyebrow_color": {
+          "type": "Color",
+          "config": {
+            "label": "Small label colour"
+          }
+        },
+        "loading_text": {
+          "type": "Text",
+          "config": {
+            "label": "Text while the form loads",
+            "placeholder": "Loading the form…"
+          }
+        },
+        "fallback_text": {
+          "type": "Text",
+          "config": {
+            "label": "Text if the form can't load",
+            "placeholder": "The form didn't load. Please refresh the page, or turn off your ad blocker for this site."
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Section background colour"
+          }
+        },
+        "form_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Form background colour (leave empty to use the colour set in MailerLite)"
+          }
+        },
+        "form_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Form text colour (headings, text and links in the form; leave empty to use MailerLite's)"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space above",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space below",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space above in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space below in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID (for links like #signup)",
+            "placeholder": "signup"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -33,6 +33,7 @@ export const components = {
   lesson_rick_text: dynamic(() => import("./LessonRickText")),
   library_checklist: dynamic(() => import("./LibraryChecklist")),
   live_qa: dynamic(() => import("./LiveQa")),
+  mailerlite_form: dynamic(() => import("./MailerliteForm")),
   media_embed: dynamic(() => import("./MediaEmbed")),
   media_study_card: dynamic(() => import("./MediaStudyCard")),
   my_story: dynamic(() => import("./MyStory")),

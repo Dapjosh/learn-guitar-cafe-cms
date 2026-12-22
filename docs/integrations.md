@@ -16,6 +16,15 @@ If a group ID is wrong, the visitor is still added to your list, just without th
 
 To send something to new subscribers, such as a free lesson, create a MailerLite automation triggered by "joins group".
 
+## MailerLite: embedded forms (MailerLite Form slice)
+This shows a form you designed in MailerLite (**Forms → Embedded forms**). It needs no API key.
+
+1. In MailerLite, open the form and choose **JavaScript snippet**. In the last part, `<div class="ml-embedded" data-form="aXakWC"></div>`, the form ID is `aXakWC`.
+2. Add a **MailerLite Form** slice to the page and paste the form ID, or that whole `<div …>` line, into **MailerLite form ID**.
+3. Optional: add a label, title and text beside or above the form.
+
+MailerLite's script loads only on pages with this slice, so there's nothing to add to the site's `<head>`. It also loads any MailerLite pop-ups you've set up, but only on those pages. To use a different form, change the form ID. The form's fields, wording, colours, groups and thank-you message are all edited in MailerLite. The account ID defaults to 380649; change it in the slice, or set `NEXT_PUBLIC_MAILERLITE_ACCOUNT_ID`.
+
 ## Prismic publish webhook (instant updates)
 Publishing in Prismic refreshes the site straight away through a webhook to `/api/revalidate`. Without it, pages still update within about 30 seconds.
 

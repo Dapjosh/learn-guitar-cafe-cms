@@ -104,6 +104,9 @@
             },
             "announcement_bar": {
               "type": "SharedSlice"
+            },
+            "mailerlite_form": {
+              "type": "SharedSlice"
             }
           }
         }

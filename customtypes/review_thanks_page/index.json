@@ -53,6 +53,9 @@
             },
             "featured_stories": {
               "type": "SharedSlice"
+            },
+            "mailerlite_form": {
+              "type": "SharedSlice"
             }
           }
         }
