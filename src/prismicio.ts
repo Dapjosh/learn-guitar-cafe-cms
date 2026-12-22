@@ -26,6 +26,7 @@ export const routes: { type: string; path: string; uid?: string }[] = [
   { type: 'landing_page', path: '/products/:uid' },
   { type: 'sales_page', path: '/sales/:uid' },
   { type: 'review_page', path: '/share-your-story' },
+  { type: 'review_thanks_page', path: '/share-your-story/thank-you' },
   { type: 'settings', path: '/' },
   { type: 'navigation', path: '/' },
   { type: 'legal', path: '/legal/:uid' },

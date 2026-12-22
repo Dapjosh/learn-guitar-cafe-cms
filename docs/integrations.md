@@ -60,3 +60,8 @@ Students record or upload a video. It goes **straight from their browser to Bunn
 **Search engines and AI:** the page sends `noindex` in its meta tag and its `X-Robots-Tag` header, and robots.txt blocks known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot, Google-Extended and others). Crawlers that ignore robots.txt can't be stopped this way. Keep the page off menus and share its link directly.
 
 **Limits:** MP4, MOV or WebM; the size limit and the longest in-browser recording are set on the slice (default 500 MB and 3 minutes, never over 1 GB). There's a hidden spam trap, and each visitor can start at most 6 uploads an hour. If someone abandons an upload, an empty video can be left in the collection; delete those in Bunny.
+
+## Student stories (Story Wall and Featured Stories)
+Each story is a **Story** document in Prismic, published once Paul has approved it. Add a name, place, quote and, for a video story, the Bunny (or YouTube/Vimeo) link. Leave the video empty for a written review. Tag stories (Prismic's document tags, e.g. "Slide guitar") to fill the Story Wall's topic tabs.
+
+For Bunny videos the length is read from Bunny automatically (needs `BUNNY_STREAM_API_KEY`). The cover image is too, if `BUNNY_STREAM_CDN_HOST` is set; otherwise add a Video Cover Image to the story.

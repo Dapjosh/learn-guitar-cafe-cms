@@ -26,6 +26,12 @@ const paths: Record<string, React.ReactNode> = {
   tick: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   replay: (<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 10.6v1.6l1 .8" /></>),
   record: (<><rect x="3" y="7" width="13" height="10" rx="2" /><path d="m16 11 5-2.5v7L16 13" /></>),
+  gift: (<><rect x="4" y="11" width="16" height="9" rx="1.5" /><path d="M3 7.5h18V11H3zM12 7.5V20M12 7.5C10.5 4.5 7 4 7 6s3 1.5 5 1.5zm0 0c1.5-3 5-3.5 5-1.5s-3 1.5-5 1.5z" /></>),
+  copy: (<><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" /><path d="M15.5 8.5V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3" /></>),
+  external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
+  book: <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zm0 0v13" />,
+  download: <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 15v4.5h14V15" />,
+  play: <path d="M8.5 5.5v13l10-6.5z" />,
 };
 export const iconNames = Object.keys(paths);
 

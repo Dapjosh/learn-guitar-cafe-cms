@@ -5,7 +5,7 @@ import { createClient, routes } from '@/prismicio';
 import { getSiteUrl } from '@/utils/site-url';
 
 /** Types with a page of their own that search engines should see (the video review page is kept out on purpose). */
-const LEAVE_OUT = new Set(['review_page', 'settings', 'navigation']);
+const LEAVE_OUT = new Set(['review_page', 'review_thanks_page', 'settings', 'navigation']);
 const PAGE_TYPES = Array.from(new Set(routes.map((r) => r.type).filter((t) => !LEAVE_OUT.has(t))));
 
 const PRIORITY: Record<string, number> = { home: 1, landing_page: 0.9, sales_page: 0.9, courses_page: 0.9, blog: 0.7, blog_post: 0.7, legal: 0.3 };

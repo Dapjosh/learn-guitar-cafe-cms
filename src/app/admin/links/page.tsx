@@ -23,7 +23,7 @@ const GROUPS: { label: string; types: string[]; open: boolean }[] = [
   { label: 'Sales pages', types: ['sales_page'], open: true },
   {
     label: 'Main pages',
-    types: ['home', 'courses_page', 'my_story_page', 'contact', 'page', 'review_page'],
+    types: ['home', 'courses_page', 'my_story_page', 'contact', 'page', 'review_page', 'review_thanks_page'],
     open: false,
   },
   { label: 'Blog posts', types: ['blog_post'], open: false },

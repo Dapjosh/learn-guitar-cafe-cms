@@ -1,0 +1,92 @@
+{
+  "id": "story",
+  "label": "Story",
+  "format": "custom",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "name": {
+        "type": "Text",
+        "config": {
+          "label": "Name (shown on the card)",
+          "placeholder": "Mark D."
+        }
+      },
+      "place": {
+        "type": "Text",
+        "config": {
+          "label": "Place",
+          "placeholder": "Brisbane, AU"
+        }
+      },
+      "course": {
+        "type": "Text",
+        "config": {
+          "label": "Course or Detail (optional)",
+          "placeholder": "Open G Slide Guitar Mastery"
+        }
+      },
+      "quote": {
+        "type": "Text",
+        "config": {
+          "label": "Quote",
+          "placeholder": "The 3-string triad map finally made open G make sense"
+        }
+      },
+      "avatar": {
+        "type": "Image",
+        "config": {
+          "label": "Photo (optional - otherwise their initial)",
+          "constraint": {
+            "width": 160,
+            "height": 160
+          },
+          "thumbnails": []
+        }
+      },
+      "video": {
+        "type": "Link",
+        "config": {
+          "label": "Video (optional - Bunny, YouTube or Vimeo link, or upload a video. Leave empty for a written story)",
+          "select": null,
+          "allowTargetBlank": false
+        }
+      },
+      "poster": {
+        "type": "Image",
+        "config": {
+          "label": "Video Cover Image (optional for YouTube, and for Bunny when BUNNY_STREAM_CDN_HOST is set)",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "duration": {
+        "type": "Text",
+        "config": {
+          "label": "Video Length (optional - e.g. 0:42; read from Bunny when connected)",
+          "placeholder": "0:42"
+        }
+      },
+      "rating": {
+        "type": "Select",
+        "config": {
+          "label": "Stars (written stories)",
+          "default_value": "5",
+          "options": [
+            "5",
+            "4",
+            "None"
+          ]
+        }
+      },
+      "display_order": {
+        "type": "Number",
+        "config": {
+          "label": "Display Order (optional - lower numbers first; otherwise newest first)",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

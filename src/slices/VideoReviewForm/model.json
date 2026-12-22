@@ -159,10 +159,28 @@
             "placeholder": "Paul watches every one. We only trim the start and end"
           }
         },
+        "after_send": {
+          "type": "Select",
+          "config": {
+            "label": "After Sending",
+            "default_value": "Open the thank-you page",
+            "options": [
+              "Open the thank-you page",
+              "Show a message here"
+            ]
+          }
+        },
+        "thank_you_link": {
+          "type": "Link",
+          "config": {
+            "label": "Thank-you Page Link (optional - default: the Review Thank-You Page, /share-your-story/thank-you)",
+            "select": null
+          }
+        },
         "success_title": {
           "type": "Text",
           "config": {
-            "label": "Thank-you Title",
+            "label": "Thank-you Title (with \"Show a message here\")",
             "placeholder": "Thank you! Your video is on its way to Paul"
           }
         },

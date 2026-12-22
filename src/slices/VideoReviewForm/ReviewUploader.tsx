@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { LineIcon } from '@components/slice-ui/line-icons';
+import { capturePoster, saveReviewHandoff, splitName } from './review-handoff';
 
 export type ReviewTexts = {
   step1Title: string;
@@ -55,7 +57,11 @@ const prefersNativeCamera = () =>
  * Student video review: record (front camera on phones, webcam in the page on computers) or upload,
  * watch the clip, add details, then upload straight to Bunny Stream with a progress bar.
  */
-export const ReviewUploader = ({ texts: t, maxMb, maxSeconds }: { texts: ReviewTexts; maxMb: number; maxSeconds: number }) => {
+export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { texts: ReviewTexts; maxMb: number; maxSeconds: number; thanksUrl?: string | null }) => {
+  const router = useRouter();
+  // Set once the clip is handed to the thank-you page, so its video stays playable there
+  const handedOff = useRef(false);
+  const poster = useRef<Promise<string | null> | null>(null);
   const [phase, setPhase] = useState<Phase>('choose');
   const [clip, setClip] = useState<Clip | null>(null);
   const [duration, setDuration] = useState<number | null>(null);
@@ -86,6 +92,7 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds }: { texts: ReviewT
       setProblem('');
       setDuration(null);
       setClip({ blob, url: URL.createObjectURL(blob), name, type, size: blob.size, recorded });
+      poster.current = null;
       setPhase('preview');
       setUpload({ state: 'idle', sent: 0, total: 0 });
       permission.current = null;
@@ -102,7 +109,7 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds }: { texts: ReviewT
   // Free the previous clip's memory whenever it's replaced or removed
   useEffect(
     () => () => {
-      if (clip) URL.revokeObjectURL(clip.url);
+      if (clip && !handedOff.current) URL.revokeObjectURL(clip.url);
     },
     [clip]
   );
@@ -191,6 +198,26 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds }: { texts: ReviewT
     const done = await fetch('/api/video-reviews/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId: p.videoId, token: p.token }) });
     if (!done.ok) throw new Error((await done.json().catch(() => ({})))?.message || 'We couldn’t confirm your video.');
     setUpload((u) => ({ ...u, state: 'done' }));
+    if (thanksUrl) await openThanks();
+  };
+
+  /** Opens the thank-you page with a preview of what was sent (kept in this browser only). */
+  const openThanks = async () => {
+    const { name, place } = splitName(details.name);
+    saveReviewHandoff({
+      name,
+      place,
+      course: details.course.trim(),
+      quote: details.quote.trim(),
+      duration,
+      poster: await (poster.current ?? Promise.resolve(null)),
+      videoUrl: clip!.url,
+      at: Date.now(),
+    });
+    handedOff.current = true;
+    // Same site: client navigation keeps the video in memory; another site: a normal page load
+    if (thanksUrl!.startsWith('/')) router.push(thanksUrl!);
+    else window.location.assign(thanksUrl!);
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -201,6 +228,8 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds }: { texts: ReviewT
     if (!details.consent) missing.consent = 'Please tick the permission box.';
     setErrors(missing);
     if (Object.keys(missing).length || !clip) return;
+    // A still frame for the thank-you page's preview, made while the video uploads
+    if (thanksUrl && !poster.current) poster.current = capturePoster(clip.url);
     try {
       if (!permission.current) {
         setUpload({ state: 'starting', sent: 0, total: clip.size });

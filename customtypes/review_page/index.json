@@ -47,6 +47,12 @@
             },
             "announcement_bar": {
               "type": "SharedSlice"
+            },
+            "story_wall": {
+              "type": "SharedSlice"
+            },
+            "featured_stories": {
+              "type": "SharedSlice"
             }
           }
         }

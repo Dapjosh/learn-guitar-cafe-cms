@@ -1,4 +1,5 @@
 import React from 'react';
+import { asLink, isFilled } from '@prismicio/client';
 import { cn } from '@lgc_cms/util';
 import { LineIcon } from '@components/slice-ui/line-icons';
 import { sectionPaddingClass, sectionPaddingStyle } from '@components/slice-ui/section-style';
@@ -30,6 +31,13 @@ const DEFAULT_TIPS: [string, string][] = [
  * watch it, add their details and send it straight to Bunny Stream ("Student Reviews"),
  * with tip cards beside the form.
  */
+/** Where to go after a video is sent: the chosen link, else the Review Thank-You Page (null: show the message in place). */
+export const DEFAULT_THANKS_PATH = '/share-your-story/thank-you';
+const thanksUrlFor = (p: any): string | null => {
+  if (p.after_send === 'Show a message here') return null;
+  return (isFilled.link(p.thank_you_link) && asLink(p.thank_you_link)) || DEFAULT_THANKS_PATH;
+};
+
 const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
   const p = (slice?.primary || {}) as any;
   const texts: ReviewTexts = {
@@ -89,7 +97,7 @@ const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
   return (
     <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation} id={p.anchor_id || 'send-your-video'} className={cn('lgc-rv px-4 sm:px-6 lg:px-8', sectionPaddingClass)} style={style}>
       <div className="lgc-rv__layout">
-        <ReviewUploader texts={texts} maxMb={Math.min(Math.max(Number(p.max_size_mb) || 500, 20), 1024)} maxSeconds={Math.min(Math.max(Number(p.max_record_seconds) || 180, 15), 600)} />
+        <ReviewUploader texts={texts} maxMb={Math.min(Math.max(Number(p.max_size_mb) || 500, 20), 1024)} maxSeconds={Math.min(Math.max(Number(p.max_record_seconds) || 180, 15), 600)} thanksUrl={thanksUrlFor(p)} />
 
         <aside className="lgc-rv__side">
           {p.show_questions !== false && shownQuestions.length > 0 && (

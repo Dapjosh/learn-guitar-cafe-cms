@@ -19,11 +19,11 @@ const nextConfig = {
 };
 
 // The video review page stays out of search engines and AI tools (also set in its page metadata)
+const NO_INDEX = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai' }];
 nextConfig.headers = async () => [
-  {
-    source: '/share-your-story',
-    headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai' }],
-  },
+  { source: '/share-your-story', headers: NO_INDEX },
+  // The thank-you page after sending a review
+  { source: '/share-your-story/:path*', headers: NO_INDEX },
 ];
 
 module.exports = nextConfig;
