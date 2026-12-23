@@ -869,3 +869,9 @@ button.lgc-rt__play:hover { background: rgba(255, 255, 255, 0.32); }
   .lgc-ml__wrap--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
   .lgc-ml__wrap--form-first .lgc-ml__embed { order: -1; }
 }
+
+/* ---------- Custom HTML slice (.lgc-ch) ---------- */
+.lgc-ch { padding-left: 20px; padding-right: 20px; }
+.lgc-ch__frame { display: block; width: 100%; border: 0; background: transparent; color-scheme: light; }
+.lgc-ch__frame--fixed { height: var(--ch-h-sm); }
+@media (min-width: 768px) { .lgc-ch__frame--fixed { height: var(--ch-h); } }

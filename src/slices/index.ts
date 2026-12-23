@@ -16,6 +16,7 @@ export const components = {
   course_curriculum: dynamic(() => import("./CourseCurriculum")),
   course_grid: dynamic(() => import("./CourseGrid")),
   curriculum_breakdown: dynamic(() => import("./CurriculumBreakdown")),
+  custom_html: dynamic(() => import("./CustomHtml")),
   deliverables: dynamic(() => import("./Deliverables")),
   discography: dynamic(() => import("./Discography")),
   faqs: dynamic(() => import("./Faqs")),

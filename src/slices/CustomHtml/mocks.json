@@ -1,0 +1,27 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "code": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "preformatted",
+            "content": {
+              "text": "<style>\n  .demo { font-family: 'Inter Tight', sans-serif; text-align: center; padding: 24px; }\n  .demo h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; margin: 0 0 12px; }\n  .demo button { background: #d85d18; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-weight: 700; cursor: pointer; }\n</style>\n<div class=\"demo\">\n  <h3>Open D tuning</h3>\n  <p id=\"out\">D A D F# A D</p>\n  <button id=\"btn\">Show open G</button>\n</div>\n<script>\n  var g = false;\n  document.getElementById('btn').onclick = function () {\n    g = !g;\n    document.getElementById('out').textContent = g ? 'D G D G B D' : 'D A D F# A D';\n    this.textContent = g ? 'Show open D' : 'Show open G';\n  };\n</script>",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      },
+      "frame_title": {
+        "__TYPE__": "FieldContent",
+        "value": "Open tuning switcher",
+        "type": "Text"
+      }
+    },
+    "items": []
+  }
+]

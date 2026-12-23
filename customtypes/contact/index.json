@@ -107,6 +107,9 @@
             },
             "mailerlite_form": {
               "type": "SharedSlice"
+            },
+            "custom_html": {
+              "type": "SharedSlice"
             }
           }
         }

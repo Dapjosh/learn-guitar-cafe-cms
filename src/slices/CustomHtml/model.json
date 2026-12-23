@@ -1,0 +1,189 @@
+{
+  "id": "custom_html",
+  "type": "SharedSlice",
+  "name": "CustomHtml",
+  "description": "Your own HTML, CSS and JavaScript (for example a chord or fretboard tool), run in a safe frame.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Custom code in a safe frame",
+      "imageUrl": "",
+      "primary": {
+        "code": {
+          "type": "StructuredText",
+          "config": {
+            "label": "HTML, CSS and JavaScript (paste it as 'Preformatted' text)",
+            "placeholder": "<div id=\"fretboard\"></div>\n<script>…</script>",
+            "multi": "preformatted,paragraph"
+          }
+        },
+        "frame_title": {
+          "type": "Text",
+          "config": {
+            "label": "Name of the tool (read by screen readers)",
+            "placeholder": "Chord finder"
+          }
+        },
+        "height_mode": {
+          "type": "Select",
+          "config": {
+            "label": "Height",
+            "placeholder": "",
+            "options": [
+              "Fit the content",
+              "Fixed height"
+            ],
+            "default_value": "Fit the content"
+          }
+        },
+        "height": {
+          "type": "Number",
+          "config": {
+            "label": "Height in pixels: the fixed height, or the starting height while it loads (default 400)",
+            "placeholder": "400"
+          }
+        },
+        "mobile_height": {
+          "type": "Number",
+          "config": {
+            "label": "Fixed height on phones in pixels (optional, Fixed height only)",
+            "placeholder": ""
+          }
+        },
+        "width": {
+          "type": "Select",
+          "config": {
+            "label": "Width",
+            "placeholder": "",
+            "options": [
+              "Medium",
+              "Narrow",
+              "Wide",
+              "Extra Wide",
+              "Full"
+            ],
+            "default_value": "Medium"
+          }
+        },
+        "alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Position",
+            "placeholder": "",
+            "options": [
+              "Center",
+              "Left",
+              "Right"
+            ],
+            "default_value": "Center"
+          }
+        },
+        "use_site_fonts": {
+          "type": "Boolean",
+          "config": {
+            "label": "Load the site's fonts (Bebas Neue, Fraunces, Inter Tight) for the tool",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "frame_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Tool background colour (empty = see-through)"
+          }
+        },
+        "show_border": {
+          "type": "Boolean",
+          "config": {
+            "label": "Border around the tool",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Border colour"
+          }
+        },
+        "corner_radius": {
+          "type": "Select",
+          "config": {
+            "label": "Corner rounding",
+            "placeholder": "",
+            "options": [
+              "None",
+              "Small",
+              "Medium",
+              "Large"
+            ],
+            "default_value": "None"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Section background colour"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space above",
+            "placeholder": "",
+            "options": [
+              "Medium",
+              "Large",
+              "None",
+              "Small",
+              "Extra Large"
+            ],
+            "default_value": "Medium"
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space below",
+            "placeholder": "",
+            "options": [
+              "Medium",
+              "Large",
+              "None",
+              "Small",
+              "Extra Large"
+            ],
+            "default_value": "Medium"
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space above in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space below in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID (for links like #chord-finder)",
+            "placeholder": "chord-finder"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -25,6 +25,11 @@ This shows a form you designed in MailerLite (**Forms → Embedded forms**). It 
 
 MailerLite's script loads only on pages with this slice, so there's nothing to add to the site's `<head>`. It also loads any MailerLite pop-ups you've set up, but only on those pages. To use a different form, change the form ID. The form's fields, wording, colours, groups and thank-you message are all edited in MailerLite. The account ID defaults to 380649; change it in the slice, or set `NEXT_PUBLIC_MAILERLITE_ACCOUNT_ID`.
 
+## Custom HTML slice (your own tools and widgets)
+Paste HTML, CSS and JavaScript into the slice's code field as **Preformatted** text: a snippet, or a whole page with `<html>`. Scripts from other sites (`<script src="https://…">`) work too.
+
+The code runs in a sealed-off frame (a sandboxed iframe). It can play audio, draw, use buttons and forms, open links and go fullscreen. It can't read the site's cookies or logins, or change the page around it, so a mistake or a bad script stays inside its own box. Because of that, `localStorage` inside the tool only lasts until the page reloads. With **Fit the content** the frame grows and shrinks with the tool; with **Fixed height** the tool scrolls inside its own box.
+
 ## Prismic publish webhook (instant updates)
 Publishing in Prismic refreshes the site straight away through a webhook to `/api/revalidate`. Without it, pages still update within about 30 seconds.
 
