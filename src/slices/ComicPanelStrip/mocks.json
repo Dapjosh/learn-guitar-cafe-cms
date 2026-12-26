@@ -1,0 +1,176 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "value": "The real cost of the “old way” to learn guitar",
+        "type": "Text"
+      },
+      "subheading": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Work, chores, kids… finding time can feel impossible. And then there's the routine:",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      },
+      "panels": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Find a teacher",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Searching for someone good…",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Book a lesson",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Trying to fit it around chores & kids.",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Drive through traffic",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Fighting rush hour after a long day.",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "The $65+ hour",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "At $65/hr average… that's over $2,600 a year!",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Drive back home",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Battling traffic all over again.",
+                  "type": "Text"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Try to remember",
+                  "type": "Text"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "‘What did he say on beat 3 again?’",
+                  "type": "Text"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "callout_heading": {
+        "__TYPE__": "FieldContent",
+        "value": "What if there was a simpler way?",
+        "type": "Text"
+      },
+      "callout_body": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Save a mountain of time, save thousands in fees, and learn at your own pace from home, so you can actually have fun playing!",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

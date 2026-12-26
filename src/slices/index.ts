@@ -9,6 +9,7 @@ export const components = {
   bonus_stack: dynamic(() => import("./BonusStack")),
   bunny_video: dynamic(() => import("./BunnyVideo")),
   call_to_action: dynamic(() => import("./CallToAction")),
+  comic_panel_strip: dynamic(() => import("./ComicPanelStrip")),
   contact_form: dynamic(() => import("./ContactForm")),
   contact_info: dynamic(() => import("./ContactInfo")),
   content_image_slice: dynamic(() => import("./ContentImageSlice")),

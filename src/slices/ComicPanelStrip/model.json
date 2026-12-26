@@ -1,0 +1,350 @@
+{
+  "id": "comic_panel_strip",
+  "type": "SharedSlice",
+  "name": "ComicPanelStrip",
+  "description": "Pain points as a vintage comic strip: numbered panels with illustrations and captions, and an optional closing banner.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Comic panels with header and closing banner",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Small label above the heading (optional)",
+            "placeholder": "The old way"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": "The real cost of the “old way” to learn guitar"
+          }
+        },
+        "heading_style": {
+          "type": "Select",
+          "config": {
+            "label": "Heading style",
+            "placeholder": "",
+            "options": [
+              "Comic (outlined, with shadow)",
+              "Plain"
+            ],
+            "default_value": "Comic (outlined, with shadow)"
+          }
+        },
+        "heading_size": {
+          "type": "Select",
+          "config": {
+            "label": "Heading size",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "subheading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Lead-in line (optional)",
+            "placeholder": "Work, chores, kids… finding time can feel impossible. And then there's the routine:",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "header_alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Header alignment",
+            "placeholder": "",
+            "options": [
+              "Center",
+              "Left"
+            ],
+            "default_value": "Center"
+          }
+        },
+        "background_theme": {
+          "type": "Select",
+          "config": {
+            "label": "Background theme",
+            "placeholder": "",
+            "options": [
+              "Cream",
+              "Dark"
+            ],
+            "default_value": "Cream"
+          }
+        },
+        "show_texture": {
+          "type": "Boolean",
+          "config": {
+            "label": "Comic dot texture on the background",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "columns_desktop": {
+          "type": "Select",
+          "config": {
+            "label": "Panels per row on desktop",
+            "placeholder": "",
+            "options": [
+              "3",
+              "2"
+            ],
+            "default_value": "3"
+          }
+        },
+        "auto_number": {
+          "type": "Boolean",
+          "config": {
+            "label": "Number the panels automatically (1, 2, 3…) when a panel has no number",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "image_shape": {
+          "type": "Select",
+          "config": {
+            "label": "Picture shape",
+            "placeholder": "",
+            "options": [
+              "4:3",
+              "16:9",
+              "Square",
+              "Show the whole picture"
+            ],
+            "default_value": "4:3"
+          }
+        },
+        "title_style": {
+          "type": "Select",
+          "config": {
+            "label": "Panel title style",
+            "placeholder": "",
+            "options": [
+              "Tab over the picture",
+              "Bar above the picture"
+            ],
+            "default_value": "Tab over the picture"
+          }
+        },
+        "caption_style": {
+          "type": "Select",
+          "config": {
+            "label": "Caption style",
+            "placeholder": "",
+            "options": [
+              "Box over the picture",
+              "Bar below the picture"
+            ],
+            "default_value": "Box over the picture"
+          }
+        },
+        "panels": {
+          "type": "Group",
+          "config": {
+            "label": "Panels",
+            "repeat": true,
+            "fields": {
+              "panel_number": {
+                "type": "Text",
+                "config": {
+                  "label": "Number (optional)",
+                  "placeholder": "1"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Find a teacher"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Illustration (4:3 or 16:9 works best; add alt text)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption (optional)",
+                  "placeholder": "Searching for someone good…"
+                }
+              }
+            }
+          }
+        },
+        "callout_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Bottom banner heading (optional)",
+            "placeholder": "What if there was a simpler way?"
+          }
+        },
+        "callout_body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Bottom banner text (optional)",
+            "placeholder": "Save a mountain of time, save thousands in fees, and learn at your own pace from home.",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "callout_style": {
+          "type": "Select",
+          "config": {
+            "label": "Bottom banner style",
+            "placeholder": "",
+            "options": [
+              "Dark with orange bursts",
+              "Dark",
+              "Orange"
+            ],
+            "default_value": "Dark with orange bursts"
+          }
+        },
+        "heading_color": {
+          "type": "Color",
+          "config": {
+            "label": "Heading colour"
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Text colour"
+          }
+        },
+        "ink_color": {
+          "type": "Color",
+          "config": {
+            "label": "Ink colour (panel borders, outlines and shadows)"
+          }
+        },
+        "panel_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Panel background colour"
+          }
+        },
+        "title_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Panel title background colour"
+          }
+        },
+        "title_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Panel title text colour"
+          }
+        },
+        "caption_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Caption background colour"
+          }
+        },
+        "caption_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Caption text colour"
+          }
+        },
+        "callout_heading_color": {
+          "type": "Color",
+          "config": {
+            "label": "Bottom banner heading colour"
+          }
+        },
+        "callout_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Bottom banner text colour"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Accent colour (orange)"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Section background colour (overrides the theme)"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space above",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space below",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space above in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space below in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID (for links like #old-way)",
+            "placeholder": "old-way"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

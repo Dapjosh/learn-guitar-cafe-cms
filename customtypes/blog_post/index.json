@@ -155,6 +155,9 @@
             },
             "custom_html": {
               "type": "SharedSlice"
+            },
+            "comic_panel_strip": {
+              "type": "SharedSlice"
             }
           }
         }
