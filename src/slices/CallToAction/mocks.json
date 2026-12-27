@@ -492,5 +492,59 @@
       }
     },
     "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "vinylCard",
+    "primary": {
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "value": "Get the tune-up you need without the pressure",
+        "type": "Text"
+      },
+      "headline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Included FREE with All-Access",
+              "spans": [
+                {
+                  "type": "strong",
+                  "start": 9,
+                  "end": 13
+                }
+              ]
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      },
+      "value_subtext": {
+        "__TYPE__": "FieldContent",
+        "value": "($99 Value • Zero Extra Cost for Members)",
+        "type": "Text"
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "Get All Access",
+        "type": "Text"
+      },
+      "secondary_note": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Included with your All-Access membership — upload whenever you get stuck.",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      }
+    },
+    "items": []
   }
 ]

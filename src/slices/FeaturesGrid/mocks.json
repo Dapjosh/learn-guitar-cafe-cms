@@ -1,0 +1,111 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "section_title": {
+        "__TYPE__": "FieldContent",
+        "value": "How it works",
+        "type": "Text"
+      },
+      "subheadline": {
+        "__TYPE__": "FieldContent",
+        "value": "No rushing. No live audience. Just helpful, friendly guidance at your own pace.",
+        "type": "Text"
+      },
+      "cards": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Film a quick clip",
+                  "type": "Text"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Just use your phone or tablet on your music stand. 2–3 minutes of whatever you're working on — rough, informal video is 100% fine. No fancy setup needed.",
+                        "spans": []
+                      },
+                      "__TYPE__": "Block"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Send it privately",
+                  "type": "Text"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Upload through our secure member area. It is entirely private, directly between you and Paul. Never shared with anyone else.",
+                        "spans": []
+                      },
+                      "__TYPE__": "Block"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "Get your friendly video reply",
+                  "type": "Text"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Within 48 hours, Paul sends back a personalized video overlay with encouraging, practical tips on timing, hand position, and tone.",
+                        "spans": []
+                      },
+                      "__TYPE__": "Block"
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

@@ -158,6 +158,12 @@
             },
             "comic_panel_strip": {
               "type": "SharedSlice"
+            },
+            "hero_video": {
+              "type": "SharedSlice"
+            },
+            "features_grid": {
+              "type": "SharedSlice"
             }
           }
         }

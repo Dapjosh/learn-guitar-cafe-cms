@@ -1092,6 +1092,201 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "vinylCard",
+      "name": "Vinyl Card",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Centred dark card with vinyl grooves: eyebrow, headline, value line, button and note.",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Small line above the headline (optional)",
+            "placeholder": "Get the tune-up you need without the pressure"
+          }
+        },
+        "headline": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Headline (bold words take the accent colour)",
+            "placeholder": "Included FREE with All-Access",
+            "single": "heading2,strong,em"
+          }
+        },
+        "headline_font": {
+          "type": "Select",
+          "config": {
+            "label": "Headline font",
+            "placeholder": "",
+            "options": [
+              "Retro (Fraunces Black)",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter Tight",
+              "Anton"
+            ],
+            "default_value": "Retro (Fraunces Black)"
+          }
+        },
+        "headline_size": {
+          "type": "Select",
+          "config": {
+            "label": "Headline size",
+            "placeholder": "",
+            "options": [
+              "Medium",
+              "Large",
+              "Extra Large",
+              "Small"
+            ],
+            "default_value": "Medium"
+          }
+        },
+        "value_subtext": {
+          "type": "Text",
+          "config": {
+            "label": "Value line (optional)",
+            "placeholder": "($99 Value • Zero Extra Cost for Members)"
+          }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button label",
+            "placeholder": "Get All Access"
+          }
+        },
+        "button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button link",
+            "allowTargetBlank": true,
+            "allowText": false,
+            "select": null
+          }
+        },
+        "secondary_note": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Small note under the button (optional)",
+            "placeholder": "Included with your All-Access membership — upload whenever you get stuck.",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "show_grooves": {
+          "type": "Boolean",
+          "config": {
+            "label": "Vinyl record grooves in the card background",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Outer background colour"
+          }
+        },
+        "card_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card background colour"
+          }
+        },
+        "card_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card border and shadow colour"
+          }
+        },
+        "headline_color": {
+          "type": "Color",
+          "config": {
+            "label": "Headline colour"
+          }
+        },
+        "accent_color": {
+          "type": "Color",
+          "config": {
+            "label": "Accent colour (bold headline words, button)"
+          }
+        },
+        "text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Small text colour"
+          }
+        },
+        "button_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Button text colour"
+          }
+        },
+        "button_shadow_color": {
+          "type": "Color",
+          "config": {
+            "label": "Button shadow colour"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space above",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space below",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space above in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space below in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID (for links like #join)",
+            "placeholder": "join"
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }

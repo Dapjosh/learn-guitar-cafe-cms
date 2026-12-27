@@ -4,6 +4,7 @@ import { Bounded } from '@components/Bounded';
 import { CtaTwoColumn, CtaTwoColumnImage, CtaTwoColumnText, CtaOneColumn } from '@lgc_cms/features';
 import { SamplePages } from './SamplePages';
 import { MembershipOffer } from './MembershipOffer';
+import { VinylCard } from './VinylCard';
 
 import type { JSX } from "react";
 
@@ -18,6 +19,8 @@ export type CallToActionProps = SliceComponentProps<Content.CallToActionSlice>;
 const CallToAction = ({ slice }: CallToActionProps): JSX.Element => {
   if (slice.variation === 'samplePages') return <SamplePages slice={slice} />;
   if (slice.variation === 'membershipOffer') return <MembershipOffer slice={slice} />;
+  // Cast until Slice Machine regenerates prismicio-types.d.ts with the new variation
+  if ((slice.variation as string) === 'vinylCard') return <VinylCard slice={slice} />;
 
   if (slice.variation === 'image') {
     return (

@@ -1,0 +1,251 @@
+{
+  "id": "features_grid",
+  "type": "SharedSlice",
+  "name": "FeaturesGrid",
+  "description": "Title, subheadline and a grid of numbered cards (e.g. How it works), on a cream halftone background.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Numbered cards in a grid",
+      "imageUrl": "",
+      "primary": {
+        "section_title": {
+          "type": "Text",
+          "config": {
+            "label": "Section title",
+            "placeholder": "How it works"
+          }
+        },
+        "title_font": {
+          "type": "Select",
+          "config": {
+            "label": "Title font",
+            "placeholder": "",
+            "options": [
+              "Retro (Fraunces Black)",
+              "Bebas Neue",
+              "Fraunces",
+              "Inter Tight",
+              "Anton"
+            ],
+            "default_value": "Retro (Fraunces Black)"
+          }
+        },
+        "title_size": {
+          "type": "Select",
+          "config": {
+            "label": "Title size",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "Extra Large",
+              "Medium",
+              "Small"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "subheadline": {
+          "type": "Text",
+          "config": {
+            "label": "Subheadline",
+            "placeholder": "No rushing. No live audience. Just helpful, friendly guidance at your own pace."
+          }
+        },
+        "cards": {
+          "type": "Group",
+          "config": {
+            "label": "Cards",
+            "repeat": true,
+            "fields": {
+              "step_number": {
+                "type": "Text",
+                "config": {
+                  "label": "Number in the circle (optional)",
+                  "placeholder": "1"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Film a quick clip"
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "Just use your phone or tablet on your music stand.",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,strong,em,hyperlink"
+                }
+              }
+            }
+          }
+        },
+        "columns_desktop": {
+          "type": "Select",
+          "config": {
+            "label": "Cards per row on desktop",
+            "placeholder": "",
+            "options": [
+              "3",
+              "2",
+              "4"
+            ],
+            "default_value": "3"
+          }
+        },
+        "auto_number": {
+          "type": "Boolean",
+          "config": {
+            "label": "Number the cards automatically (1, 2, 3…) when a card has no number",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "card_alignment": {
+          "type": "Select",
+          "config": {
+            "label": "Card text alignment",
+            "placeholder": "",
+            "options": [
+              "Center",
+              "Left"
+            ],
+            "default_value": "Center"
+          }
+        },
+        "background_style": {
+          "type": "Select",
+          "config": {
+            "label": "Background",
+            "placeholder": "",
+            "options": [
+              "Cream with halftone dots",
+              "Plain"
+            ],
+            "default_value": "Cream with halftone dots"
+          }
+        },
+        "section_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Background colour"
+          }
+        },
+        "title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title colour"
+          }
+        },
+        "title_shadow_color": {
+          "type": "Color",
+          "config": {
+            "label": "Title shadow colour (optional)"
+          }
+        },
+        "subheadline_color": {
+          "type": "Color",
+          "config": {
+            "label": "Subheadline colour"
+          }
+        },
+        "card_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card background colour"
+          }
+        },
+        "card_border_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card border colour"
+          }
+        },
+        "badge_bg_color": {
+          "type": "Color",
+          "config": {
+            "label": "Number circle colour"
+          }
+        },
+        "badge_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Number colour"
+          }
+        },
+        "card_title_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card title colour"
+          }
+        },
+        "card_text_color": {
+          "type": "Color",
+          "config": {
+            "label": "Card text colour"
+          }
+        },
+        "padding_top": {
+          "type": "Select",
+          "config": {
+            "label": "Space above",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_bottom": {
+          "type": "Select",
+          "config": {
+            "label": "Space below",
+            "placeholder": "",
+            "options": [
+              "Large",
+              "None",
+              "Small",
+              "Medium",
+              "Extra Large"
+            ],
+            "default_value": "Large"
+          }
+        },
+        "padding_top_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space above in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "padding_bottom_custom": {
+          "type": "Number",
+          "config": {
+            "label": "Space below in pixels (overrides the choice above)",
+            "placeholder": ""
+          }
+        },
+        "anchor_id": {
+          "type": "Text",
+          "config": {
+            "label": "Anchor ID (for links like #how-it-works)",
+            "placeholder": "how-it-works"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

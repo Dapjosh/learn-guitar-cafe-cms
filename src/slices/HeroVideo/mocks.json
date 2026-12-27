@@ -1,0 +1,39 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "headline": {
+        "__TYPE__": "FieldContent",
+        "value": "Private video check-in",
+        "type": "Text"
+      },
+      "subheadline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "A relaxed, 1-on-1 look at your playing — zero pressure, 100% private.",
+              "spans": []
+            },
+            "__TYPE__": "Block"
+          }
+        ]
+      },
+      "video_embed": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://youtu.be/8NHTvctamEE"
+        }
+      },
+      "video_caption": {
+        "__TYPE__": "FieldContent",
+        "value": "Watch this 3-minute video to see how easy and private it is.",
+        "type": "Text"
+      }
+    },
+    "items": []
+  }
+]

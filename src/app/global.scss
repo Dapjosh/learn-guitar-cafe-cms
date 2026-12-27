@@ -939,3 +939,76 @@ button.lgc-rt__play:hover { background: rgba(255, 255, 255, 0.32); }
 .lgc-cp__callout-body strong { color: var(--cp-callout-heading); }
 .lgc-cp__callout-body a { text-decoration: underline; }
 @media (min-width: 768px) { .lgc-cp__callout-body { font-size: 1.1875rem; } }
+
+/* ---------- Retro headline (Hero Video, Features Grid, Vinyl Card CTA) ---------- */
+.lgc-retro-h { margin: 0; line-height: 1.02; text-transform: uppercase; overflow-wrap: break-word; }
+.lgc-retro-h--retro { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; letter-spacing: 0.005em; }
+.lgc-retro-h h2 { margin: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+
+/* ---------- Hero Video slice (.lgc-hv) ---------- */
+.lgc-hv { position: relative; background: var(--hv-bg); color: var(--hv-text); font-family: 'Inter Tight', system-ui, sans-serif; text-align: center; }
+.lgc-hv--stripes { padding-bottom: 30px; }
+.lgc-hv--stripes::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(to bottom, var(--hv-stripe-1) 0 10px, var(--hv-stripe-2) 10px 20px, var(--hv-stripe-3) 20px 30px); }
+.lgc-hv__wrap { max-width: 1100px; margin: 0 auto; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column; align-items: center; }
+.lgc-hv__logo { max-width: 70vw; margin-bottom: 28px; }
+.lgc-hv__sub { max-width: 720px; margin-top: 16px; font-size: 1.0625rem; line-height: 1.5; }
+.lgc-hv__sub p { margin: 0; }
+.lgc-hv__sub a { text-decoration: underline; }
+.lgc-hv__figure { width: 100%; max-width: 860px; margin: 32px 0 0; }
+.lgc-hv__video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 4px solid var(--hv-border); border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.lgc-hv__video--4x3 { aspect-ratio: 4 / 3; }
+.lgc-hv__video--9x16 { aspect-ratio: 9 / 16; max-width: 400px; margin: 0 auto; }
+.lgc-hv__video iframe, .lgc-hv__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+.lgc-hv__caption { margin-top: 14px; color: var(--hv-caption); font-size: 0.875rem; line-height: 1.45; }
+@media (min-width: 768px) {
+  .lgc-hv__sub { font-size: 1.25rem; margin-top: 20px; }
+  .lgc-hv__figure { margin-top: 40px; }
+  .lgc-hv__video { border-radius: 18px; }
+}
+
+/* ---------- Features Grid slice (.lgc-fg) ---------- */
+.lgc-fg { background-color: var(--fg-bg); font-family: 'Inter Tight', system-ui, sans-serif; padding-left: 20px; padding-right: 20px; }
+.lgc-fg--halftone { background-image: radial-gradient(rgba(28, 25, 23, 0.07) 1.1px, transparent 1.2px); background-size: 8px 8px; }
+.lgc-fg__wrap { max-width: 1180px; margin: 0 auto; }
+.lgc-fg__header { max-width: 820px; margin: 0 auto 36px; text-align: center; }
+.lgc-fg__sub { margin: 14px 0 0; color: var(--fg-sub); font-size: 1.0625rem; line-height: 1.45; }
+.lgc-fg__grid { --fg-gap: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fg-gap); margin: 0; padding: 0; list-style: none; }
+.lgc-fg__card { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 24px 30px; background: var(--fg-card-bg); border: 1px solid var(--fg-card-border); border-radius: 14px; box-shadow: 0 2px 0 rgba(28, 25, 23, 0.04), 0 10px 24px -14px rgba(28, 25, 23, 0.25); }
+.lgc-fg__grid--left .lgc-fg__card { align-items: flex-start; text-align: left; }
+.lgc-fg__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 46px; padding: 0 10px; margin-bottom: 18px; border-radius: 999px; background: var(--fg-badge-bg); color: var(--fg-badge-text); font-family: 'Fraunces', Georgia, serif; font-size: 1.375rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 4px rgba(216, 93, 24, 0.14); }
+.lgc-fg__title { margin: 0 0 10px; color: var(--fg-card-title); font-family: 'Inter Tight', system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.lgc-fg__text { color: var(--fg-card-text); font-size: 0.975rem; line-height: 1.55; }
+.lgc-fg__text p { margin: 0 0 8px; }
+.lgc-fg__text p:last-child { margin-bottom: 0; }
+.lgc-fg__text a { color: var(--fg-badge-bg); text-decoration: underline; }
+@media (min-width: 768px) {
+  .lgc-fg__card { flex-basis: calc((100% - var(--fg-gap)) / 2); }
+  .lgc-fg__sub { font-size: 1.1875rem; }
+  .lgc-fg__header { margin-bottom: 44px; }
+}
+@media (min-width: 992px) {
+  .lgc-fg__grid { --fg-gap: 28px; }
+  .lgc-fg__card { flex-basis: calc((100% - (var(--fg-cols) - 1) * var(--fg-gap)) / var(--fg-cols)); padding: 32px 28px 34px; }
+}
+
+/* ---------- Call To Action: Vinyl Card (.lgc-vc) ---------- */
+.lgc-vc { background: var(--vc-bg); font-family: 'Inter Tight', system-ui, sans-serif; padding-left: 20px; padding-right: 26px; }
+.lgc-vc__card { position: relative; max-width: 1000px; margin: 0 auto; padding: 40px 22px 34px; text-align: center; color: var(--vc-text); background-color: var(--vc-card); border: 3px solid var(--vc-border); border-radius: 18px; box-shadow: 6px 6px 0 var(--vc-border); overflow: hidden; }
+.lgc-vc__card--grooves { background-image: radial-gradient(circle at 50% 50%, transparent 0 60px, rgba(243, 239, 230, 0.05) 61px, transparent 62px), repeating-radial-gradient(circle at 50% 50%, transparent 0 21px, rgba(243, 239, 230, 0.065) 22px 23px, transparent 24px 25px); }
+.lgc-vc__eyebrow { margin: 0 0 12px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vc-text); }
+.lgc-vc__headline { position: relative; }
+.lgc-vc__hl { color: var(--vc-accent); font-weight: inherit; font-style: normal; }
+.lgc-vc__value { margin: 14px 0 0; font-size: 1rem; line-height: 1.45; }
+.lgc-vc__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 26px; padding: 12px 30px; border-radius: 999px; background: var(--vc-accent); color: var(--vc-btn-text); font-weight: 800; font-size: 1.0625rem; text-transform: uppercase; letter-spacing: 0.02em; box-shadow: 4px 5px 0 var(--vc-btn-shadow); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.lgc-vc__btn--retro { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; letter-spacing: 0.01em; }
+.lgc-vc__btn:hover { transform: translate(2px, 2px); box-shadow: 2px 3px 0 var(--vc-btn-shadow); }
+.lgc-vc__btn:focus-visible { outline: 3px solid var(--vc-text); outline-offset: 3px; }
+.lgc-vc__note { max-width: 620px; margin: 18px auto 0; font-size: 0.875rem; line-height: 1.5; opacity: 0.85; }
+.lgc-vc__note p { margin: 0; }
+.lgc-vc__note a { color: inherit; text-decoration: underline; }
+@media (min-width: 768px) {
+  .lgc-vc__card { padding: 52px 48px 44px; border-radius: 22px; box-shadow: 8px 8px 0 var(--vc-border); }
+  .lgc-vc__eyebrow { font-size: 0.875rem; }
+  .lgc-vc__value { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lgc-vc__btn { transition: none; } }
