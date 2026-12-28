@@ -8,9 +8,21 @@ import { createClient } from '@/prismicio';
  * and the Bunny API key never reaches the browser.
  * Server-only. Needs BUNNY_STREAM_API_KEY and BUNNY_STREAM_LIBRARY_ID;
  * BUNNY_REVIEWS_COLLECTION_ID is optional (otherwise a "Student Reviews" collection is found or created).
+ *
+ * Guitar Vision private check-ins (/guitar-vision/upload) use the same upload, but go into their own
+ * "Guitar Vision Check-ins" collection (or BUNNY_CHECKINS_COLLECTION_ID), are never shown anywhere
+ * on the site, and email Paul the student's name, email, note and a watch link. With
+ * BUNNY_STREAM_TOKEN_KEY (the library's token authentication key) that link is signed and expires.
  */
 const API = 'https://video.bunnycdn.com/library';
 const COLLECTION_NAME = 'Student Reviews';
+export type UploadKind = 'review' | 'checkin';
+const COLLECTIONS: Record<UploadKind, { name: string; env: string }> = {
+  review: { name: COLLECTION_NAME, env: 'BUNNY_REVIEWS_COLLECTION_ID' },
+  checkin: { name: 'Guitar Vision Check-ins', env: 'BUNNY_CHECKINS_COLLECTION_ID' },
+};
+/** How long a signed watch link in Paul's email works (when BUNNY_STREAM_TOKEN_KEY is set). */
+const WATCH_LINK_DAYS = 60;
 const UPLOAD_WINDOW = 2 * 60 * 60; // seconds a signed upload stays valid
 export const MAX_REVIEW_MB = 1024; // hard limit, whatever the page says
 
@@ -33,16 +45,17 @@ async function bunny(path: string, init: RequestInit = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-let collectionId: string | null = null;
-/** The "Student Reviews" collection: from BUNNY_REVIEWS_COLLECTION_ID, or found/created by name. */
-async function reviewsCollection(): Promise<string> {
-  const fromEnv = process.env.BUNNY_REVIEWS_COLLECTION_ID?.trim();
+const collectionIds: Partial<Record<UploadKind, string>> = {};
+/** The kind's collection ("Student Reviews" or "Guitar Vision Check-ins"): from its env variable, or found/created by name. */
+async function uploadCollection(kind: UploadKind): Promise<string> {
+  const { name, env } = COLLECTIONS[kind];
+  const fromEnv = process.env[env]?.trim();
   if (fromEnv) return fromEnv;
-  if (collectionId) return collectionId;
-  const list = await bunny(`/collections?search=${encodeURIComponent(COLLECTION_NAME)}&itemsPerPage=100`);
-  const found = (list?.items || []).find((c: any) => c?.name === COLLECTION_NAME);
-  collectionId = found?.guid || (await bunny('/collections', { method: 'POST', body: JSON.stringify({ name: COLLECTION_NAME }) })).guid;
-  return collectionId!;
+  if (collectionIds[kind]) return collectionIds[kind]!;
+  const list = await bunny(`/collections?search=${encodeURIComponent(name)}&itemsPerPage=100`);
+  const found = (list?.items || []).find((c: any) => c?.name === name);
+  collectionIds[kind] = found?.guid || (await bunny('/collections', { method: 'POST', body: JSON.stringify({ name }) })).guid;
+  return collectionIds[kind]!;
 }
 
 // --- Signed tokens: tie the "finished" call to a video this server created ---
@@ -58,28 +71,43 @@ export function checkReviewToken(videoId: string, token: string) {
 }
 
 export type ReviewDetails = { name: string; course: string; quote: string; consent: boolean };
+export type CheckinDetails = { name: string; email: string; note: string };
 
-/** Creates the empty video in the collection and signs the browser's upload (Bunny's TUS signature). */
-export async function startReviewUpload(details: ReviewDetails, fileType: string) {
+/** Creates the empty video in the kind's collection and signs the browser's upload (Bunny's TUS signature). */
+export async function startReviewUpload(
+  details: ReviewDetails | CheckinDetails,
+  fileType: string,
+  kind: UploadKind = 'review',
+) {
   const c = config();
   if (!c) throw new Error('not configured');
-  const collection = await reviewsCollection();
+  const collection = await uploadCollection(kind);
   const date = new Date().toISOString().slice(0, 10);
-  const video = await bunny('/videos', { method: 'POST', body: JSON.stringify({ title: `Review: ${details.name} (${date})`, collectionId: collection }) });
+  const title = `${kind === 'checkin' ? 'Check-in' : 'Review'}: ${details.name} (${date})`;
+  const video = await bunny('/videos', { method: 'POST', body: JSON.stringify({ title, collectionId: collection }) });
   const videoId: string = video.guid;
   // The student's answers travel with the video, so they're in Bunny too
-  await bunny(`/videos/${videoId}`, {
-    method: 'POST',
-    body: JSON.stringify({
-      metaTags: [
-        { property: 'name', value: details.name },
-        { property: 'course', value: details.course || '-' },
-        { property: 'quote', value: details.quote || '-' },
-        { property: 'consent', value: details.consent ? 'yes: may be shown on learnguitarcafe.com' : 'no' },
-        { property: 'submitted', value: new Date().toISOString() },
-      ],
-    }),
-  }).catch((error) => console.error('[video-reviews] Could not save the details on the video:', error.message));
+  const submitted = { property: 'submitted', value: new Date().toISOString() };
+  const metaTags =
+    kind === 'checkin'
+      ? [
+          { property: 'kind', value: 'checkin' },
+          { property: 'name', value: details.name },
+          { property: 'email', value: (details as CheckinDetails).email },
+          { property: 'note', value: (details as CheckinDetails).note || '-' },
+          { property: 'private', value: 'yes: Guitar Vision check-in, never shown on the site' },
+          submitted,
+        ]
+      : [
+          { property: 'name', value: details.name },
+          { property: 'course', value: (details as ReviewDetails).course || '-' },
+          { property: 'quote', value: (details as ReviewDetails).quote || '-' },
+          { property: 'consent', value: (details as ReviewDetails).consent ? 'yes: may be shown on learnguitarcafe.com' : 'no' },
+          submitted,
+        ];
+  await bunny(`/videos/${videoId}`, { method: 'POST', body: JSON.stringify({ metaTags }) }).catch((error) =>
+    console.error('[video-reviews] Could not save the details on the video:', error.message),
+  );
 
   const expires = Math.floor(Date.now() / 1000) + UPLOAD_WINDOW;
   return {
@@ -94,12 +122,26 @@ export async function startReviewUpload(details: ReviewDetails, fileType: string
   };
 }
 
+/**
+ * Watch link for the email. With BUNNY_STREAM_TOKEN_KEY (Bunny → Stream → library → Security →
+ * token authentication key) the link is signed and stops working after WATCH_LINK_DAYS, so only
+ * someone holding the email can watch it.
+ */
+function watchUrl(library: string, videoId: string) {
+  const base = `https://iframe.mediadelivery.net/play/${library}/${videoId}`;
+  const key = process.env.BUNNY_STREAM_TOKEN_KEY?.trim();
+  if (!key) return base;
+  const expires = Math.floor(Date.now() / 1000) + WATCH_LINK_DAYS * 24 * 60 * 60;
+  const token = createHash('sha256').update(`${key}${videoId}${expires}`).digest('hex');
+  return `${base}?token=${token}&expires=${expires}`;
+}
+
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function recipient() {
+async function recipient(kind: UploadKind) {
   const client = createClient({ fetchOptions: { cache: 'no-store' } } as any);
-  const page = await client.getSingle('review_page' as any).catch(() => null);
+  const page = await client.getSingle((kind === 'checkin' ? 'guitar_vision_upload_page' : 'review_page') as any).catch(() => null);
   const contact = await client.getSingle('contact').catch(() => null);
   const options = [(page?.data as any)?.notify_email, (contact?.data as any)?.email_address, process.env.CONTACT_TO_EMAIL];
   return options.map((v) => String(v || '').trim()).find((v) => EMAIL.test(v)) || null;
@@ -118,21 +160,33 @@ export async function finishReviewUpload(videoId: string): Promise<{ ok: boolean
     return { ok: false, reason: 'too large' };
   }
   if (tag('notified') === 'yes') return { ok: true }; // already emailed
+  const kind: UploadKind = tag('kind') === 'checkin' ? 'checkin' : 'review';
 
-  const playUrl = `https://iframe.mediadelivery.net/play/${c.library}/${videoId}`;
-  const to = await recipient();
+  const playUrl = watchUrl(c.library, videoId);
+  const to = await recipient(kind);
   const apiKey = process.env.RESEND_API_KEY;
   if (!to || !apiKey) {
     console.error('[video-reviews] Review uploaded, but no email sent: needs RESEND_API_KEY and a notification address.');
     return { ok: true };
   }
-  const rows: [string, string][] = [
-    ['Name and city', tag('name')],
-    ['Course or lesson', tag('course')],
-    ['Quote', tag('quote')],
-    ['Permission', tag('consent')],
-    ['Submitted', tag('submitted')],
-  ];
+  const checkin = kind === 'checkin';
+  const rows: [string, string][] = checkin
+    ? [
+        ['Name', tag('name')],
+        ['Email', tag('email')],
+        ['What they’re working on', tag('note')],
+        ['Submitted', tag('submitted')],
+      ]
+    : [
+        ['Name and city', tag('name')],
+        ['Course or lesson', tag('course')],
+        ['Quote', tag('quote')],
+        ['Permission', tag('consent')],
+        ['Submitted', tag('submitted')],
+      ];
+  const who = tag('name').replace(/[\r\n]+/g, ' ').slice(0, 80);
+  const collectionName = COLLECTIONS[kind].name;
+  const replyTo = checkin && EMAIL.test(tag('email')) ? tag('email') : null;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     cache: 'no-store',
@@ -141,11 +195,13 @@ export async function finishReviewUpload(videoId: string): Promise<{ ok: boolean
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL || 'Learn Guitar Cafe <onboarding@resend.dev>',
       to: [to],
-      subject: `New video review from ${tag('name').replace(/[\r\n]+/g, ' ').slice(0, 80)}`,
-      text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nWatch: ${playUrl}\nIn Bunny: Stream → library ${c.library} → collection "${COLLECTION_NAME}" → video ${videoId}`,
-      html: `<p>A student sent a video review.</p><table cellpadding="6" style="border-collapse:collapse">${rows
-        .map(([k, v]) => `<tr><td style="color:#78716c">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
-        .join('')}</table><p><a href="${playUrl}">Watch the video</a></p><p style="color:#78716c;font-size:12px">In Bunny: Stream → library ${escapeHtml(c.library)} → collection “${COLLECTION_NAME}” → video ${escapeHtml(videoId)}. New videos can take a few minutes to finish processing.</p>`,
+      // Check-ins: "Reply" in Paul's mail app answers the student
+      ...(replyTo ? { reply_to: replyTo } : {}),
+      subject: checkin ? `New Guitar Vision check-in from ${who}` : `New video review from ${who}`,
+      text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nWatch${checkin ? ' (private link, don’t share)' : ''}: ${playUrl}\nIn Bunny: Stream → library ${c.library} → collection "${collectionName}" → video ${videoId}`,
+      html: `<p>${checkin ? 'A student sent a private Guitar Vision check-in. Reply to this email to answer them.' : 'A student sent a video review.'}</p><table cellpadding="6" style="border-collapse:collapse">${rows
+        .map(([k, v]) => `<tr><td style="color:#78716c;vertical-align:top">${escapeHtml(k)}</td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`)
+        .join('')}</table><p><a href="${playUrl}">Watch the video${checkin ? ' (private link, please don’t share)' : ''}</a></p><p style="color:#78716c;font-size:12px">In Bunny: Stream → library ${escapeHtml(c.library)} → collection “${escapeHtml(collectionName)}” → video ${escapeHtml(videoId)}. New videos can take a few minutes to finish processing.</p>`,
     }),
   }).catch((error) => {
     console.error('[video-reviews] Email failed:', error.message);

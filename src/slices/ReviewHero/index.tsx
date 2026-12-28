@@ -11,6 +11,8 @@ import {
 } from '@components/slice-ui/section-style';
 import { urlFromField } from '@components/media/media-utils';
 import { HeroVideo } from '../ProductHero/HeroVideo';
+import { PrismicNextImage } from '@prismicio/next';
+import { RetroFontLink, isRetro } from '@components/slice-ui/retro-heading';
 
 import type { JSX } from 'react';
 
@@ -50,10 +52,19 @@ const ReviewHero = ({ slice }: ReviewHeroProps): JSX.Element => {
     fallbackSize: 'Extra Large',
     fallbackColor: '#1c1917',
   });
+  // "Retro (Fraunces Black)": the chunky Guitar Vision headline font
+  const retroTitle = !!p.title_font && isRetro(p.title_font);
+  if (retroTitle) {
+    titleTypo.className = titleTypo.className.replace(/\bfont-\S+/g, '');
+    titleTypo.style = { color: titleTypo.style.color };
+  }
   const titleClass = cn(
     titleTypo.className,
-    'uppercase tracking-tight leading-[0.98]'
+    'uppercase leading-[0.98]',
+    retroTitle ? 'lgc-retro-h--retro' : 'tracking-tight'
   );
+  const videoUrl = urlFromField(p.video_url);
+  const staticImage = !videoUrl && isFilled.image(p.image) ? p.image : null;
   const highlight = ({ children }: any) => (
     <span style={{ color: accent }}>{children}</span>
   );
@@ -72,6 +83,7 @@ const ReviewHero = ({ slice }: ReviewHeroProps): JSX.Element => {
         ...sectionPaddingStyle(p, 'Large'),
       }}
     >
+      {retroTitle && <RetroFontLink />}
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
         <div
           className={cn('order-1', imageRight ? 'lg:order-1' : 'lg:order-2')}
@@ -167,8 +179,18 @@ const ReviewHero = ({ slice }: ReviewHeroProps): JSX.Element => {
               p.show_vinyl !== false && (imageRight ? 'mr-[8%]' : 'ml-[8%]')
             )}
           >
+            {staticImage ? (
+              <div className="lgc-rh__image">
+                <PrismicNextImage field={staticImage} sizes="(max-width: 991px) 92vw, 600px" className="block w-full h-auto" priority fallbackAlt="" />
+              </div>
+            ) : !videoUrl ? (
+              // No video and no image yet: an empty image slot instead of a black box
+              <div className="lgc-rh__image lgc-rh__image--empty" aria-hidden="true">
+                <LineIcon name="camera" className="w-10 h-10" />
+              </div>
+            ) : (
             <HeroVideo
-              url={urlFromField(p.video_url)}
+              url={videoUrl}
               poster={poster}
               posterAlt={p.poster_image?.alt || ''}
               label={p.video_label ?? ''}
@@ -179,6 +201,7 @@ const ReviewHero = ({ slice }: ReviewHeroProps): JSX.Element => {
               radiusClass="rounded-[12px]"
               borderColor="rgba(28, 25, 23, 0.1)"
             />
+            )}
           </div>
         </div>
       </div>

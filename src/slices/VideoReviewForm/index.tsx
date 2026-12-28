@@ -3,6 +3,7 @@ import { asLink, isFilled } from '@prismicio/client';
 import { cn } from '@lgc_cms/util';
 import { LineIcon } from '@components/slice-ui/line-icons';
 import { sectionPaddingClass, sectionPaddingStyle } from '@components/slice-ui/section-style';
+import { RetroFontLink } from '@components/slice-ui/retro-heading';
 import { ReviewUploader, type ReviewTexts } from './ReviewUploader';
 
 import type { JSX } from 'react';
@@ -26,10 +27,21 @@ const DEFAULT_TIPS: [string, string][] = [
   ['Undo', 'Ums are fine, we trim the start and end'],
 ];
 
+/** Private Guitar Vision check-in: defaults for the cards beside the form. */
+const CHECKIN_QUESTIONS = ['A chord progression, lick, or song', 'Something you’re stuck on', 'Both hands clearly in frame'];
+const CHECKIN_TIPS: [string, string][] = [
+  ['Camera', 'No need to show your face'],
+  ['Sun', 'Keep the light source behind the camera'],
+  ['Sun', 'Natural outdoor light works great'],
+  ['Phone', 'Hold your phone sideways'],
+  ['Undo', 'Mistakes are completely fine'],
+];
+
 /**
- * Component for "VideoReviewForm" Slices: students record or upload a short video review,
- * watch it, add their details and send it straight to Bunny Stream ("Student Reviews"),
- * with tip cards beside the form.
+ * Component for "VideoReviewForm" Slices: students record or upload a short video, watch it, add
+ * their details and send it straight to Bunny Stream, with tip cards beside the form.
+ * "Form purpose" picks a public video review (Student Reviews, with a quote and permission box)
+ * or a private Guitar Vision check-in (name, email and a note; emailed to Paul, never shown).
  */
 /** Where to go after a video is sent: the chosen link, else the Review Thank-You Page (null: show the message in place). */
 export const DEFAULT_THANKS_PATH = '/share-your-story/thank-you';
@@ -40,7 +52,39 @@ const thanksUrlFor = (p: any): string | null => {
 
 const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
   const p = (slice?.primary || {}) as any;
-  const texts: ReviewTexts = {
+  const checkin = String(p.form_purpose || '').toLowerCase().startsWith('private');
+  const retro = String(p.heading_font || '').toLowerCase().startsWith('retro');
+  const texts: ReviewTexts = checkin
+    ? {
+        step1Title: p.step1_title || 'Upload your video',
+        step1Subtitle: p.step1_subtitle ?? '',
+        dropTitle: p.drop_title || 'Drag & drop your video clip here, or choose a file',
+        dropHint: p.drop_hint || `Aim for 2–3 minutes. MP4 or MOV, up to ${p.max_size_mb || 500} MB`,
+        recordLabel: p.record_label || 'Record video',
+        uploadLabel: p.upload_label || 'Upload a file',
+        dropAnywhere: p.drop_anywhere_text || 'or drop a file anywhere in this box',
+        rerecordLabel: p.rerecord_label || 'Re-record',
+        chooseOtherLabel: p.choose_other_label || 'Choose a different video',
+        step2Title: p.step2_title || 'Your details',
+        nameLabel: p.name_label || 'Your name',
+        namePlaceholder: p.name_placeholder || 'e.g. Mark',
+        emailLabel: p.email_label || 'Your email',
+        emailPlaceholder: p.email_placeholder || 'you@example.com',
+        noteLabel: p.note_label || 'What are you working on? (optional)',
+        notePlaceholder: p.note_placeholder || 'e.g. Having trouble muting strings on open G, or just let me know what song/lick you’re working on',
+        courseLabel: '',
+        coursePlaceholder: '',
+        quoteLabel: '',
+        quotePlaceholder: '',
+        quoteHelp: '',
+        consentLabel: '',
+        submitLabel: p.submit_label || 'Send my clip to Paul',
+        disabledHint: p.disabled_hint || 'Add a video, your name and your email to send',
+        readyHint: p.ready_hint || 'Private: only Paul sees your clip',
+        successTitle: p.success_title || 'Got it! Your clip is on its way to Paul',
+        successMessage: p.success_message || 'He’ll watch it and email you a personal video reply, usually within 48 hours.',
+      }
+    : {
     step1Title: p.step1_title || 'Record or upload your video',
     step1Subtitle: p.step1_subtitle ?? 'Use the questions on the right if you’re not sure what to say',
     dropTitle: p.drop_title || 'Record a short video, or upload one',
@@ -68,8 +112,8 @@ const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
 
   const questions = (Array.isArray(p.questions) ? p.questions : []).map((q: any) => q?.text).filter(Boolean);
   const tips = (Array.isArray(p.tips) ? p.tips : []).filter((t: any) => t?.text).map((t: any) => [t.icon, t.text]);
-  const shownQuestions: string[] = questions.length ? questions : DEFAULT_QUESTIONS;
-  const shownTips: [string, string][] = tips.length ? tips : DEFAULT_TIPS;
+  const shownQuestions: string[] = questions.length ? questions : checkin ? CHECKIN_QUESTIONS : DEFAULT_QUESTIONS;
+  const shownTips: [string, string][] = tips.length ? tips : checkin ? CHECKIN_TIPS : DEFAULT_TIPS;
   const script = p.script_text ?? '“Hi, I’m [name] from [city]. Before Paul’s lessons I was stuck on [slide / open tunings / rhythm]. What clicked was [one thing]. If you’re where I was, give it a go.”';
 
   const style = {
@@ -95,14 +139,22 @@ const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
   );
 
   return (
-    <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation} id={p.anchor_id || 'send-your-video'} className={cn('lgc-rv px-4 sm:px-6 lg:px-8', sectionPaddingClass)} style={style}>
+    <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation} id={p.anchor_id || 'send-your-video'} className={cn('lgc-rv px-4 sm:px-6 lg:px-8', sectionPaddingClass, retro && 'lgc-rv--retro')} style={style}>
+      {retro && <RetroFontLink />}
       <div className="lgc-rv__layout">
-        <ReviewUploader texts={texts} maxMb={Math.min(Math.max(Number(p.max_size_mb) || 500, 20), 1024)} maxSeconds={Math.min(Math.max(Number(p.max_record_seconds) || 180, 15), 600)} thanksUrl={thanksUrlFor(p)} />
+        <ReviewUploader
+          texts={texts}
+          mode={checkin ? 'checkin' : 'review'}
+          maxMb={Math.min(Math.max(Number(p.max_size_mb) || 500, 20), 1024)}
+          maxSeconds={Math.min(Math.max(Number(p.max_record_seconds) || 180, 15), 600)}
+          // Check-ins: the review thank-you page doesn't fit, so only a chosen link, else the message here
+          thanksUrl={checkin ? (p.after_send !== 'Show a message here' && isFilled.link(p.thank_you_link) && asLink(p.thank_you_link)) || null : thanksUrlFor(p)}
+        />
 
         <aside className="lgc-rv__side">
           {p.show_questions !== false && shownQuestions.length > 0 && (
             <div className="lgc-rv__side-card">
-              {cardHead('question', p.questions_title || 'Three questions to answer')}
+              {cardHead(checkin ? 'film' : 'question', p.questions_title || (checkin ? 'What to film' : 'Three questions to answer'))}
               <ol className="lgc-rv__list">
                 {shownQuestions.map((q, i) => (
                   <li key={i}>
@@ -113,7 +165,7 @@ const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
               </ol>
             </div>
           )}
-          {p.show_script !== false && script && (
+          {!checkin && p.show_script !== false && script && (
             <div className="lgc-rv__side-card">
               {cardHead('quote', p.script_title || 'Not sure how to start? Try this')}
               <p className="lgc-rv__script">{script}</p>
@@ -132,6 +184,14 @@ const VideoReviewForm = ({ slice }: VideoReviewFormProps): JSX.Element => {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+          {checkin && p.show_private !== false && (
+            <div className="lgc-rv__side-card lgc-rv__side-card--private">
+              {cardHead('lock', p.private_title || '100% Private')}
+              <p className="lgc-rv__private">
+                {p.private_text || 'Your clip goes directly to my private inbox. It is never shared publicly, never posted on the site, and never seen by anyone else.'}
+              </p>
             </div>
           )}
         </aside>

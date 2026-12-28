@@ -77,7 +77,8 @@
               "Raleway",
               "Nunito",
               "Mochiy Pop One",
-              "Anton"
+              "Anton",
+              "Retro (Fraunces Black)"
             ]
           }
         },
@@ -176,6 +177,14 @@
           "type": "Image",
           "config": {
             "label": "Poster / Image (shown before play, or alone when there is no video)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image (shown instead of a video when the video link is empty)",
             "constraint": {},
             "thumbnails": []
           }

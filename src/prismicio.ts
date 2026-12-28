@@ -27,6 +27,7 @@ export const routes: { type: string; path: string; uid?: string }[] = [
   { type: 'sales_page', path: '/sales/:uid' },
   { type: 'review_page', path: '/share-your-story' },
   { type: 'review_thanks_page', path: '/share-your-story/thank-you' },
+  { type: 'guitar_vision_upload_page', path: '/guitar-vision/upload' },
   { type: 'settings', path: '/' },
   { type: 'navigation', path: '/' },
   { type: 'legal', path: '/legal/:uid' },

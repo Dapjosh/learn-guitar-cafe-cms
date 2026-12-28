@@ -71,6 +71,20 @@ Students record or upload a video. It goes **straight from their browser to Bunn
 
 **When a review arrives:** the admin gets an email (needs Resend, see above) with the name, course, quote, permission answer and a link to watch the video. The same details are saved on the video in Bunny, under its "meta tags".
 
+## Private Guitar Vision check-ins (/guitar-vision/upload)
+The same uploader in private mode. Students send a 2–3 minute clip with their name, email and an optional note. It goes straight to Bunny Stream, into a separate collection called **Guitar Vision Check-ins**. The page is noindex, kept out of the sitemap and blocked in robots.txt. Check-ins are never shown anywhere on the site.
+
+**Needs:** the same Bunny keys as above. Optional: `BUNNY_CHECKINS_COLLECTION_ID`. Recommended: turn on **Token authentication** in the Stream library and set `BUNNY_STREAM_TOKEN_KEY` to its key. The watch link in the email is then signed and expires after 60 days. Without it, anyone who has the link can watch the video.
+
+**In Prismic:**
+1. Push the **Guitar Vision Upload** type and the updated **Review Hero** and **Video Review Form** slices.
+2. Create and publish the Guitar Vision Upload document. Until you do, the page uses built-in defaults with the same copy. In the Video Review Form, set **Form purpose** to "Private video check-in" and **Heading font** to "Retro".
+3. On its **Notifications** tab, set who receives check-ins. If it's empty, the Contact page email is used, then `CONTACT_TO_EMAIL`.
+
+**When a check-in arrives:** Paul gets an email with the student's name, email, note and the private watch link. Replying to the email goes to the student.
+
+**After checkout:** in ThriveCart, set the Guitar Vision product's success URL to `/guitar-vision/upload` and add that link to the purchase confirmation email. The page itself has no payment check, so anyone with the URL can upload (uploads are rate limited).
+
 **Search engines and AI:** the page sends `noindex` in its meta tag and its `X-Robots-Tag` header, and robots.txt blocks known AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot, Google-Extended and others). Crawlers that ignore robots.txt can't be stopped this way. Keep the page off menus and share its link directly.
 
 **Limits:** MP4, MOV or WebM; the size limit and the longest in-browser recording are set on the slice (default 500 MB and 3 minutes, never over 1 GB). There's a hidden spam trap, and each visitor can start at most 6 uploads an hour. If someone abandons an upload, an empty video can be left in the collection; delete those in Bunny.

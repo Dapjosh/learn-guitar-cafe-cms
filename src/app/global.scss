@@ -1012,3 +1012,15 @@ button.lgc-rt__play:hover { background: rgba(255, 255, 255, 0.32); }
   .lgc-vc__value { font-size: 1.0625rem; }
 }
 @media (prefers-reduced-motion: reduce) { .lgc-vc__btn { transition: none; } }
+
+/* ---------- Review Hero: static image instead of a video ---------- */
+.lgc-rh__image { overflow: hidden; border-radius: 16px; border: 1px solid rgba(28, 25, 23, 0.1); box-shadow: 0 18px 40px -18px rgba(28, 25, 23, 0.35); background: #fbf9f5; }
+.lgc-rh__image--empty { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; color: #d85d18; background-color: #fbf9f5; background-image: radial-gradient(rgba(216, 93, 24, 0.16) 1.4px, transparent 1.5px); background-size: 12px 12px; }
+
+/* ---------- Video Review Form: retro step and card titles (Guitar Vision check-in) ---------- */
+.lgc-rv--retro .lgc-rv__h2,
+.lgc-rv--retro .lgc-rv__side-title { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 144; letter-spacing: 0; }
+.lgc-rv--retro .lgc-rv__h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); }
+.lgc-rv--retro .lgc-rv__side-title { font-size: 1.125rem; }
+.lgc-rv--retro .lgc-rv__num { font-family: 'Fraunces', Georgia, serif; font-weight: 900; }
+.lgc-rv__private { margin: 0; line-height: 1.6; color: var(--rv-muted); }

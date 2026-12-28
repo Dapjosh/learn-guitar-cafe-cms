@@ -12,6 +12,30 @@
       "description": "Students record or upload a video review that goes straight to Bunny Stream, with question, script and tip cards.",
       "imageUrl": "",
       "primary": {
+        "form_purpose": {
+          "type": "Select",
+          "config": {
+            "label": "Form purpose",
+            "placeholder": "",
+            "options": [
+              "Student video review (public testimonial)",
+              "Private video check-in (Guitar Vision)"
+            ],
+            "default_value": "Student video review (public testimonial)"
+          }
+        },
+        "heading_font": {
+          "type": "Select",
+          "config": {
+            "label": "Step and card title font",
+            "placeholder": "",
+            "options": [
+              "Site default",
+              "Retro (Fraunces Black)"
+            ],
+            "default_value": "Site default"
+          }
+        },
         "step1_title": {
           "type": "Text",
           "config": {
@@ -94,6 +118,34 @@
           "config": {
             "label": "Name Field Placeholder",
             "placeholder": "e.g. Mark, Brisbane AU"
+          }
+        },
+        "email_label": {
+          "type": "Text",
+          "config": {
+            "label": "Email label (check-in form)",
+            "placeholder": "Your email"
+          }
+        },
+        "email_placeholder": {
+          "type": "Text",
+          "config": {
+            "label": "Email placeholder (check-in form)",
+            "placeholder": "you@example.com"
+          }
+        },
+        "note_label": {
+          "type": "Text",
+          "config": {
+            "label": "Note label (check-in form)",
+            "placeholder": "What are you working on? (optional)"
+          }
+        },
+        "note_placeholder": {
+          "type": "Text",
+          "config": {
+            "label": "Note placeholder (check-in form)",
+            "placeholder": "e.g. Having trouble muting strings on open G, or just let me know what song/lick you're working on"
           }
         },
         "course_label": {
@@ -314,6 +366,29 @@
                 }
               }
             }
+          }
+        },
+        "show_private": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show the privacy card (check-in form)",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "private_title": {
+          "type": "Text",
+          "config": {
+            "label": "Privacy card title (check-in form)",
+            "placeholder": "100% Private"
+          }
+        },
+        "private_text": {
+          "type": "Text",
+          "config": {
+            "label": "Privacy card text (check-in form)",
+            "placeholder": "Your clip goes directly to my private inbox. It is never shared publicly, never posted on the site, and never seen by anyone else."
           }
         },
         "anchor_id": {

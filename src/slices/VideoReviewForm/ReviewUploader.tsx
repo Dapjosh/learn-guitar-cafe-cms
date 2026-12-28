@@ -29,7 +29,16 @@ export type ReviewTexts = {
   readyHint: string;
   successTitle: string;
   successMessage: string;
+  /** Private check-in form only */
+  emailLabel?: string;
+  emailPlaceholder?: string;
+  noteLabel?: string;
+  notePlaceholder?: string;
 };
+
+/** "review": a public video testimonial; "checkin": a private Guitar Vision check-in (name, email, note). */
+export type UploaderMode = 'review' | 'checkin';
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Clip = { blob: Blob; url: string; name: string; type: string; size: number; recorded: boolean };
 type Phase = 'choose' | 'camera' | 'preview';
@@ -57,7 +66,20 @@ const prefersNativeCamera = () =>
  * Student video review: record (front camera on phones, webcam in the page on computers) or upload,
  * watch the clip, add details, then upload straight to Bunny Stream with a progress bar.
  */
-export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { texts: ReviewTexts; maxMb: number; maxSeconds: number; thanksUrl?: string | null }) => {
+export const ReviewUploader = ({
+  texts: t,
+  maxMb,
+  maxSeconds,
+  thanksUrl,
+  mode = 'review',
+}: {
+  texts: ReviewTexts;
+  maxMb: number;
+  maxSeconds: number;
+  thanksUrl?: string | null;
+  mode?: UploaderMode;
+}) => {
+  const checkin = mode === 'checkin';
   const router = useRouter();
   // Set once the clip is handed to the thank-you page, so its video stays playable there
   const handedOff = useRef(false);
@@ -67,7 +89,7 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
   const [duration, setDuration] = useState<number | null>(null);
   const [problem, setProblem] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [details, setDetails] = useState({ name: '', course: '', quote: '', consent: false, company_website: '' });
+  const [details, setDetails] = useState({ name: '', course: '', quote: '', consent: false, email: '', note: '', company_website: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [upload, setUpload] = useState<Upload>({ state: 'idle', sent: 0, total: 0 });
 
@@ -140,7 +162,7 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
       const blob = new Blob(chunks, { type });
       stopCamera();
       setRecording(false);
-      takeClip(blob, `my-review-${new Date().toISOString().slice(0, 10)}.${type.includes('mp4') ? 'mp4' : 'webm'}`, type, true);
+      takeClip(blob, `my-${checkin ? 'clip' : 'review'}-${new Date().toISOString().slice(0, 10)}.${type.includes('mp4') ? 'mp4' : 'webm'}`, type, true);
     };
     rec.start(1000);
     recorder.current = rec;
@@ -174,7 +196,8 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
   };
 
   // --- Sending ---
-  const canSend = !!clip && !!details.name.trim() && details.consent && !busy && upload.state !== 'done';
+  const detailsReady = checkin ? !!details.name.trim() && EMAIL.test(details.email.trim()) : !!details.name.trim() && details.consent;
+  const canSend = !!clip && detailsReady && !busy && upload.state !== 'done';
 
   const runUpload = async (p: any) => {
     const { Upload } = await import('tus-js-client');
@@ -198,7 +221,14 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
     const done = await fetch('/api/video-reviews/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ videoId: p.videoId, token: p.token }) });
     if (!done.ok) throw new Error((await done.json().catch(() => ({})))?.message || 'We couldn’t confirm your video.');
     setUpload((u) => ({ ...u, state: 'done' }));
-    if (thanksUrl) await openThanks();
+    if (!thanksUrl) return;
+    if (checkin) {
+      // Check-ins have no preview page: just open the chosen page
+      if (thanksUrl.startsWith('/')) router.push(thanksUrl);
+      else window.location.assign(thanksUrl);
+      return;
+    }
+    await openThanks();
   };
 
   /** Opens the thank-you page with a preview of what was sent (kept in this browser only). */
@@ -224,19 +254,28 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
     e.preventDefault();
     const missing: Record<string, string> = {};
     if (!clip) missing.video = 'Please record or choose a video.';
-    if (!details.name.trim()) missing.name = 'Please add your first name and city.';
-    if (!details.consent) missing.consent = 'Please tick the permission box.';
+    if (checkin) {
+      if (!details.name.trim()) missing.name = 'Please add your name.';
+      if (!EMAIL.test(details.email.trim())) missing.email = 'Please add your email address, so Paul can send your reply.';
+    } else {
+      if (!details.name.trim()) missing.name = 'Please add your first name and city.';
+      if (!details.consent) missing.consent = 'Please tick the permission box.';
+    }
     setErrors(missing);
     if (Object.keys(missing).length || !clip) return;
     // A still frame for the thank-you page's preview, made while the video uploads
-    if (thanksUrl && !poster.current) poster.current = capturePoster(clip.url);
+    if (thanksUrl && !checkin && !poster.current) poster.current = capturePoster(clip.url);
     try {
       if (!permission.current) {
         setUpload({ state: 'starting', sent: 0, total: clip.size });
         const res = await fetch('/api/video-reviews/start', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...details, size: clip.size, type: clip.type }),
+          body: JSON.stringify(
+            checkin
+              ? { kind: 'checkin', name: details.name, email: details.email.trim(), note: details.note, company_website: details.company_website, size: clip.size, type: clip.type }
+              : { name: details.name, course: details.course, quote: details.quote, consent: details.consent, company_website: details.company_website, size: clip.size, type: clip.type },
+          ),
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -307,12 +346,20 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
           <p className="lgc-rv__drop-title">{t.dropTitle}</p>
           <p className="lgc-rv__muted lgc-rv__small">{t.dropHint}</p>
           <div className="lgc-rv__buttons">
-            <button type="button" className="lgc-rv__btn lgc-rv__btn--filled" onClick={record}>
+            {/* Check-ins: most people film first, then upload, so "Upload a file" leads */}
+            {checkin && (
+              <button type="button" className="lgc-rv__btn lgc-rv__btn--filled" onClick={() => fileInput.current?.click()}>
+                {t.uploadLabel} <LineIcon name="upload" className="w-4 h-4" />
+              </button>
+            )}
+            <button type="button" className={`lgc-rv__btn${checkin ? '' : ' lgc-rv__btn--filled'}`} onClick={record}>
               {t.recordLabel} <LineIcon name="record" className="w-4 h-4" />
             </button>
-            <button type="button" className="lgc-rv__btn" onClick={() => fileInput.current?.click()}>
-              {t.uploadLabel} <LineIcon name="upload" className="w-4 h-4" />
-            </button>
+            {!checkin && (
+              <button type="button" className="lgc-rv__btn" onClick={() => fileInput.current?.click()}>
+                {t.uploadLabel} <LineIcon name="upload" className="w-4 h-4" />
+              </button>
+            )}
           </div>
           <p className="lgc-rv__faint">{t.dropAnywhere}</p>
         </div>
@@ -409,26 +456,47 @@ export const ReviewUploader = ({ texts: t, maxMb, maxSeconds, thanksUrl }: { tex
           <span className="lgc-rv__label">
             {t.nameLabel} <span className="lgc-rv__req">*</span>
           </span>
-          <input className="lgc-rv__input" value={details.name} maxLength={80} placeholder={t.namePlaceholder} autoComplete="given-name" aria-invalid={!!errors.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} />
+          <input className="lgc-rv__input" value={details.name} maxLength={80} placeholder={t.namePlaceholder} autoComplete={checkin ? 'name' : 'given-name'} aria-invalid={!!errors.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} />
           {errors.name && <span className="lgc-rv__error">{errors.name}</span>}
         </label>
+        {checkin ? (
+          <label className="lgc-rv__field">
+            <span className="lgc-rv__label">
+              {t.emailLabel || 'Your email'} <span className="lgc-rv__req">*</span>
+            </span>
+            <input className="lgc-rv__input" type="email" inputMode="email" value={details.email} maxLength={160} placeholder={t.emailPlaceholder || 'you@example.com'} autoComplete="email" aria-invalid={!!errors.email} onChange={(e) => setDetails({ ...details, email: e.target.value })} />
+            {errors.email && <span className="lgc-rv__error">{errors.email}</span>}
+          </label>
+        ) : (
         <label className="lgc-rv__field">
           <span className="lgc-rv__label">{t.courseLabel}</span>
           <input className="lgc-rv__input" value={details.course} maxLength={120} placeholder={t.coursePlaceholder} onChange={(e) => setDetails({ ...details, course: e.target.value })} />
         </label>
+        )}
       </div>
-      <label className="lgc-rv__field">
-        <span className="lgc-rv__label">{t.quoteLabel}</span>
-        <textarea className="lgc-rv__input lgc-rv__textarea" value={details.quote} maxLength={600} placeholder={t.quotePlaceholder} onChange={(e) => setDetails({ ...details, quote: e.target.value })} />
-        {t.quoteHelp && <span className="lgc-rv__help">{t.quoteHelp}</span>}
-      </label>
+      {checkin ? (
+        <label className="lgc-rv__field">
+          <span className="lgc-rv__label">{t.noteLabel || 'What are you working on? (optional)'}</span>
+          <textarea className="lgc-rv__input lgc-rv__textarea" value={details.note} maxLength={1500} placeholder={t.notePlaceholder} onChange={(e) => setDetails({ ...details, note: e.target.value })} />
+        </label>
+      ) : (
+        <label className="lgc-rv__field">
+          <span className="lgc-rv__label">{t.quoteLabel}</span>
+          <textarea className="lgc-rv__input lgc-rv__textarea" value={details.quote} maxLength={600} placeholder={t.quotePlaceholder} onChange={(e) => setDetails({ ...details, quote: e.target.value })} />
+          {t.quoteHelp && <span className="lgc-rv__help">{t.quoteHelp}</span>}
+        </label>
+      )}
       {/* Honeypot: hidden from people */}
       <input className="lgc-rv__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={details.company_website} onChange={(e) => setDetails({ ...details, company_website: e.target.value })} />
-      <label className="lgc-rv__check">
-        <input type="checkbox" checked={details.consent} onChange={(e) => setDetails({ ...details, consent: e.target.checked })} />
-        <span>{t.consentLabel}</span>
-      </label>
-      {errors.consent && <p className="lgc-rv__error">{errors.consent}</p>}
+      {!checkin && (
+        <>
+          <label className="lgc-rv__check">
+            <input type="checkbox" checked={details.consent} onChange={(e) => setDetails({ ...details, consent: e.target.checked })} />
+            <span>{t.consentLabel}</span>
+          </label>
+          {errors.consent && <p className="lgc-rv__error">{errors.consent}</p>}
+        </>
+      )}
 
       {upload.state !== 'idle' && upload.state !== 'error' ? (
         <div className="lgc-rv__progress-wrap">

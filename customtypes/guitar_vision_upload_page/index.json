@@ -1,0 +1,125 @@
+{
+  "id": "guitar_vision_upload_page",
+  "label": "Guitar Vision Upload",
+  "repeatable": false,
+  "status": true,
+  "format": "page",
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Page title (for the browser tab, if no SEO title)",
+          "placeholder": "Guitar Vision Upload"
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "review_hero": {
+              "type": "SharedSlice"
+            },
+            "video_review_form": {
+              "type": "SharedSlice"
+            },
+            "rich_text_slice": {
+              "type": "SharedSlice"
+            },
+            "faqs": {
+              "type": "SharedSlice"
+            },
+            "testimonials": {
+              "type": "SharedSlice"
+            },
+            "media_embed": {
+              "type": "SharedSlice"
+            },
+            "image_block": {
+              "type": "SharedSlice"
+            },
+            "content_image_slice": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
+            "announcement_bar": {
+              "type": "SharedSlice"
+            },
+            "story_wall": {
+              "type": "SharedSlice"
+            },
+            "featured_stories": {
+              "type": "SharedSlice"
+            },
+            "features_grid": {
+              "type": "SharedSlice"
+            },
+            "hero_video": {
+              "type": "SharedSlice"
+            },
+            "custom_html": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "notify_email": {
+        "type": "Text",
+        "config": {
+          "label": "Email new check-ins to (empty = the Contact page's email address)",
+          "placeholder": "paul@learnguitarcafe.com"
+        }
+      }
+    },
+    "Layout": {
+      "show_header": {
+        "type": "Boolean",
+        "config": {
+          "label": "Show the site header",
+          "default_value": true,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      },
+      "show_footer": {
+        "type": "Boolean",
+        "config": {
+          "label": "Show the site footer",
+          "default_value": true,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      },
+      "show_back_to_top": {
+        "type": "Boolean",
+        "config": {
+          "label": "Show the back-to-top button",
+          "default_value": true,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      }
+    },
+    "SEO": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Browser tab title",
+          "placeholder": "Guitar Vision: send your clip"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Description (the page is hidden from search engines anyway)",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

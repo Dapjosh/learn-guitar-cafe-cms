@@ -24,6 +24,8 @@ nextConfig.headers = async () => [
   { source: '/share-your-story', headers: NO_INDEX },
   // The thank-you page after sending a review
   { source: '/share-your-story/:path*', headers: NO_INDEX },
+  // Guitar Vision private check-in uploads
+  { source: '/guitar-vision/upload', headers: NO_INDEX },
 ];
 
 module.exports = nextConfig;
