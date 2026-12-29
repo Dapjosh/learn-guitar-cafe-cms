@@ -112,8 +112,17 @@ const LibraryChecklist = async ({
   const money = (n: number) =>
     `${symbol}${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
   const price = num(p.membership_price) ?? 197;
+  const extras = (Array.isArray(p.extras) ? p.extras : []).filter(
+    (e: any) => e?.title
+  );
+  // Crossed-out total: the course prices plus any extras' values, unless typed in by hand
+  const extrasValue = extras.reduce(
+    (sum: number, e: any) => sum + Math.max(0, num(e.value) ?? 0),
+    0
+  );
   const total =
-    num(p.separate_total) ?? rows.reduce((sum, r) => sum + (r.price || 0), 0);
+    num(p.separate_total) ??
+    rows.reduce((sum, r) => sum + (r.price || 0), 0) + extrasValue;
   const saving = total - price;
 
   const half = Math.ceil(rows.length / 2);
@@ -129,9 +138,6 @@ const LibraryChecklist = async ({
       .replace('{from}', String(from).padStart(2, '0'))
       .replace('{to}', String(to).padStart(2, '0'));
 
-  const extras = (Array.isArray(p.extras) ? p.extras : []).filter(
-    (e: any) => e?.title
-  );
   const notIncluded = (Array.isArray(p.not_included) ? p.not_included : [])
     .map((x: any) => x?.text)
     .filter(Boolean);
@@ -211,7 +217,10 @@ const LibraryChecklist = async ({
               >
                 <span>
                   {(
-                    p.separate_label || '{count} courses bought one by one'
+                    p.separate_label ||
+                    (extrasValue > 0 && num(p.separate_total) === null
+                      ? '{count} courses + extras bought one by one'
+                      : '{count} courses bought one by one')
                   ).replace('{count}', String(rows.length))}
                 </span>
                 <s>{money(total)}</s>
@@ -234,7 +243,8 @@ const LibraryChecklist = async ({
                     className="text-[1.5rem] sm:text-[1.625rem] font-medium"
                     style={{ color: c.accent }}
                   >
-                    {money(saving)} ({Math.round((saving / total) * 100)}%)
+                    {money(saving)}{' '}
+                    {total > 0 && `(${Math.round((saving / total) * 100)}%)`}
                   </span>
                 </p>
               )}
@@ -402,6 +412,20 @@ const LibraryChecklist = async ({
                             </span>
                           )}
                         </span>
+                        {(num(e.value) ?? 0) > 0 && (
+                          <span className="shrink-0 tabular-nums">
+                            {p.show_prices !== false ? (
+                              <s
+                                className="text-[0.875rem]"
+                                style={{ color: c.muted }}
+                              >
+                                {money(num(e.value)!)}
+                              </s>
+                            ) : (
+                              money(num(e.value)!)
+                            )}
+                          </span>
+                        )}
                         {check}
                       </li>
                     )),

@@ -20258,6 +20258,16 @@ export interface LibraryChecklistSliceDefaultPrimaryExtrasItem {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   subtitle: prismic.KeyTextField;
+
+  /**
+   * Price / Value (optional - added to the crossed-out total) field in *LibraryChecklist → Default → Primary → Membership Extras*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: e.g. 49
+   * - **API ID Path**: library_checklist.default.primary.extras[].value
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  value: prismic.NumberField;
 }
 
 /**
@@ -20423,14 +20433,14 @@ export interface LibraryChecklistSliceDefaultPrimary {
    * Separate Price Label ({count} = number of courses) field in *LibraryChecklist → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: {count} courses bought one by one
+   * - **Placeholder**: {count} courses (+ extras) bought one by one
    * - **API ID Path**: library_checklist.default.primary.separate_label
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   separate_label: prismic.KeyTextField;
 
   /**
-   * Separate Price Total (empty = add up the course prices) field in *LibraryChecklist → Default → Primary*
+   * Separate Price Total (empty = add up the course prices and extras values) field in *LibraryChecklist → Default → Primary*
    *
    * - **Field Type**: Number
    * - **Placeholder**: *None*

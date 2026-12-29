@@ -129,13 +129,13 @@
           "type": "Text",
           "config": {
             "label": "Separate Price Label ({count} = number of courses)",
-            "placeholder": "{count} courses bought one by one"
+            "placeholder": "{count} courses (+ extras) bought one by one"
           }
         },
         "separate_total": {
           "type": "Number",
           "config": {
-            "label": "Separate Price Total (empty = add up the course prices)",
+            "label": "Separate Price Total (empty = add up the course prices and extras values)",
             "placeholder": ""
           }
         },
@@ -357,6 +357,13 @@
                 "config": {
                   "label": "Details",
                   "placeholder": "On Zoom, recorded for the replay vault"
+                }
+              },
+              "value": {
+                "type": "Number",
+                "config": {
+                  "label": "Price / Value (optional - added to the crossed-out total)",
+                  "placeholder": "e.g. 49"
                 }
               }
             }
