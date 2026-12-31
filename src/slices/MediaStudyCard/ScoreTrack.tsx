@@ -139,8 +139,8 @@ export const ScoreTrack = ({
       settings.display.barsPerRow = perRow();
       settings.display.scale = o.scale;
       settings.display.padding = [16, 8]; // room for the bar numbers
-      settings.notation.rhythmMode = at.TabRhythmMode.ShowWithBars;
-      settings.notation.rhythmHeight = 3;
+      // No rhythm stems or beams under the tab: they sat on the low string and hid the fret numbers
+      settings.notation.rhythmMode = at.TabRhythmMode.Hidden;
       const color = (value: string) => at.model.Color.fromJson(value);
       const res = settings.display.resources;
       for (const [key, value] of [
